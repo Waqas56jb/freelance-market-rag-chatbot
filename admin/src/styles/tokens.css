@@ -1,0 +1,19 @@
+/* ---------- Tokens: same theme as the chat widget ---------- */
+:root {
+  --afm-sky: #8ECFF5;
+  --afm-sky-deep: #6FBDEB;
+  --afm-sky-soft: #EAF6FD;
+  --afm-room: #F4FAFE;
+  --afm-blue: #1B6A96;
+  --afm-blue-dark: #134E70;
+  --afm-ink: #0F1C24;
+  --afm-muted: #55656F;
+  --afm-line: #D3E3EC;
+  --afm-paper: #FFFFFF;
+  --afm-ok: #1E9E5A;
+  --afm-warn: #A9690B;
+  --afm-bad: #C0392B;
+  --afm-head: "Bitter", Georgia, "Times New Roman", serif;
+  --afm-body: "Work Sans", "Segoe UI", Arial, sans-serif;
+  --side: 252px;
+}

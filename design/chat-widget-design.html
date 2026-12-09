@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AFM chat widget design</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bitter/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/work-sans/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/work-sans/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/work-sans/600.css">
+<style>
+/* ---------- Tokens (from australiafreelancemarket.com.au) ---------- */
+:root {
+  --afm-sky: #8ECFF5;
+  --afm-sky-deep: #6FBDEB;
+  --afm-sky-soft: #EAF6FD;
+  --afm-room: #F4FAFE;        /* chat background */
+  --afm-blue: #1B6A96;
+  --afm-blue-dark: #134E70;
+  --afm-ink: #0F1C24;
+  --afm-muted: #55656F;
+  --afm-line: #D3E3EC;
+  --afm-paper: #FFFFFF;
+  --afm-gold: #F2B544;        /* wattle gold, small accents only */
+  --afm-ok: #1E9E5A;
+  --afm-backdrop: #0E3147;    /* page behind the card; set to transparent when embedding */
+  --afm-head: "Bitter", Georgia, "Times New Roman", serif;
+  --afm-body: "Work Sans", "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--afm-body);
+  color: var(--afm-ink);
+  background: var(--afm-backdrop);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;
+  min-height: 100vh; min-height: 100dvh;
+  display: grid; place-items: center;
+  padding: 24px;
+}
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--afm-ink); outline-offset: 2px; }
+
+/* ---------- Card ---------- */
+.afm-widget {
+  position: relative;
+  width: 420px; max-width: 100%;
+  height: min(780px, calc(100dvh - 48px));
+  background: var(--afm-paper);
+  border-radius: 30px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 2px 6px rgba(4, 20, 30, .2), 0 30px 70px rgba(4, 20, 30, .5);
+  --afm-p: 148px;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+/* ---------- Assistant character (original illustrated person with a headset). Static, only blinks ---------- */
+.afm-mascot { display: block; width: 100%; height: 100%; }
+.afm-mascot .afm-eyes { transform-box: fill-box; transform-origin: center; animation: afm-blink 4.6s infinite; }
+@keyframes afm-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.08); } }
+
+/* ---------- Screen A: cover page ---------- */
+.afm-welcome { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; background: #fff; }
+.afm-welcome[hidden], .afm-chat[hidden] { display: none; }
+
+.afm-cover {
+  position: relative; flex: none; overflow: hidden; text-align: center;
+  padding: 16px 26px 54px;
+  background: linear-gradient(170deg, #A9DCF8 0%, var(--afm-sky) 38%, #5FB2E6 100%);
+}
+.afm-cover::before, .afm-cover::after {      /* soft rings behind the portrait */
+  content: ""; position: absolute; left: 50%; top: 130px; border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, .45); transform: translate(-50%, -50%); pointer-events: none;
+}
+.afm-cover::before { width: 250px; height: 250px; }
+.afm-cover::after { width: 360px; height: 360px; border-color: rgba(255, 255, 255, .25); }
+.afm-cover__bar { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; }
+.afm-brand { font-family: var(--afm-head); font-weight: 700; font-size: 14px; color: var(--afm-blue-dark); }
+.afm-live {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500;
+  background: rgba(255, 255, 255, .8); border-radius: 999px; padding: 4px 11px 4px 9px;
+}
+.afm-live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--afm-ok); }
+.afm-portrait {
+  position: relative; z-index: 1; width: var(--afm-p); height: var(--afm-p); margin: 22px auto 0;
+  border-radius: 50%; overflow: hidden;
+  background: linear-gradient(180deg, #F2FAFE 0%, #CBE8F9 100%);
+  border: 5px solid #fff; box-shadow: 0 14px 30px rgba(19, 78, 112, .3);
+}
+.afm-cover__title { position: relative; z-index: 1; font-family: var(--afm-head); font-weight: 700; font-size: 25px; line-height: 1.2; margin: 18px 0 6px; }
+.afm-cover__text { position: relative; z-index: 1; font-size: 15.5px; color: #173646; margin: 0 auto; max-width: 30ch; }
+
+.afm-sheet {
+  position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column;
+  margin-top: -30px; padding: 22px 22px 16px;
+  background: #fff; border-radius: 28px 28px 0 0;
+  box-shadow: 0 -8px 24px rgba(19, 78, 112, .12);
+}
+.afm-sheet__label { font-size: 14px; font-weight: 600; color: var(--afm-muted); margin: 0 0 10px 2px; }
+.afm-qs { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
+.afm-q {
+  width: 100%; display: grid; grid-template-columns: 40px 1fr 18px; gap: 12px; align-items: center;
+  text-align: left; font-size: 15.5px; font-weight: 500;
+  background: var(--afm-room); border: 1px solid var(--afm-line); border-radius: 14px; padding: 9px 12px 9px 9px;
+  transition: border-color .12s, background .12s, transform .12s;
+}
+.afm-q:hover { background: #fff; border-color: var(--afm-blue); transform: translateY(-1px); }
+.afm-q__icon { width: 40px; height: 40px; border-radius: 11px; background: var(--afm-sky-soft); color: var(--afm-blue); display: grid; place-items: center; }
+.afm-q__icon svg { width: 20px; height: 20px; }
+.afm-q > svg { width: 18px; height: 18px; color: var(--afm-muted); }
+.afm-primary {
+  width: 100%; height: 54px; border: 0; border-radius: 14px; margin-top: auto;
+  background: var(--afm-blue); color: #fff; font-weight: 600; font-size: 17px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  box-shadow: 0 5px 0 var(--afm-blue-dark);
+  transition: transform .08s, box-shadow .08s;
+}
+.afm-primary svg { width: 20px; height: 20px; }
+.afm-primary:hover { background: #1F76A6; }
+.afm-primary:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--afm-blue-dark); }
+.afm-welcome__foot { font-size: 13px; color: var(--afm-muted); text-align: center; margin: 14px 0 0; }
+
+/* ---------- Screen B: chat ---------- */
+.afm-chat { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--afm-room); }
+.afm-head {
+  background: linear-gradient(180deg, var(--afm-sky) 0%, var(--afm-sky-deep) 100%);
+  display: flex; align-items: center; gap: 12px; padding: 14px 16px;
+}
+.afm-face {
+  flex: none; width: 58px; height: 58px; border-radius: 50%; overflow: hidden;
+  background: linear-gradient(180deg, #E4F4FD 0%, #BFE3F8 100%);
+  border: 3px solid #fff; box-shadow: 0 3px 8px rgba(19, 78, 112, .25);
+}
+.afm-head__name { font-family: var(--afm-head); font-weight: 700; font-size: 18px; line-height: 1.2; margin: 0; }
+.afm-head__status { font-size: 13px; color: #173646; margin: 3px 0 0; display: flex; align-items: center; gap: 6px; }
+.afm-head__status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--afm-ok); }
+
+.afm-log { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 16px 10px; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth; }
+.afm-msg { max-width: 90%; font-size: 15px; line-height: 1.55; animation: afm-in .22s ease both; }
+@keyframes afm-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.afm-msg--bot {
+  align-self: flex-start; background: #fff; border: 1px solid var(--afm-line);
+  border-radius: 6px 18px 18px 18px; padding: 12px 14px;
+}
+.afm-msg--user {
+  align-self: flex-end; background: var(--afm-blue); color: #fff;
+  border-radius: 18px 18px 6px 18px; padding: 10px 14px;
+}
+
+/* Markdown output */
+.afm-md p { margin: 0 0 8px; }
+.afm-md ul, .afm-md ol { margin: 0 0 8px; padding-left: 20px; }
+.afm-md li { margin-bottom: 4px; }
+.afm-md li::marker { color: var(--afm-blue); font-weight: 600; }
+.afm-md > :last-child { margin-bottom: 0; }
+.afm-md strong { font-weight: 600; color: var(--afm-ink); }
+.afm-md a { color: var(--afm-blue); font-weight: 600; }
+
+/* Freelancer recommendation cards */
+.afm-fl { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.afm-fl li {
+  display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: start;
+  background: var(--afm-room); border: 1px solid var(--afm-line); border-radius: 14px; padding: 12px;
+  animation: afm-in .28s ease both;
+}
+.afm-fl li:nth-child(2) { animation-delay: .12s; }
+.afm-fl__photo { width: 56px; height: 56px; border-radius: 50%; display: block; }
+.afm-fl__top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.afm-fl__name { font-weight: 600; font-size: 16px; }
+.afm-fl__rate { flex: none; font-size: 13px; font-weight: 600; color: var(--afm-blue-dark); background: var(--afm-sky-soft); border-radius: 999px; padding: 2px 9px; }
+.afm-fl__meta { font-size: 13px; color: var(--afm-muted); margin-top: 1px; }
+.afm-fl__tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.afm-fl__tags span { font-size: 12px; background: #fff; border: 1px solid var(--afm-line); border-radius: 6px; padding: 1px 7px; }
+.afm-fl__link {
+  display: inline-block; margin-top: 9px; font-size: 14px; font-weight: 600; text-decoration: none;
+  color: #fff; background: var(--afm-blue); border-radius: 8px; padding: 6px 12px;
+}
+.afm-fl__link:hover { background: var(--afm-blue-dark); }
+
+.afm-sources { font-size: 13px; color: var(--afm-muted); margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--afm-line); }
+.afm-sources a { color: var(--afm-blue); font-weight: 500; margin-left: 6px; }
+.afm-rate { display: flex; gap: 4px; margin-top: 6px; }
+.afm-rate button { width: 32px; height: 32px; border-radius: 8px; border: 0; background: transparent; display: grid; place-items: center; color: var(--afm-muted); }
+.afm-rate button:hover { background: var(--afm-sky-soft); }
+.afm-rate button[aria-pressed="true"] { background: var(--afm-blue); color: #fff; }
+.afm-rate svg { width: 16px; height: 16px; }
+
+.afm-starters { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; animation: afm-in .25s ease both; }
+.afm-chip {
+  border: 1.5px solid var(--afm-blue); background: #fff; color: var(--afm-blue);
+  border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 500; text-align: left;
+}
+.afm-chip:hover { background: var(--afm-blue); color: #fff; }
+
+.afm-compose { padding: 10px 14px 6px; background: #fff; border-top: 1px solid var(--afm-line); }
+.afm-compose form { display: flex; gap: 8px; align-items: center; }
+.afm-compose input { flex: 1; min-width: 0; height: 50px; padding: 0 18px; font-size: 16px; border: 1.5px solid var(--afm-line); border-radius: 999px; background: var(--afm-room); }
+.afm-compose input:focus { border-color: var(--afm-blue); outline: none; background: #fff; box-shadow: 0 0 0 4px rgba(27, 106, 150, .14); }
+.afm-send { flex: none; width: 50px; height: 50px; border-radius: 50%; border: 0; background: var(--afm-blue); color: #fff; display: grid; place-items: center; }
+.afm-send:hover { background: var(--afm-blue-dark); }
+.afm-send svg { width: 20px; height: 20px; }
+.afm-legal { font-size: 12px; color: var(--afm-muted); text-align: center; margin: 8px 0 6px; }
+
+/* Responsive: phones go full screen, short or narrow spaces scale the cover page down */
+@media (max-width: 480px) {
+  body { padding: 0; }
+  .afm-widget { width: 100%; height: 100dvh; border-radius: 0; box-shadow: none; }
+}
+@media (max-height: 720px) {
+  .afm-widget { --afm-p: 108px; }
+  .afm-cover { padding-bottom: 46px; }
+  .afm-portrait { margin-top: 12px; border-width: 4px; }
+  .afm-cover::before, .afm-cover::after { top: 100px; }
+  .afm-cover__title { font-size: 21px; margin-top: 12px; }
+  .afm-cover__text { font-size: 14.5px; }
+  .afm-sheet { padding-top: 16px; }
+  .afm-q { padding: 6px 10px 6px 6px; font-size: 15px; }
+  .afm-q__icon { width: 34px; height: 34px; }
+  .afm-primary { height: 50px; }
+}
+@media (max-height: 600px) {
+  .afm-cover__text { display: none; }
+  .afm-widget { --afm-p: 88px; }
+}
+@media (max-width: 360px) {
+  .afm-cover { padding-left: 18px; padding-right: 18px; }
+  .afm-sheet { padding-left: 16px; padding-right: 16px; }
+  .afm-head__name { font-size: 16px; }
+  .afm-msg { max-width: 94%; }
+  .afm-fl li { grid-template-columns: 44px 1fr; }
+  .afm-fl__photo { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .afm-q, .afm-msg, .afm-fl li, .afm-starters { animation: none; }
+  .afm-log { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<main class="afm-widget" id="afmWidget" aria-label="Australia Freelance Market assistant">
+  <!-- Screen A: cover page -->
+  <div class="afm-welcome" id="afmWelcome">
+    <div class="afm-cover">
+      <div class="afm-cover__bar">
+        <span class="afm-brand">Australia Freelance Market</span>
+        <span class="afm-live">Online</span>
+      </div>
+      <div class="afm-portrait" id="afmHero" aria-hidden="true"></div>
+      <h1 class="afm-cover__title">Hi, I'm your Freelance Market assistant</h1>
+      <p class="afm-cover__text">Ask me about freelancers, fees or how introductions work.</p>
+    </div>
+    <div class="afm-sheet">
+      <p class="afm-sheet__label">Popular questions</p>
+      <ul class="afm-qs">
+        <li><button class="afm-q" data-q="find">
+          <span class="afm-q__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span>
+          Find an IT programmer in Sydney
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </button></li>
+        <li><button class="afm-q" data-q="cost">
+          <span class="afm-q__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M16.5 7.5c-.6-1.4-2.3-2.3-4.5-2.3-2.5 0-4.3 1.2-4.3 3.2 0 4.6 9.2 2.2 9.2 6.9 0 2-1.9 3.4-4.9 3.4-2.5 0-4.3-1-5-2.7"/></svg></span>
+          What does it cost?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </button></li>
+        <li><button class="afm-q" data-q="how">
+          <span class="afm-q__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8.5" r="3.2"/><path d="M2.5 19c.4-3.2 2.6-5 5.5-5s5.1 1.8 5.5 5"/><circle cx="17.5" cy="9.5" r="2.5"/><path d="M15.8 14.300c2.9-.5 5.2 1.3 5.7 4.2"/></svg></span>
+          How does an introduction work?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </button></li>
+      </ul>
+      <button class="afm-primary" id="afmStart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.100L4 20l1-4.600A8 8 0 1 1 21 12Z"/></svg>
+        Start chatting
+      </button>
+      <p class="afm-welcome__foot">Free to use. No registration needed.</p>
+    </div>
+  </div>
+
+  <!-- Screen B: chat -->
+  <div class="afm-chat" id="afmChat" hidden>
+    <header class="afm-head">
+      <div class="afm-face" id="afmFace" aria-hidden="true"></div>
+      <div>
+        <p class="afm-head__name">Freelance Market assistant</p>
+        <p class="afm-head__status" id="afmStatus">Online now</p>
+      </div>
+    </header>
+    <div class="afm-log" id="afmLog" aria-live="polite"></div>
+    <div class="afm-compose">
+      <form id="afmForm">
+        <input id="afmInput" type="text" autocomplete="off" placeholder="Write your question" aria-label="Write your question">
+        <button class="afm-send" type="submit" aria-label="Send">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+        </button>
+      </form>
+      <p class="afm-legal">AI answers can be wrong. Check the linked page.</p>
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  var SITE = "https://www.australiafreelancemarket.com.au";
+  var GREETING_CHAT = "Hi, welcome! I'm your Freelance Market assistant. How can I help you today?";
+  var welcome = document.getElementById("afmWelcome");
+  var chat = document.getElementById("afmChat");
+  var log = document.getElementById("afmLog");
+  var input = document.getElementById("afmInput");
+  var statusEl = document.getElementById("afmStatus");
+  var busy = false;
+
+  /* ---------- Mascot ---------- */
+  function mascotSVG(viewBox) {
+    return '' +
+    '<svg class="afm-mascot" viewBox="' + viewBox + '" xmlns="http://www.w3.org/2000/svg">' +
+      /* shoulders, blazer, shirt */
+      '<path d="M22 204 C22 164 56 148 100 148 C144 148 178 164 178 204 Z" fill="#1B6A96"/>' +
+      '<path d="M82 146 L100 178 L118 146 Z" fill="#fff"/>' +
+      '<path d="M82 146 L100 178 L88 190 L66 154 Z" fill="#134E70"/><path d="M118 146 L100 178 L112 190 L134 154 Z" fill="#134E70"/>' +
+      '<g class="afm-head-g">' +
+        /* hair behind, neck */
+        '<path d="M47 92 C44 36 156 36 153 92 L156 138 C152 152 134 152 132 138 L132 96 L68 96 L68 138 C66 152 48 152 44 138 Z" fill="#2F2420"/>' +
+        '<path d="M86 118 h28 v26 c0 12 -28 12 -28 0 Z" fill="#E0A27C"/>' +
+        /* ears, face */
+        '<ellipse cx="61" cy="94" rx="6" ry="9" fill="#EBB08A"/><ellipse cx="139" cy="94" rx="6" ry="9" fill="#EBB08A"/>' +
+        '<path d="M60 86 C60 56 78 44 100 44 C122 44 140 56 140 86 C140 116 122 136 100 136 C78 136 60 116 60 86 Z" fill="#F1BC98"/>' +
+        /* fringe */
+        '<path d="M58 88 C52 52 78 36 102 38 C130 38 148 56 142 90 C136 72 124 60 104 58 C90 72 72 76 58 88 Z" fill="#2F2420"/>' +
+        /* brows, eyes */
+        '<path d="M71 80 Q80 75 89 79" fill="none" stroke="#2F2420" stroke-width="2.8" stroke-linecap="round"/>' +
+        '<path d="M111 79 Q120 75 129 80" fill="none" stroke="#2F2420" stroke-width="2.8" stroke-linecap="round"/>' +
+        '<g class="afm-eyes">' +
+          '<ellipse cx="80" cy="92" rx="7.5" ry="6.5" fill="#fff"/><ellipse cx="120" cy="92" rx="7.5" ry="6.5" fill="#fff"/>' +
+          '<circle cx="80.5" cy="92.5" r="4.4" fill="#3A2A22"/><circle cx="120.5" cy="92.5" r="4.4" fill="#3A2A22"/>' +
+          '<circle cx="82" cy="90.8" r="1.5" fill="#fff"/><circle cx="122" cy="90.8" r="1.5" fill="#fff"/>' +
+        '</g>' +
+        '<circle cx="71" cy="106" r="7" fill="#F08F8F" opacity=".32"/><circle cx="129" cy="106" r="7" fill="#F08F8F" opacity=".32"/>' +
+        '<path d="M100 95 Q96.5 106 101 108" fill="none" stroke="#D9956E" stroke-width="2.2" stroke-linecap="round"/>' +
+        /* mouth */
+        '<path class="afm-mouth-closed" d="M88 117 Q100 127 112 117" fill="none" stroke="#B4505C" stroke-width="3.2" stroke-linecap="round"/>' +
+        /* headset */
+        '<path d="M55 92 C50 28 150 28 145 92" fill="none" stroke="#22313A" stroke-width="5.5" stroke-linecap="round"/>' +
+        '<rect x="47" y="82" width="14" height="27" rx="7" fill="#22313A"/><rect x="139" y="82" width="14" height="27" rx="7" fill="#22313A"/>' +
+        '<path d="M54 108 Q55 130 80 131" fill="none" stroke="#22313A" stroke-width="3.4" stroke-linecap="round"/>' +
+        '<rect x="78" y="126.5" width="13" height="9" rx="4.5" fill="#22313A"/>' +
+      '</g>' +
+    '</svg>';
+  }
+  document.getElementById("afmHero").innerHTML = mascotSVG("14 26 172 172");
+  document.getElementById("afmFace").innerHTML = mascotSVG("44 34 112 112");
+  /* ---------- Small, safe Markdown renderer: bold, links, lists, line breaks ---------- */
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function inline(s) {
+    s = esc(s);
+    s = s.replace(/\[([^\]]+)\]\(((?:https?:|mailto:)[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    return s.replace(/\*\*/g, "");
+  }
+  function md(src) {
+    var out = [], kind = null, buf = [];
+    function flush() {
+      if (!buf.length) return;
+      if (kind === "ul" || kind === "ol") out.push("<" + kind + ">" + buf.map(function (l) { return "<li>" + inline(l) + "</li>"; }).join("") + "</" + kind + ">");
+      else out.push("<p>" + buf.map(inline).join("<br>") + "</p>");
+      buf = []; kind = null;
+    }
+    src.split("\n").forEach(function (line) {
+      var k = "p", text = line;
+      if (/^- /.test(line)) { k = "ul"; text = line.slice(2); }
+      else if (/^\d+\. /.test(line)) { k = "ol"; text = line.replace(/^\d+\. /, ""); }
+      if (!line.trim()) { flush(); return; }
+      if (kind && kind !== k) flush();
+      kind = k; buf.push(text);
+    });
+    flush();
+    return out.join("");
+  }
+
+  /* ---------- Sample data. In the real widget this comes from the RAG API. ---------- */
+  /* photo: replace with the freelancer's profile photo URL when the client provides it */
+  function photo(bg) {
+    return "data:image/svg+xml," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"><rect width="56" height="56" fill="' + bg + '"/>' +
+      '<circle cx="28" cy="22" r="10" fill="#fff" opacity=".92"/><path d="M8 56c0-13 9-21 20-21s20 8 20 21Z" fill="#fff" opacity=".92"/></svg>');
+  }
+  var QUESTIONS = { find: "Find an IT programmer in Sydney", cost: "What does it cost?", how: "How does an introduction work?" };
+  var ANSWERS = {
+    find: {
+      text: "I found **2 IT programmers** near Sydney.\n\nBoth accept a **free introduction**.",
+      people: [
+        { name: "Pankaj", rate: "$90/hr", meta: "IT-Programmer, Parramatta/Sydney", tags: ["Oracle E-Business Suite", "Financials", "HRMS"], url: SITE + "/fl/3083", photo: photo("#F2B544") },
+        { name: "Gill", rate: "$200/hr", meta: "IT-Programmer, Hornsby/Sydney", tags: ["Dynamics 365", "Power Platform", "Microsoft CRM"], url: SITE + "/fl/2523", photo: photo("#6FB7A8") }
+      ],
+      source: ["IT-Programmer category", SITE + "/c/IT-Programmer"]
+    },
+    cost: {
+      text: "**Free for clients.** Searching and choosing a freelancer costs nothing.\n\n- You pay the freelancer **directly** for the work\n- The freelancer pays a **one-off introduction fee**",
+      source: ["Free freelancer search", SITE + "/free-freelancer-search"]
+    },
+    how: {
+      text: "It takes **3 short steps**:\n\n1. Pick a profile that fits your **skills and hourly rate**\n2. Send the **free introduction** form on that profile\n3. Agree the details with the freelancer **directly**, no middleman",
+      source: ["FAQ", SITE + "/faq"]
+    },
+    none: {
+      text: "I could **not find that** on this website, so I will not guess.\n\nOur team can help:\n- [Email support](mailto:info@australiafreelancemarket.com.au)\n- Call **+61-2-5592 7526**, Mon to Fri 8am to 6pm"
+    }
+  };
+
+  var THUMBS =
+    '<div class="afm-rate">' +
+    '<button type="button" aria-pressed="false" aria-label="Helpful"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v9H4v-9h3Zm0 0 4-8a2 2 0 0 1 2 2v4h5a2 2 0 0 1 2 2.3l-1 6A2 2 0 0 1 17 20H7"/></svg></button>' +
+    '<button type="button" aria-pressed="false" aria-label="Not helpful"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 13V4h3v9h-3Zm0 0-4 8a2 2 0 0 1-2-2v-4H6a2 2 0 0 1-2-2.3l1-6A2 2 0 0 1 7 4h10"/></svg></button>' +
+    '</div>';
+
+  /* ---------- Chat ---------- */
+  function scrollDown() { log.scrollTop = log.scrollHeight; }
+  function addBot() {
+    var el = document.createElement("div");
+    el.className = "afm-msg afm-msg--bot";
+    el.innerHTML = '<div class="afm-md"></div>';
+    log.appendChild(el); scrollDown();
+    return el;
+  }
+  function addUser(text) {
+    var el = document.createElement("div");
+    el.className = "afm-msg afm-msg--user";
+    el.textContent = text;
+    log.appendChild(el); scrollDown();
+  }
+  function addStarters() {
+    var wrap = document.createElement("div");
+    wrap.className = "afm-starters"; wrap.id = "afmStarters";
+    Object.keys(QUESTIONS).forEach(function (key) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "afm-chip"; b.dataset.q = key; b.textContent = QUESTIONS[key];
+      wrap.appendChild(b);
+    });
+    log.appendChild(wrap); scrollDown();
+  }
+  function peopleHTML(people) {
+    return '<ul class="afm-fl">' + people.map(function (p) {
+      return '<li><img class="afm-fl__photo" src="' + p.photo + '" alt="">' +
+        '<div><div class="afm-fl__top"><span class="afm-fl__name">' + esc(p.name) + '</span><span class="afm-fl__rate">' + esc(p.rate) + '</span></div>' +
+        '<div class="afm-fl__meta">' + esc(p.meta) + '</div>' +
+        '<div class="afm-fl__tags">' + p.tags.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + '</div>' +
+        '<a class="afm-fl__link" href="' + p.url + '" target="_blank" rel="noopener">View profile</a></div></li>';
+    }).join("") + "</ul>";
+  }
+
+  /* Streams Markdown text into an element word by word */
+  function streamInto(body, text, done) {
+    var parts = text.split(/(\s+)/), n = 0;
+    statusEl.textContent = "Typing";
+    var t = setInterval(function () {
+      n += 2;
+      body.innerHTML = md(parts.slice(0, n).join(""));
+      scrollDown();
+      if (n >= parts.length) { clearInterval(t); statusEl.textContent = "Online now"; done(); }
+    }, 70);
+  }
+  function answer(key) {
+    var a = ANSWERS[key] || ANSWERS.none;
+    var el = addBot();
+    streamInto(el.querySelector(".afm-md"), a.text, function () {
+      var extra = "";
+      if (a.people) extra += peopleHTML(a.people);
+      if (a.source) extra += '<div class="afm-sources">Source:<a href="' + a.source[1] + '" target="_blank" rel="noopener">' + esc(a.source[0]) + "</a></div>";
+      el.insertAdjacentHTML("beforeend", extra + THUMBS);
+      busy = false; scrollDown();
+    });
+  }
+  function ask(text, key) {
+    if (busy) return; busy = true;
+    var starters = document.getElementById("afmStarters");
+    if (starters) starters.remove();
+    addUser(text);
+    setTimeout(function () { answer(key); }, 350);
+  }
+
+  /* ---------- Flow ---------- */
+  /* Opens the chat with the greeting. If a cover question was tapped, it is asked right after. */
+  function startChat(key) {
+    welcome.hidden = true; chat.hidden = false; busy = true;
+    streamInto(addBot().querySelector(".afm-md"), GREETING_CHAT, function () {
+      busy = false;
+      if (key) { ask(QUESTIONS[key], key); } else { addStarters(); input.focus(); }
+    });
+  }
+  document.getElementById("afmStart").addEventListener("click", function () { startChat(null); });
+  document.querySelectorAll(".afm-q").forEach(function (b) {
+    b.addEventListener("click", function () { startChat(b.dataset.q); });
+  });
+
+  document.addEventListener("click", function (e) {
+    var chip = e.target.closest(".afm-chip");
+    if (chip) { ask(chip.textContent, chip.dataset.q); return; }
+    var rate = e.target.closest(".afm-rate button");
+    if (rate) {
+      rate.parentNode.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+      rate.setAttribute("aria-pressed", "true");
+    }
+  });
+  document.getElementById("afmForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var text = input.value.trim(); if (!text || busy) return;
+    input.value = ""; ask(text, null);
+  });
+})();
+</script>
+</body>
+</html>

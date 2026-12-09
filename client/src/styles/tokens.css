@@ -1,0 +1,19 @@
+/* ---------- Tokens (from australiafreelancemarket.com.au) ---------- */
+/* Colour values here are the defaults. ChatWidget overrides them from config.colors. */
+:root {
+  --afm-sky: #8ECFF5;
+  --afm-sky-deep: #6FBDEB;
+  --afm-sky-soft: #EAF6FD;
+  --afm-room: #F4FAFE;        /* chat background */
+  --afm-blue: #1B6A96;
+  --afm-blue-dark: #134E70;
+  --afm-ink: #0F1C24;
+  --afm-muted: #55656F;
+  --afm-line: #D3E3EC;
+  --afm-paper: #FFFFFF;
+  --afm-gold: #F2B544;        /* wattle gold, small accents only */
+  --afm-ok: #1E9E5A;
+  --afm-backdrop: #0E3147;    /* page behind the card; set to transparent when embedding */
+  --afm-head: "Bitter", Georgia, "Times New Roman", serif;
+  --afm-body: "Work Sans", "Segoe UI", Arial, sans-serif;
+}

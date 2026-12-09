@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance Market assistant admin</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bitter/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/work-sans/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/work-sans/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/work-sans/600.css">
+<style>
+/* ---------- Tokens: same theme as the chat widget ---------- */
+:root {
+  --afm-sky: #8ECFF5;
+  --afm-sky-deep: #6FBDEB;
+  --afm-sky-soft: #EAF6FD;
+  --afm-room: #F4FAFE;
+  --afm-blue: #1B6A96;
+  --afm-blue-dark: #134E70;
+  --afm-ink: #0F1C24;
+  --afm-muted: #55656F;
+  --afm-line: #D3E3EC;
+  --afm-paper: #FFFFFF;
+  --afm-ok: #1E9E5A;
+  --afm-warn: #A9690B;
+  --afm-bad: #C0392B;
+  --afm-head: "Bitter", Georgia, "Times New Roman", serif;
+  --afm-body: "Work Sans", "Segoe UI", Arial, sans-serif;
+  --side: 252px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: var(--afm-body); color: var(--afm-ink); background: var(--afm-room);
+  font-size: 15px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--afm-ink); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--afm-head); font-weight: 700; line-height: 1.25; margin: 0; }
+p { margin: 0; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Buttons, fields, pills ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 40px; padding: 0 16px; border-radius: 10px; border: 1.5px solid var(--afm-blue);
+  background: var(--afm-blue); color: #fff; font-weight: 600; font-size: 14.5px; white-space: nowrap; text-decoration: none;
+}
+.btn:hover { background: var(--afm-blue-dark); border-color: var(--afm-blue-dark); }
+.btn svg { width: 17px; height: 17px; }
+.btn--ghost { background: #fff; color: var(--afm-blue); border-color: var(--afm-line); }
+.btn--ghost:hover { background: var(--afm-sky-soft); border-color: var(--afm-blue); }
+.btn--small { height: 32px; padding: 0 11px; font-size: 13.5px; border-radius: 8px; }
+.btn--danger { background: #fff; color: var(--afm-bad); border-color: #EBC9C4; }
+.btn--danger:hover { background: #FDF1EF; border-color: var(--afm-bad); }
+
+.field { display: grid; gap: 6px; }
+.field > span, .label { font-size: 13.5px; font-weight: 600; }
+.hint { font-size: 13px; color: var(--afm-muted); font-weight: 400; }
+.input, .select, .textarea {
+  width: 100%; height: 42px; padding: 0 13px; background: #fff;
+  border: 1.5px solid var(--afm-line); border-radius: 10px;
+}
+.textarea { height: auto; padding: 11px 13px; resize: vertical; line-height: 1.55; }
+.input:focus, .select:focus, .textarea:focus { border-color: var(--afm-blue); outline: none; box-shadow: 0 0 0 4px rgba(27, 106, 150, .14); }
+.input--search { padding-left: 38px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2355656F' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='m20 20-4.2-4.2'/%3E%3C/svg%3E") 11px center / 18px no-repeat; }
+
+.switch { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
+.switch input { position: absolute; opacity: 0; }
+.switch i { flex: none; width: 42px; height: 24px; border-radius: 999px; background: #B9C8D1; position: relative; transition: background .15s; margin-top: 1px; }
+.switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.switch input:checked + i { background: var(--afm-blue); }
+.switch input:checked + i::after { transform: translateX(18px); }
+.switch input:focus-visible + i { outline: 3px solid var(--afm-ink); outline-offset: 2px; }
+.switch input:disabled + i { opacity: .55; }
+.switch b { font-weight: 600; display: block; }
+
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; border-radius: 999px; padding: 2px 10px 2px 8px; background: #EEF3F6; white-space: nowrap; }
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--afm-muted); }
+.pill--ok { background: #E6F5EC; } .pill--ok::before { background: var(--afm-ok); }
+.pill--warn { background: #FBF1DD; } .pill--warn::before { background: var(--afm-warn); }
+.pill--bad { background: #FBEAE7; } .pill--bad::before { background: var(--afm-bad); }
+.pill--plain { background: var(--afm-sky-soft); padding-left: 10px; } .pill--plain::before { display: none; }
+
+/* ---------- Login ---------- */
+.login { min-height: 100%; display: grid; place-items: center; padding: 24px; background: #0E3147; }
+.login__card { width: 420px; max-width: 100%; background: #fff; border-radius: 28px; overflow: hidden; box-shadow: 0 30px 70px rgba(4, 20, 30, .5); }
+.login__cover { position: relative; overflow: hidden; text-align: center; padding: 26px 26px 44px; background: linear-gradient(170deg, #A9DCF8 0%, var(--afm-sky) 38%, #5FB2E6 100%); }
+.login__cover::before { content: ""; position: absolute; left: 50%; top: 92px; width: 240px; height: 240px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.45); transform: translate(-50%,-50%); }
+.portrait { position: relative; width: 104px; height: 104px; margin: 0 auto; border-radius: 50%; overflow: hidden; background: linear-gradient(180deg, #F2FAFE, #CBE8F9); border: 4px solid #fff; box-shadow: 0 12px 26px rgba(19, 78, 112, .3); }
+.portrait svg { display: block; width: 100%; height: 100%; }
+.login__cover h1 { position: relative; font-size: 23px; margin-top: 14px; }
+.login__cover p { position: relative; color: #173646; margin-top: 4px; }
+.login__form { position: relative; margin-top: -24px; background: #fff; border-radius: 26px 26px 0 0; padding: 26px 26px 28px; display: grid; gap: 16px; }
+.login__form .btn { height: 50px; font-size: 16px; border-radius: 12px; box-shadow: 0 4px 0 var(--afm-blue-dark); }
+
+/* ---------- Shell ---------- */
+.app { min-height: 100%; display: grid; grid-template-columns: var(--side) 1fr; }
+.side { background: #fff; border-right: 1px solid var(--afm-line); display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; height: 100dvh; overflow-y: auto; }
+.side__brand { display: flex; align-items: center; gap: 11px; padding: 18px 18px 14px; }
+.side__brand .portrait { width: 42px; height: 42px; margin: 0; border-width: 2px; box-shadow: 0 0 0 1px var(--afm-line); }
+.side__brand b { font-family: var(--afm-head); font-size: 15.5px; line-height: 1.2; display: block; }
+.side__brand span { font-size: 12.5px; color: var(--afm-muted); }
+.nav { padding: 4px 10px 12px; display: grid; gap: 2px; }
+.nav__group { font-size: 12.5px; font-weight: 600; color: var(--afm-muted); padding: 14px 10px 6px; }
+.nav a { display: flex; align-items: center; gap: 11px; padding: 9px 10px; border-radius: 10px; color: var(--afm-ink); text-decoration: none; font-weight: 500; }
+.nav a svg { width: 19px; height: 19px; color: var(--afm-muted); flex: none; }
+.nav a:hover { background: var(--afm-room); }
+.nav a[aria-current="page"] { background: var(--afm-sky-soft); color: var(--afm-blue-dark); font-weight: 600; }
+.nav a[aria-current="page"] svg { color: var(--afm-blue); }
+.nav a em { margin-left: auto; font-style: normal; font-size: 12.5px; font-weight: 600; background: #FBEAE7; color: var(--afm-bad); border-radius: 999px; padding: 0 8px; }
+.side__foot { margin-top: auto; padding: 12px 10px 16px; border-top: 1px solid var(--afm-line); }
+.side__foot button { width: 100%; display: flex; align-items: center; gap: 11px; padding: 9px 10px; border: 0; background: none; border-radius: 10px; font-weight: 500; color: var(--afm-muted); }
+.side__foot button:hover { background: var(--afm-room); color: var(--afm-ink); }
+.side__foot svg { width: 19px; height: 19px; }
+
+.main { min-width: 0; display: flex; flex-direction: column; }
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 14px; padding: 14px 28px; background: rgba(244, 250, 254, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--afm-line); }
+.top__menu { display: none; width: 40px; height: 40px; border-radius: 10px; border: 1.5px solid var(--afm-line); background: #fff; place-items: center; }
+.top__menu svg { width: 20px; height: 20px; }
+.top__title { min-width: 0; margin-right: auto; }
+.top__title h1 { font-size: 22px; }
+.top__title p { font-size: 13.5px; color: var(--afm-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top .select { width: auto; height: 38px; }
+.top__me { flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--afm-blue); color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 14px; }
+.page { padding: 24px 28px 48px; display: grid; gap: 18px; max-width: 1240px; width: 100%; }
+
+/* ---------- Cards, tiles, layout ---------- */
+.card { background: #fff; border: 1px solid var(--afm-line); border-radius: 16px; padding: 20px; min-width: 0; }
+.card h2 { font-size: 17px; }
+.card > h2 { margin-bottom: 4px; }
+.card--fill { display: flex; flex-direction: column; }
+.card--fill .chart { flex: 1; height: auto; min-height: 210px; }
+.card > h2 + .hint { display: block; margin-bottom: 16px; }
+.card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.card__head h2 { font-size: 17px; }
+.grid { display: grid; gap: 18px; }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.g2 { grid-template-columns: 1fr 1fr; }
+.g21 { grid-template-columns: 1.7fr 1fr; }
+.stack { display: grid; gap: 16px; align-content: start; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.row--end { justify-content: flex-end; }
+.tile { background: #fff; border: 1px solid var(--afm-line); border-radius: 16px; padding: 16px 18px; }
+.tile__label { font-size: 13.5px; color: var(--afm-muted); font-weight: 500; }
+.tile__value { font-family: var(--afm-head); font-weight: 700; font-size: 30px; line-height: 1.15; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+.tile__note { font-size: 13px; color: var(--afm-muted); }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.toolbar .input--search { width: 280px; max-width: 100%; }
+.toolbar .select { width: auto; }
+.toolbar .spacer { margin-left: auto; }
+
+/* ---------- Tables ---------- */
+.tablewrap { overflow-x: auto; border: 1px solid var(--afm-line); border-radius: 14px; background: #fff; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th { text-align: left; font-size: 13px; font-weight: 600; color: var(--afm-muted); background: var(--afm-room); padding: 10px 14px; white-space: nowrap; border-bottom: 1px solid var(--afm-line); }
+td { padding: 11px 14px; border-bottom: 1px solid #E8F0F5; vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+tbody tr.is-click { cursor: pointer; }
+tbody tr.is-click:hover { background: var(--afm-room); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td .sub { display: block; font-size: 13px; color: var(--afm-muted); }
+td.q { max-width: 380px; }
+.empty { padding: 26px; text-align: center; color: var(--afm-muted); }
+
+/* ---------- Charts ---------- */
+.chart { position: relative; height: 210px; display: grid; grid-template-columns: 38px 1fr; }
+.chart__y { display: flex; flex-direction: column; justify-content: space-between; font-size: 12px; color: var(--afm-muted); padding-bottom: 24px; text-align: right; padding-right: 8px; font-variant-numeric: tabular-nums; }
+.chart__plot { position: relative; display: flex; align-items: flex-end; gap: 4px; padding-bottom: 24px; background: linear-gradient(#E8F0F5, #E8F0F5) 0 0 / 100% 1px no-repeat, linear-gradient(#E8F0F5, #E8F0F5) 0 calc((100% - 24px) / 2) / 100% 1px no-repeat; border-bottom: 0; }
+.chart__plot::after { content: ""; position: absolute; left: 0; right: 0; bottom: 24px; height: 1px; background: var(--afm-line); }
+.bar { position: relative; flex: 1; height: 100%; display: flex; align-items: flex-end; min-width: 6px; }
+.bar i { width: 100%; max-width: 30px; margin: 0 auto; background: var(--afm-blue); border-radius: 4px 4px 0 0; min-height: 2px; }
+.bar:hover i, .bar:focus-visible i { background: var(--afm-blue-dark); }
+.bar span { position: absolute; left: 50%; bottom: -22px; transform: translateX(-50%); font-size: 12px; color: var(--afm-muted); white-space: nowrap; }
+.tip { position: absolute; z-index: 3; pointer-events: none; background: var(--afm-ink); color: #fff; font-size: 13px; border-radius: 8px; padding: 6px 10px; white-space: nowrap; transform: translate(-50%, -100%); }
+.tip b { font-weight: 600; }
+.hbars { display: grid; gap: 10px; }
+.hbar { display: grid; grid-template-columns: minmax(0, 1fr) 40px; gap: 4px 10px; align-items: center; font-size: 14.5px; }
+.hbar__track { grid-column: 1 / 2; height: 8px; background: var(--afm-room); border-radius: 4px; overflow: hidden; }
+.hbar__track i { display: block; height: 100%; background: var(--afm-blue); border-radius: 0 4px 4px 0; }
+.hbar b { grid-row: 1 / 3; grid-column: 2; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.split { display: flex; height: 14px; border-radius: 7px; overflow: hidden; gap: 2px; background: #fff; }
+.split i:first-child { background: var(--afm-ok); } .split i:last-child { background: var(--afm-bad); }
+.legend { display: flex; gap: 18px; font-size: 13.5px; margin-top: 10px; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; background: var(--afm-ok); }
+.legend span + span::before { background: var(--afm-bad); }
+
+/* ---------- Lists, tags, code ---------- */
+.list { list-style: none; margin: 0; padding: 0; display: grid; }
+.list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid #E8F0F5; }
+.list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.list li:first-child { padding-top: 0; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; font-size: 14.5px; }
+.kv dt { color: var(--afm-muted); } .kv dd { margin: 0; font-weight: 500; text-align: right; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; background: var(--afm-room); border: 1px solid var(--afm-line); border-radius: 8px; padding: 3px 6px 3px 10px; font-family: ui-monospace, Consolas, monospace; }
+.tag button { border: 0; background: none; padding: 0 3px; color: var(--afm-muted); font-size: 15px; line-height: 1; }
+.tag button:hover { color: var(--afm-bad); }
+.code { background: #0F1C24; color: #DDF1FC; border-radius: 12px; padding: 14px 16px; font-family: ui-monospace, Consolas, monospace; font-size: 13.5px; overflow-x: auto; white-space: pre; }
+.radio { display: flex; flex-wrap: wrap; gap: 8px; }
+.radio label { cursor: pointer; }
+.radio input { position: absolute; opacity: 0; }
+.radio span { display: block; padding: 8px 15px; border: 1.5px solid var(--afm-line); border-radius: 10px; background: #fff; font-weight: 500; }
+.radio input:checked + span { border-color: var(--afm-blue); background: var(--afm-sky-soft); color: var(--afm-blue-dark); }
+.radio input:focus-visible + span { outline: 3px solid var(--afm-ink); outline-offset: 2px; }
+.color { display: flex; align-items: center; gap: 10px; }
+.color input[type="color"] { width: 42px; height: 42px; padding: 3px; border: 1.5px solid var(--afm-line); border-radius: 10px; background: #fff; }
+.range { width: 100%; accent-color: var(--afm-blue); }
+
+/* ---------- Drawer, toast ---------- */
+.scrim { position: fixed; inset: 0; background: rgba(15, 28, 36, .45); z-index: 20; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 21; width: 460px; max-width: 100%; background: #fff; display: flex; flex-direction: column; box-shadow: -18px 0 40px rgba(4, 20, 30, .22); }
+.drawer__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--afm-line); }
+.drawer__head h2 { font-size: 18px; }
+.drawer__body { flex: 1; overflow-y: auto; padding: 18px 20px; background: var(--afm-room); display: flex; flex-direction: column; gap: 12px; }
+.iconbtn { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--afm-room); display: grid; place-items: center; }
+.iconbtn:hover { background: var(--afm-sky-soft); }
+.iconbtn svg { width: 18px; height: 18px; }
+.msg { max-width: 88%; font-size: 14.5px; padding: 10px 13px; }
+.msg--bot { align-self: flex-start; background: #fff; border: 1px solid var(--afm-line); border-radius: 6px 16px 16px 16px; }
+.msg--user { align-self: flex-end; background: var(--afm-blue); color: #fff; border-radius: 16px 16px 6px 16px; }
+.msg small { display: block; margin-top: 6px; color: var(--afm-muted); }
+.toast { position: fixed; left: 50%; bottom: 26px; z-index: 30; transform: translateX(-50%); background: var(--afm-ink); color: #fff; border-radius: 12px; padding: 11px 18px; font-weight: 500; box-shadow: 0 10px 30px rgba(4, 20, 30, .3); }
+
+/* ---------- Widget preview ---------- */
+.preview { --pv-head: #8ECFF5; --pv-main: #1B6A96; width: 100%; max-width: 300px; margin: 0 auto; border-radius: 22px; overflow: hidden; border: 1px solid var(--afm-line); background: #fff; box-shadow: 0 14px 34px rgba(19, 78, 112, .18); }
+.preview__cover { text-align: center; padding: 18px 18px 34px; background: var(--pv-head); }
+.preview__cover .portrait { width: 78px; height: 78px; border-width: 3px; }
+.preview__cover h3 { font-size: 17px; margin-top: 10px; }
+.preview__cover p { font-size: 13px; color: #173646; margin-top: 3px; }
+.preview__sheet { margin-top: -18px; background: #fff; border-radius: 18px 18px 0 0; padding: 14px 14px 16px; display: grid; gap: 7px; }
+.preview__q { font-size: 13px; background: var(--afm-room); border: 1px solid var(--afm-line); border-radius: 10px; padding: 7px 10px; }
+.preview__btn { margin-top: 5px; text-align: center; color: #fff; font-weight: 600; font-size: 14px; background: var(--pv-main); border-radius: 10px; padding: 10px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) { .g4 { grid-template-columns: 1fr 1fr; } .g21, .g3 { grid-template-columns: 1fr; } }
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr; }
+  .side { position: fixed; z-index: 15; left: 0; top: 0; width: var(--side); transform: translateX(-102%); transition: transform .2s; }
+  .side.is-open { transform: none; box-shadow: 18px 0 40px rgba(4, 20, 30, .22); }
+  .top__menu { display: grid; }
+  .top { padding: 12px 16px; }
+  .page { padding: 18px 16px 40px; }
+  .g2 { grid-template-columns: 1fr; }
+  .top__title p { display: none; }
+}
+@media (max-width: 560px) {
+  .g4 { grid-template-columns: 1fr; }
+  .top .select { display: none; }
+  .toolbar .input--search, .toolbar .select { width: 100%; }
+  .toolbar .spacer { margin-left: 0; }
+  .tile__value { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div class="login" id="login">
+  <div class="login__card">
+    <div class="login__cover">
+      <div class="portrait" data-face></div>
+      <h1>Assistant admin</h1>
+      <p>Australia Freelance Market</p>
+    </div>
+    <form class="login__form" id="loginForm">
+      <label class="field"><span>Email</span><input class="input" type="email" autocomplete="username" placeholder="you@company.com"></label>
+      <label class="field"><span>Password</span><input class="input" type="password" autocomplete="current-password" placeholder="Your password"></label>
+      <button class="btn" type="submit">Sign in</button>
+      <p class="hint" style="text-align:center">Forgot your password? Ask the site owner to reset it.</p>
+    </form>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div class="app" id="app" hidden>
+  <aside class="side" id="side">
+    <div class="side__brand">
+      <div class="portrait" data-face></div>
+      <div><b>Freelance Market</b><span>Assistant admin</span></div>
+    </div>
+    <nav class="nav" aria-label="Admin pages">
+      <div class="nav__group">Overview</div>
+      <a href="#dashboard" data-nav="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="8" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="12.5" width="7" height="8" rx="1.5"/><rect x="3.5" y="15.5" width="7" height="5" rx="1.5"/></svg>Dashboard</a>
+      <a href="#conversations" data-nav="conversations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>Conversations</a>
+      <a href="#analytics" data-nav="analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analytics<em>3</em></a>
+      <a href="#feedback" data-nav="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v9H4v-9h3Zm0 0 4-8a2 2 0 0 1 2 2v4h5a2 2 0 0 1 2 2.3l-1 6A2 2 0 0 1 17 20H7"/></svg>Feedback</a>
+      <div class="nav__group">Content</div>
+      <a href="#knowledge" data-nav="knowledge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5Z"/><path d="M14 4v5h5M9 13h6M9 17h4"/></svg>Knowledge base</a>
+      <a href="#crawl" data-nav="crawl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Crawl settings</a>
+      <div class="nav__group">Assistant</div>
+      <a href="#prompt" data-nav="prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/></svg>Prompt and tone</a>
+      <a href="#model" data-nav="model"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>Model and cost</a>
+      <a href="#widget" data-nav="widget"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18h3"/></svg>Widget settings</a>
+    </nav>
+    <div class="side__foot">
+      <button id="signOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5v16h4M15 8l4 4-4 4M19 12H9"/></svg>Sign out</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <button class="top__menu" id="menuBtn" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="top__title"><h1 id="pageTitle">Dashboard</h1><p id="pageSub"></p></div>
+      <span class="pill pill--warn">Sample data</span>
+      <select class="select" aria-label="Market"><option>Australia</option><option disabled>Germany (Phase 2)</option><option disabled>New Zealand (Phase 2)</option></select>
+      <div class="top__me" title="Signed in as admin">RK</div>
+    </header>
+
+    <!-- ===== 1. Dashboard ===== -->
+    <section class="page" data-page="dashboard">
+      <div class="grid g4">
+        <div class="tile"><div class="tile__label">Conversations</div><div class="tile__value">312</div><div class="tile__note">Last 14 days</div></div>
+        <div class="tile"><div class="tile__label">Questions answered</div><div class="tile__value">89%</div><div class="tile__note">34 had no answer on the site</div></div>
+        <div class="tile"><div class="tile__label">Rated helpful</div><div class="tile__value">92%</div><div class="tile__note">184 of 200 ratings</div></div>
+        <div class="tile"><div class="tile__label">AI cost</div><div class="tile__value">$1.84</div><div class="tile__note">This month, via OpenRouter</div></div>
+      </div>
+      <div class="grid g21">
+        <div class="card card--fill">
+          <div class="card__head"><div><h2>Conversations per day</h2><span class="hint">Last 14 days</span></div><a class="btn btn--ghost btn--small" href="#analytics">Open analytics</a></div>
+          <div class="chart" id="chartDaily"></div>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <div class="card__head"><h2>Needs an answer</h2><a class="btn btn--ghost btn--small" href="#analytics">See all</a></div>
+            <ul class="list" id="needList"></ul>
+          </div>
+          <div class="card">
+            <div class="card__head"><h2>Knowledge base</h2><span class="pill pill--ok">Up to date</span></div>
+            <dl class="kv"><dt>Pages indexed</dt><dd>212</dd><dt>Last crawl</dt><dd>Today, 02:00</dd><dt>Next crawl</dt><dd>Tomorrow, 02:00</dd></dl>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card__head"><h2>Latest conversations</h2><a class="btn btn--ghost btn--small" href="#conversations">See all</a></div>
+        <div class="tablewrap"><table><thead><tr><th>Time</th><th>First question</th><th class="num">Messages</th><th>Result</th></tr></thead><tbody id="latestRows"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ===== 2. Conversations ===== -->
+    <section class="page" data-page="conversations" hidden>
+      <div class="toolbar">
+        <input class="input input--search" id="convSearch" type="search" placeholder="Search questions" aria-label="Search questions">
+        <select class="select" id="convStatus" aria-label="Result"><option value="">All results</option><option>Answered</option><option>No answer</option></select>
+        <select class="select" id="convRating" aria-label="Rating"><option value="">All ratings</option><option>Helpful</option><option>Not helpful</option><option>No rating</option></select>
+        <select class="select" aria-label="Date range"><option>Last 14 days</option><option>Last 30 days</option><option>This month</option></select>
+        <button class="btn btn--ghost spacer" id="convExport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Export CSV</button>
+      </div>
+      <div class="tablewrap"><table><thead><tr><th>Time</th><th>First question</th><th class="num">Messages</th><th>Result</th><th>Rating</th><th>Device</th></tr></thead><tbody id="convRows"></tbody></table><div class="empty" id="convEmpty" hidden>No conversations match these filters. Clear the search or pick another filter.</div></div>
+      <p class="hint" id="convCount"></p>
+    </section>
+
+    <!-- ===== 3. Analytics ===== -->
+    <section class="page" data-page="analytics" hidden>
+      <div class="grid g3">
+        <div class="tile"><div class="tile__label">Messages per conversation</div><div class="tile__value">3.4</div><div class="tile__note">Average</div></div>
+        <div class="tile"><div class="tile__label">Busiest time</div><div class="tile__value">10–11am</div><div class="tile__note">Sydney time, weekdays</div></div>
+        <div class="tile"><div class="tile__label">Profile links opened</div><div class="tile__value">147</div><div class="tile__note">From freelancer suggestions</div></div>
+      </div>
+      <div class="grid g2">
+        <div class="card"><h2>Top questions</h2><span class="hint">Grouped by topic, last 14 days</span><div class="hbars" id="topQs"></div></div>
+        <div class="card">
+          <h2>Questions with no answer</h2><span class="hint">The site has no content for these. Add a page or FAQ to fix them.</span>
+          <div class="tablewrap"><table><thead><tr><th>Question</th><th class="num">Asked</th><th></th></tr></thead><tbody id="noAnswerRows"></tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. Feedback ===== -->
+    <section class="page" data-page="feedback" hidden>
+      <div class="grid g21">
+        <div class="card">
+          <h2>Ratings</h2><span class="hint">200 answers rated in the last 14 days</span>
+          <div class="split" role="img" aria-label="184 helpful, 16 not helpful"><i style="flex:184"></i><i style="flex:16"></i></div>
+          <div class="legend"><span>Helpful, 184 (92%)</span><span>Not helpful, 16 (8%)</span></div>
+        </div>
+        <div class="tile"><div class="tile__label">Waiting for review</div><div class="tile__value" id="fbOpen">5</div><div class="tile__note">Answers rated not helpful</div></div>
+      </div>
+      <div class="card">
+        <div class="card__head"><div><h2>Answers rated not helpful</h2><span class="hint">Read the answer, fix the source page or the prompt, then mark it reviewed.</span></div></div>
+        <div class="tablewrap"><table><thead><tr><th>Question</th><th>Answer given</th><th>Date</th><th></th></tr></thead><tbody id="fbRows"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ===== 5. Knowledge base ===== -->
+    <section class="page" data-page="knowledge" hidden>
+      <div class="grid g4">
+        <div class="tile"><div class="tile__label">Pages indexed</div><div class="tile__value">212</div><div class="tile__note">1,486 text chunks</div></div>
+        <div class="tile"><div class="tile__label">Freelancer profiles</div><div class="tile__value">148</div><div class="tile__note">3 new this week</div></div>
+        <div class="tile"><div class="tile__label">FAQ answers</div><div class="tile__value">36</div><div class="tile__note">All synced</div></div>
+        <div class="tile"><div class="tile__label">Changed on site</div><div class="tile__value">2</div><div class="tile__note">Will update at next crawl</div></div>
+      </div>
+      <div class="card">
+        <div class="card__head"><div><h2>Add a page</h2><span class="hint">Paste any public URL from the website. It is read, split and indexed.</span></div></div>
+        <form class="row" id="kbAdd"><input class="input" id="kbUrl" style="flex:1; min-width:220px" type="url" placeholder="https://www.australiafreelancemarket.com.au/…" aria-label="Page URL"><button class="btn" type="submit">Add page</button></form>
+      </div>
+      <div class="toolbar">
+        <input class="input input--search" id="kbSearch" type="search" placeholder="Search pages" aria-label="Search pages">
+        <select class="select" id="kbType" aria-label="Page type"><option value="">All types</option><option>Profile</option><option>FAQ</option><option>Category</option><option>Terms</option><option>Page</option></select>
+        <button class="btn btn--ghost spacer" id="kbSync"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Re-sync all</button>
+      </div>
+      <div class="tablewrap"><table><thead><tr><th>Page</th><th>Type</th><th class="num">Chunks</th><th>Last synced</th><th>Status</th><th></th></tr></thead><tbody id="kbRows"></tbody></table></div>
+    </section>
+
+    <!-- ===== 6. Crawl settings ===== -->
+    <section class="page" data-page="crawl" hidden>
+      <div class="grid g2">
+        <div class="card stack">
+          <div><h2>Schedule</h2><span class="hint">How often the website is read again for new and changed pages.</span></div>
+          <div class="field"><span>Frequency</span>
+            <div class="radio"><label><input type="radio" name="freq" checked><span>Daily</span></label><label><input type="radio" name="freq"><span>Weekly</span></label><label><input type="radio" name="freq"><span>Manual only</span></label></div>
+          </div>
+          <label class="field"><span>Start time <span class="hint">Sydney time</span></span><select class="select"><option>02:00</option><option>03:00</option><option>04:00</option><option>23:00</option></select></label>
+          <div class="row"><button class="btn" data-toast="Schedule saved">Save schedule</button><button class="btn btn--ghost" data-toast="Crawl started. This takes a few minutes.">Run crawl now</button></div>
+        </div>
+        <div class="card stack">
+          <div><h2>What to read</h2><span class="hint">Only public pages are read.</span></div>
+          <label class="field"><span>Start URL</span><input class="input" value="https://www.australiafreelancemarket.com.au"></label>
+          <div class="field"><span>Include paths</span><div class="tags" id="incTags"></div></div>
+          <div class="field"><span>Skip paths <span class="hint">from the site's robots.txt</span></span><div class="tags" id="excTags"></div></div>
+          <label class="switch"><input type="checkbox" checked disabled><i></i><span><b>Follow robots.txt</b><span class="hint">Always on. Blocked paths are never read.</span></span></label>
+          <label class="switch"><input type="checkbox" checked><i></i><span><b>Leave out birth year and gender</b><span class="hint">These show on profiles but are not used in answers.</span></span></label>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card__head"><h2>Crawl history</h2></div>
+        <div class="tablewrap"><table><thead><tr><th>Started</th><th>Duration</th><th class="num">Pages read</th><th class="num">New</th><th class="num">Updated</th><th class="num">Removed</th><th>Result</th></tr></thead><tbody id="crawlRows"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ===== 7. Prompt and tone ===== -->
+    <section class="page" data-page="prompt" hidden>
+      <div class="grid g21">
+        <div class="card stack">
+          <div><h2>Instructions for the assistant</h2><span class="hint">This text is sent to the AI model before every conversation.</span></div>
+          <label class="field"><span class="sr">System prompt</span><textarea class="textarea" rows="11">You are the assistant for Australia Freelance Market.
+
+Answer only from the website content you are given. If the answer is not in that content, say you could not find it and offer the support contact. Never guess.
+
+Keep answers short: 2 to 4 sentences, or a short list. Use bold for the key fact.
+When the visitor describes a job, suggest up to 3 matching freelancers with their hourly rate and location.
+Always link the page the answer came from.</textarea></label>
+          <div class="grid g2">
+            <label class="field"><span>Tone</span><select class="select"><option>Friendly and plain</option><option>Professional</option><option>Short and direct</option></select></label>
+            <label class="field"><span>Answer length</span><select class="select"><option>Short</option><option>Medium</option></select></label>
+          </div>
+          <label class="field"><span>Message when no answer is found</span><textarea class="textarea" rows="3">I could not find that on this website, so I will not guess. Our team can help: info@australiafreelancemarket.com.au or +61-2-5592 7526, Mon to Fri 8am to 6pm.</textarea></label>
+          <div class="row"><button class="btn" data-toast="Instructions saved">Save changes</button><button class="btn btn--ghost" data-toast="Restored the last saved version">Undo changes</button></div>
+        </div>
+        <div class="stack">
+          <div class="card stack">
+            <h2>Answer rules</h2>
+            <label class="switch"><input type="checkbox" checked disabled><i></i><span><b>Website content only</b><span class="hint">Always on. Stops made-up answers.</span></span></label>
+            <label class="switch"><input type="checkbox" checked><i></i><span><b>Show source links</b><span class="hint">Under every answer.</span></span></label>
+            <label class="switch"><input type="checkbox" checked><i></i><span><b>Suggest freelancers</b><span class="hint">Profile cards with rate and location.</span></span></label>
+          </div>
+          <div class="card stack">
+            <div><h2>Try it</h2><span class="hint">Test a question with the text on the left before saving.</span></div>
+            <form class="row" id="tryForm"><input class="input" style="flex:1; min-width:160px" placeholder="Ask a test question" aria-label="Test question"><button class="btn btn--ghost" type="submit">Ask</button></form>
+            <div class="msg msg--bot" id="tryOut" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 8. Model and cost ===== -->
+    <section class="page" data-page="model" hidden>
+      <div class="grid g3">
+        <div class="tile"><div class="tile__label">Cost this month</div><div class="tile__value">$1.84</div><div class="tile__note">Budget limit $20.00</div></div>
+        <div class="tile"><div class="tile__label">Cost per conversation</div><div class="tile__value">$0.006</div><div class="tile__note">Average</div></div>
+        <div class="tile"><div class="tile__label">Tokens used</div><div class="tile__value">4.1M</div><div class="tile__note">This month</div></div>
+      </div>
+      <div class="grid g2">
+        <div class="card stack">
+          <div class="card__head" style="margin-bottom:0"><div><h2>OpenRouter</h2><span class="hint">You pay per use on your own account.</span></div><span class="pill pill--ok">Connected</span></div>
+          <div class="field"><span>API key</span><div class="row"><input class="input" style="flex:1; min-width:160px" value="sk-or-••••••••••••4f2a" readonly aria-label="API key, hidden"><button class="btn btn--ghost" data-toast="Paste the new key, then save">Replace key</button></div></div>
+          <label class="field"><span>Answer model <span class="hint">the list loads from your OpenRouter account</span></span><select class="select"><option>openai/gpt-4o-mini</option><option>anthropic/claude-haiku</option><option>google/gemini-flash</option></select></label>
+          <label class="field"><span>Creativity <span class="hint" id="tempOut">0.2, lower sticks closer to the source</span></span><input class="range" id="temp" type="range" min="0" max="1" step="0.1" value="0.2"></label>
+          <div class="grid g2">
+            <label class="field"><span>Longest answer <span class="hint">tokens</span></span><input class="input" type="number" value="400"></label>
+            <label class="field"><span>Monthly budget <span class="hint">USD</span></span><input class="input" type="number" value="20"></label>
+          </div>
+          <label class="switch"><input type="checkbox" checked><i></i><span><b>Email me at 80% of the budget</b><span class="hint">The assistant pauses at 100%.</span></span></label>
+          <div class="row"><button class="btn" data-toast="Model settings saved">Save changes</button></div>
+        </div>
+        <div class="stack">
+          <div class="card"><div class="card__head"><div><h2>Cost per day</h2><span class="hint">Last 14 days, USD</span></div></div><div class="chart" id="chartCost"></div></div>
+          <div class="card"><div class="card__head"><h2>Use by model</h2></div>
+            <div class="tablewrap"><table><thead><tr><th>Model</th><th class="num">Conversations</th><th class="num">Tokens</th><th class="num">Cost</th></tr></thead><tbody><tr><td>openai/gpt-4o-mini</td><td class="num">298</td><td class="num">3.9M</td><td class="num">$1.71</td></tr><tr><td>anthropic/claude-haiku</td><td class="num">14</td><td class="num">0.2M</td><td class="num">$0.13</td></tr></tbody></table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 9. Widget settings ===== -->
+    <section class="page" data-page="widget" hidden>
+      <div class="grid g21">
+        <div class="stack">
+          <div class="card stack">
+            <h2>Text</h2>
+            <label class="field"><span>Assistant name</span><input class="input" value="Freelance Market assistant"></label>
+            <label class="field"><span>Cover heading</span><input class="input" id="wHead" value="Hi, I'm your Freelance Market assistant"></label>
+            <label class="field"><span>Cover text</span><input class="input" id="wText" value="Ask me about freelancers, fees or how introductions work."></label>
+            <label class="field"><span>Greeting in the chat</span><input class="input" value="Hi, welcome! I'm your Freelance Market assistant. How can I help you today?"></label>
+            <div class="field"><span>Popular questions</span>
+              <input class="input" data-wq="0" value="Find an IT programmer in Sydney" aria-label="Popular question 1">
+              <input class="input" data-wq="1" value="What does it cost?" aria-label="Popular question 2">
+              <input class="input" data-wq="2" value="How does an introduction work?" aria-label="Popular question 3">
+            </div>
+          </div>
+          <div class="card stack">
+            <h2>Look and position</h2>
+            <div class="grid g2">
+              <div class="field"><span>Header color</span><div class="color"><input type="color" id="wC1" value="#8ECFF5" aria-label="Header color"><span class="hint" id="wC1t">#8ECFF5</span></div></div>
+              <div class="field"><span>Button color</span><div class="color"><input type="color" id="wC2" value="#1B6A96" aria-label="Button color"><span class="hint" id="wC2t">#1B6A96</span></div></div>
+            </div>
+            <div class="field"><span>Chat icon position</span><div class="radio"><label><input type="radio" name="pos" checked><span>Bottom right</span></label><label><input type="radio" name="pos"><span>Bottom left</span></label></div></div>
+            <label class="switch"><input type="checkbox" checked><i></i><span><b>Floating chat icon</b><span class="hint">On every page.</span></span></label>
+            <label class="switch"><input type="checkbox" checked><i></i><span><b>Search bar on the homepage</b><span class="hint">Above the fold, opens the same chat.</span></span></label>
+            <div class="row"><button class="btn" data-toast="Widget settings saved. Live on the site now.">Save changes</button></div>
+          </div>
+          <div class="card stack">
+            <div><h2>Embed code</h2><span class="hint">Paste once before the closing body tag of the site template.</span></div>
+            <div class="code" id="embed">&lt;script src="https://YOUR-WIDGET-DOMAIN/widget.js"
+        data-market="au" async&gt;&lt;/script&gt;</div>
+            <div class="row"><button class="btn btn--ghost" id="copyEmbed">Copy code</button></div>
+          </div>
+        </div>
+        <div class="card" style="align-self:start; position:sticky; top:86px">
+          <h2>Preview</h2><span class="hint">Updates as you type.</span>
+          <div class="preview" id="pv">
+            <div class="preview__cover"><div class="portrait" data-face></div><h3 id="pvHead"></h3><p id="pvText"></p></div>
+            <div class="preview__sheet"><div class="preview__q" data-pvq="0"></div><div class="preview__q" data-pvq="1"></div><div class="preview__q" data-pvq="2"></div><div class="preview__btn">Start chatting</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Conversation drawer -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Conversation">
+  <div class="drawer__head"><div><h2 id="dTitle">Conversation</h2><p class="hint" id="dMeta"></p></div><button class="iconbtn" id="dClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="drawer__body" id="dBody"></div>
+</aside>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+  /* ---------- Assistant portrait (same character as the widget) ---------- */
+  var FACE = '<svg viewBox="44 34 112 112" xmlns="http://www.w3.org/2000/svg"><path d="M22 204 C22 164 56 148 100 148 C144 148 178 164 178 204 Z" fill="#1B6A96"/><path d="M82 146 L100 178 L118 146 Z" fill="#fff"/><path d="M47 92 C44 36 156 36 153 92 L156 138 C152 152 134 152 132 138 L132 96 L68 96 L68 138 C66 152 48 152 44 138 Z" fill="#2F2420"/><path d="M86 118 h28 v26 c0 12 -28 12 -28 0 Z" fill="#E0A27C"/><ellipse cx="61" cy="94" rx="6" ry="9" fill="#EBB08A"/><ellipse cx="139" cy="94" rx="6" ry="9" fill="#EBB08A"/><path d="M60 86 C60 56 78 44 100 44 C122 44 140 56 140 86 C140 116 122 136 100 136 C78 136 60 116 60 86 Z" fill="#F1BC98"/><path d="M58 88 C52 52 78 36 102 38 C130 38 148 56 142 90 C136 72 124 60 104 58 C90 72 72 76 58 88 Z" fill="#2F2420"/><path d="M71 80 Q80 75 89 79M111 79 Q120 75 129 80" fill="none" stroke="#2F2420" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="80" cy="92" rx="7.5" ry="6.5" fill="#fff"/><ellipse cx="120" cy="92" rx="7.5" ry="6.5" fill="#fff"/><circle cx="80.5" cy="92.5" r="4.4" fill="#3A2A22"/><circle cx="120.5" cy="92.5" r="4.4" fill="#3A2A22"/><circle cx="82" cy="90.8" r="1.5" fill="#fff"/><circle cx="122" cy="90.8" r="1.5" fill="#fff"/><circle cx="71" cy="106" r="7" fill="#F08F8F" opacity=".32"/><circle cx="129" cy="106" r="7" fill="#F08F8F" opacity=".32"/><path d="M100 95 Q96.5 106 101 108" fill="none" stroke="#D9956E" stroke-width="2.2" stroke-linecap="round"/><path d="M88 117 Q100 127 112 117" fill="none" stroke="#B4505C" stroke-width="3.2" stroke-linecap="round"/><path d="M55 92 C50 28 150 28 145 92" fill="none" stroke="#22313A" stroke-width="5.5" stroke-linecap="round"/><rect x="47" y="82" width="14" height="27" rx="7" fill="#22313A"/><rect x="139" y="82" width="14" height="27" rx="7" fill="#22313A"/><path d="M54 108 Q55 130 80 131" fill="none" stroke="#22313A" stroke-width="3.4" stroke-linecap="round"/><rect x="78" y="126.5" width="13" height="9" rx="4.5" fill="#22313A"/></svg>';
+  $$("[data-face]").forEach(function (el) { el.innerHTML = FACE; el.setAttribute("aria-hidden", "true"); });
+
+  /* ---------- Sample data. In the real admin every list comes from the server API. ---------- */
+  var CONVS = [
+    { t: "9 Dec, 10:42", q: "I need a copywriter under $50 an hour", n: 4, s: "Answered", r: "Helpful", d: "Desktop" },
+    { t: "9 Dec, 10:17", q: "What does it cost to use the site?", n: 2, s: "Answered", r: "Helpful", d: "Mobile" },
+    { t: "9 Dec, 09:58", q: "Do you have plumbers in Brisbane?", n: 2, s: "No answer", r: "Not helpful", d: "Mobile" },
+    { t: "9 Dec, 09:31", q: "How does an introduction work?", n: 3, s: "Answered", r: "No rating", d: "Desktop" },
+    { t: "8 Dec, 17:05", q: "Find an IT programmer in Sydney", n: 5, s: "Answered", r: "Helpful", d: "Desktop" },
+    { t: "8 Dec, 15:48", q: "Can I pay the freelancer by credit card?", n: 2, s: "No answer", r: "No rating", d: "Mobile" },
+    { t: "8 Dec, 14:32", q: "Why do freelancers pay an introduction fee?", n: 3, s: "Answered", r: "Helpful", d: "Tablet" },
+    { t: "8 Dec, 11:20", q: "Is there an escrow service?", n: 2, s: "Answered", r: "Helpful", d: "Desktop" },
+    { t: "7 Dec, 16:44", q: "How do I register as a freelancer?", n: 4, s: "Answered", r: "Not helpful", d: "Mobile" },
+    { t: "7 Dec, 13:09", q: "Graphic designer for a logo, Melbourne", n: 6, s: "Answered", r: "Helpful", d: "Desktop" },
+    { t: "7 Dec, 09:15", q: "Do you offer a mobile app?", n: 2, s: "No answer", r: "No rating", d: "Mobile" },
+    { t: "6 Dec, 18:30", q: "How does the star rating work?", n: 2, s: "Answered", r: "No rating", d: "Desktop" }
+  ];
+  var DAILY = [18, 22, 15, 9, 7, 24, 27, 21, 26, 19, 11, 8, 29, 36];
+  var DAYS = ["26 Nov", "27", "28", "29", "30", "1 Dec", "2", "3", "4", "5", "6", "7", "8", "9"];
+  var COST = [0.11, 0.13, 0.09, 0.05, 0.04, 0.14, 0.16, 0.12, 0.15, 0.11, 0.06, 0.05, 0.17, 0.21];
+  var TOPQ = [["Finding a freelancer by skill", 96], ["Fees and what it costs", 61], ["How introductions work", 48], ["Registering as a freelancer", 37], ["Hourly rates", 29], ["Ratings and reviews", 18], ["Escrow and payment", 14]];
+  var NOANS = [["Do you have plumbers in Brisbane?", 9], ["Can I pay the freelancer by credit card?", 7], ["Do you offer a mobile app?", 5], ["Can I hire a team, not one person?", 4]];
+  var FB = [
+    ["How do I register as a freelancer?", "You can register on the registration page. A registration fee applies…", "7 Dec"],
+    ["Do you have plumbers in Brisbane?", "I could not find that on this website, so I will not guess…", "9 Dec"],
+    ["What is the introduction fee exactly?", "The freelancer pays a one-off introduction fee…", "5 Dec"],
+    ["Can I see reviews for Gill?", "Profiles show a star rating based on client feedback…", "4 Dec"],
+    ["Who owns the site?", "Australia Freelance Market is part of the Freelance-Market group…", "2 Dec"]
+  ];
+  var KB = [
+    { p: "Frequently asked questions", u: "/faq", ty: "FAQ", c: 74, l: "Today, 02:00", s: "Synced" },
+    { p: "Terms and conditions", u: "/tac", ty: "Terms", c: 58, l: "Today, 02:00", s: "Synced" },
+    { p: "Free freelancer search", u: "/free-freelancer-search", ty: "Page", c: 6, l: "Today, 02:00", s: "Synced" },
+    { p: "IT-Programmer", u: "/c/IT-Programmer", ty: "Category", c: 3, l: "Today, 02:00", s: "Synced" },
+    { p: "Pankaj, IT-Programmer", u: "/fl/3083", ty: "Profile", c: 5, l: "Today, 02:00", s: "Synced" },
+    { p: "Gill, IT-Programmer", u: "/fl/2523", ty: "Profile", c: 4, l: "Yesterday, 02:00", s: "Changed" },
+    { p: "Reece, Copywriter", u: "/fl/3101", ty: "Profile", c: 4, l: "Today, 02:00", s: "Synced" },
+    { p: "Registration for freelancers", u: "/registration", ty: "Page", c: 11, l: "Yesterday, 02:00", s: "Changed" },
+    { p: "Copywriter", u: "/c/Copywriter", ty: "Category", c: 4, l: "Today, 02:00", s: "Synced" },
+    { p: "About us", u: "/imprint", ty: "Page", c: 5, l: "Today, 02:00", s: "Excluded" }
+  ];
+  var CRAWLS = [["Today, 02:00", "3 min 12 s", 212, 1, 2, 0, "Done"], ["8 Dec, 02:00", "3 min 04 s", 211, 2, 5, 0, "Done"], ["7 Dec, 02:00", "2 min 58 s", 209, 0, 1, 1, "Done"], ["6 Dec, 02:00", "0 min 41 s", 57, 0, 0, 0, "Stopped"], ["5 Dec, 02:00", "3 min 09 s", 210, 1, 3, 0, "Done"]];
+
+  function pill(text) {
+    var k = { Answered: "ok", Helpful: "ok", Synced: "ok", Done: "ok", "No answer": "bad", "Not helpful": "bad", Stopped: "bad", Changed: "warn", Excluded: "", "No rating": "" }[text];
+    return '<span class="pill' + (k ? " pill--" + k : "") + '">' + esc(text) + "</span>";
+  }
+
+  /* ---------- Toast ---------- */
+  var toastEl = $("#toast"), toastT;
+  function toast(msg) { toastEl.textContent = msg; toastEl.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { toastEl.hidden = true; }, 2600); }
+  document.addEventListener("click", function (e) { var b = e.target.closest("[data-toast]"); if (b) toast(b.dataset.toast); });
+
+  /* ---------- Bar chart: one series, hover or focus shows the value ---------- */
+  function barChart(el, values, labels, fmt, unit) {
+    var max = Math.max.apply(null, values), top = Math.ceil(max * 1.1 * (max < 1 ? 20 : 0.2)) / (max < 1 ? 20 : 0.2);
+    var html = '<div class="chart__y"><span>' + fmt(top) + "</span><span>" + fmt(top / 2) + "</span><span>" + fmt(0) + '</span></div><div class="chart__plot">';
+    values.forEach(function (v, i) {
+      html += '<div class="bar" tabindex="0" data-i="' + i + '" aria-label="' + esc(labels[i]) + ": " + fmt(v) + " " + unit + '"><i style="height:' + (v / top * 100) + '%"></i>' + (i % 2 === 1 || i === 0 ? "<span>" + esc(labels[i]) + "</span>" : "") + "</div>";
+    });
+    el.innerHTML = html + "</div>";
+    var plot = $(".chart__plot", el), tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; plot.appendChild(tip);
+    function show(bar) {
+      var i = +bar.dataset.i, fill = $("i", bar);
+      tip.innerHTML = esc(labels[i]) + " <b>" + fmt(values[i]) + "</b> " + unit;
+      tip.style.left = (bar.offsetLeft + bar.offsetWidth / 2) + "px";
+      tip.style.top = (fill.offsetTop - 8) + "px"; tip.hidden = false;
+    }
+    $$(".bar", el).forEach(function (bar) {
+      bar.addEventListener("mouseenter", function () { show(bar); });
+      bar.addEventListener("focus", function () { show(bar); });
+      bar.addEventListener("mouseleave", function () { tip.hidden = true; });
+      bar.addEventListener("blur", function () { tip.hidden = true; });
+    });
+  }
+  barChart($("#chartDaily"), DAILY, DAYS, function (v) { return String(Math.round(v)); }, "conversations");
+  barChart($("#chartCost"), COST, DAYS, function (v) { return "$" + v.toFixed(2); }, "");
+
+  /* ---------- Dashboard ---------- */
+  $("#needList").innerHTML = NOANS.slice(0, 3).map(function (r) { return "<li><span>" + esc(r[0]) + '</span><span class="pill pill--plain">' + r[1] + " times</span></li>"; }).join("");
+  function convRow(c, i, cols) {
+    return '<tr class="is-click" tabindex="0" data-conv="' + i + '"><td style="white-space:nowrap">' + esc(c.t) + '</td><td class="q">' + esc(c.q) + '</td><td class="num">' + c.n + "</td><td>" + pill(c.s) + "</td>" + (cols ? "<td>" + pill(c.r) + "</td><td>" + esc(c.d) + "</td>" : "") + "</tr>";
+  }
+  $("#latestRows").innerHTML = CONVS.slice(0, 5).map(function (c, i) { return convRow(c, i, false); }).join("");
+
+  /* ---------- Conversations: search, filters, CSV export, drawer ---------- */
+  var shown = [];
+  function drawConvs() {
+    var q = $("#convSearch").value.trim().toLowerCase(), s = $("#convStatus").value, r = $("#convRating").value;
+    shown = CONVS.map(function (c, i) { return i; }).filter(function (i) { var c = CONVS[i]; return (!q || c.q.toLowerCase().indexOf(q) > -1) && (!s || c.s === s) && (!r || c.r === r); });
+    $("#convRows").innerHTML = shown.map(function (i) { return convRow(CONVS[i], i, true); }).join("");
+    $("#convEmpty").hidden = shown.length > 0;
+    $("#convCount").textContent = "Showing " + shown.length + " of " + CONVS.length + " sample conversations";
+  }
+  ["#convSearch", "#convStatus", "#convRating"].forEach(function (id) { $(id).addEventListener("input", drawConvs); });
+  drawConvs();
+  $("#convExport").addEventListener("click", function () {
+    var rows = [["Time", "First question", "Messages", "Result", "Rating", "Device"]].concat(shown.map(function (i) { var c = CONVS[i]; return [c.t, c.q, c.n, c.s, c.r, c.d]; }));
+    var csv = rows.map(function (r) { return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(","); }).join("\n");
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "conversations.csv"; a.click();
+    toast("Exported " + shown.length + " conversations");
+  });
+
+  var drawer = $("#drawer"), scrim = $("#scrim");
+  function openConv(i) {
+    var c = CONVS[i];
+    $("#dTitle").textContent = c.q; $("#dMeta").textContent = c.t + ", " + c.d + ", " + c.n + " messages";
+    var ok = c.s === "Answered";
+    $("#dBody").innerHTML = '<div class="msg msg--bot">Hi, welcome! I\'m your Freelance Market assistant. How can I help you today?</div>' +
+      '<div class="msg msg--user">' + esc(c.q) + "</div>" +
+      '<div class="msg msg--bot">' + (ok ? "Sample answer text. The real transcript shows the full answer, the freelancer cards and the source page here.<small>Source: /faq</small>" : "I could not find that on this website, so I will not guess. Our team can help by email or phone.") + "</div>" +
+      '<div class="row" style="margin-top:6px">' + pill(c.s) + pill(c.r) + "</div>";
+    drawer.hidden = false; scrim.hidden = false; $("#dClose").focus();
+  }
+  function closeConv() { drawer.hidden = true; scrim.hidden = true; }
+  document.addEventListener("click", function (e) { var tr = e.target.closest("[data-conv]"); if (tr) openConv(+tr.dataset.conv); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { closeConv(); $("#side").classList.remove("is-open"); }
+    if (e.key === "Enter" && e.target.matches && e.target.matches("[data-conv]")) openConv(+e.target.dataset.conv);
+  });
+  $("#dClose").addEventListener("click", closeConv); scrim.addEventListener("click", closeConv);
+
+  /* ---------- Analytics ---------- */
+  var tqMax = TOPQ[0][1];
+  $("#topQs").innerHTML = TOPQ.map(function (r) { return '<div class="hbar"><span>' + esc(r[0]) + "</span><b>" + r[1] + '</b><div class="hbar__track"><i style="width:' + (r[1] / tqMax * 100) + '%"></i></div></div>'; }).join("");
+  $("#noAnswerRows").innerHTML = NOANS.map(function (r) { return "<tr><td>" + esc(r[0]) + '</td><td class="num">' + r[1] + '</td><td style="text-align:right"><a class="btn btn--ghost btn--small" href="#knowledge">Add content</a></td></tr>'; }).join("");
+
+  /* ---------- Feedback ---------- */
+  function drawFb() {
+    $("#fbRows").innerHTML = FB.length ? FB.map(function (r, i) { return '<tr><td class="q">' + esc(r[0]) + '</td><td class="q"><span class="sub">' + esc(r[1]) + '</span></td><td style="white-space:nowrap">' + esc(r[2]) + '</td><td style="text-align:right; white-space:nowrap"><button class="btn btn--ghost btn--small" data-fb="' + i + '">Mark reviewed</button></td></tr>'; }).join("") : '<tr><td colspan="4" class="empty">Nothing to review. New not-helpful ratings will show here.</td></tr>';
+    $("#fbOpen").textContent = FB.length;
+  }
+  drawFb();
+  document.addEventListener("click", function (e) { var b = e.target.closest("[data-fb]"); if (b) { FB.splice(+b.dataset.fb, 1); drawFb(); toast("Marked as reviewed"); } });
+
+  /* ---------- Knowledge base ---------- */
+  function drawKb() {
+    var q = $("#kbSearch").value.trim().toLowerCase(), ty = $("#kbType").value;
+    var rows = KB.filter(function (k) { return (!q || (k.p + k.u).toLowerCase().indexOf(q) > -1) && (!ty || k.ty === ty); });
+    $("#kbRows").innerHTML = rows.length ? rows.map(function (k) {
+      var i = KB.indexOf(k), off = k.s === "Excluded";
+      return "<tr><td>" + esc(k.p) + '<span class="sub">' + esc(k.u) + '</span></td><td><span class="pill pill--plain">' + esc(k.ty) + '</span></td><td class="num">' + (off ? "0" : k.c) + '</td><td style="white-space:nowrap">' + esc(k.l) + "</td><td>" + pill(k.s) + '</td><td style="text-align:right; white-space:nowrap"><button class="btn btn--ghost btn--small" data-kb-sync="' + i + '"' + (off ? " disabled" : "") + '>Re-sync</button> <button class="btn btn--small ' + (off ? "btn--ghost" : "btn--danger") + '" data-kb-x="' + i + '">' + (off ? "Include" : "Exclude") + "</button></td></tr>";
+    }).join("") : '<tr><td colspan="6" class="empty">No pages match. Clear the search or add the page by URL.</td></tr>';
+  }
+  $("#kbSearch").addEventListener("input", drawKb); $("#kbType").addEventListener("input", drawKb); drawKb();
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-kb-sync]"), b = e.target.closest("[data-kb-x]");
+    if (a) { var k = KB[+a.dataset.kbSync]; k.s = "Synced"; k.l = "Just now"; drawKb(); toast("Page re-synced"); }
+    if (b) { var x = KB[+b.dataset.kbX]; x.s = x.s === "Excluded" ? "Synced" : "Excluded"; drawKb(); toast(x.s === "Excluded" ? "Page excluded from answers" : "Page included again"); }
+  });
+  $("#kbSync").addEventListener("click", function () { KB.forEach(function (k) { if (k.s !== "Excluded") { k.s = "Synced"; k.l = "Just now"; } }); drawKb(); toast("All pages re-synced"); });
+  $("#kbAdd").addEventListener("submit", function (e) {
+    e.preventDefault(); var v = $("#kbUrl").value.trim(); if (!v) { $("#kbUrl").focus(); return; }
+    var path = v.replace(/^https?:\/\/[^/]+/, "") || "/";
+    KB.unshift({ p: "New page", u: path, ty: "Page", c: 1, l: "Just now", s: "Synced" }); $("#kbUrl").value = ""; drawKb(); toast("Page added and indexed");
+  });
+
+  /* ---------- Crawl settings ---------- */
+  function tags(el, list) {
+    el.innerHTML = list.map(function (t, i) { return '<span class="tag">' + esc(t) + '<button type="button" aria-label="Remove ' + esc(t) + '" data-i="' + i + '">×</button></span>'; }).join("");
+    el.onclick = function (e) { var b = e.target.closest("button"); if (b) { list.splice(+b.dataset.i, 1); tags(el, list); } };
+  }
+  tags($("#incTags"), ["/faq", "/tac", "/c/", "/fl/", "/registration", "/free-freelancer-search"]);
+  tags($("#excTags"), ["/portrait/", "/worksample/", "/gmp/"]);
+  $("#crawlRows").innerHTML = CRAWLS.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + '</td><td class="num">' + r[2] + '</td><td class="num">' + r[3] + '</td><td class="num">' + r[4] + '</td><td class="num">' + r[5] + "</td><td>" + pill(r[6]) + "</td></tr>"; }).join("");
+
+  /* ---------- Prompt: try it ---------- */
+  $("#tryForm").addEventListener("submit", function (e) {
+    e.preventDefault(); var v = $("input", e.target).value.trim(); if (!v) return;
+    var out = $("#tryOut"); out.hidden = false;
+    out.innerHTML = "<b>Sample reply.</b> The real admin sends “" + esc(v) + "” to the model with the instructions on the left and shows the answer here.";
+  });
+
+  /* ---------- Model ---------- */
+  $("#temp").addEventListener("input", function (e) { $("#tempOut").textContent = e.target.value + ", lower sticks closer to the source"; });
+
+  /* ---------- Widget settings: live preview, copy embed ---------- */
+  function syncPreview() {
+    $("#pvHead").textContent = $("#wHead").value; $("#pvText").textContent = $("#wText").value;
+    $$("[data-wq]").forEach(function (inp) { $('[data-pvq="' + inp.dataset.wq + '"]').textContent = inp.value; });
+    $("#pv").style.setProperty("--pv-head", $("#wC1").value); $("#pv").style.setProperty("--pv-main", $("#wC2").value);
+    $("#wC1t").textContent = $("#wC1").value.toUpperCase(); $("#wC2t").textContent = $("#wC2").value.toUpperCase();
+  }
+  $$("#wHead, #wText, [data-wq], #wC1, #wC2").forEach(function (el) { el.addEventListener("input", syncPreview); });
+  syncPreview();
+  $("#copyEmbed").addEventListener("click", function () {
+    var text = $("#embed").textContent;
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(function () { toast("Embed code copied"); }, function () { toast("Select the code and copy it by hand"); }); }
+    else { toast("Select the code and copy it by hand"); }
+  });
+
+  /* ---------- Routing ---------- */
+  var PAGES = {
+    dashboard: ["Dashboard", "How the assistant is doing on australiafreelancemarket.com.au"],
+    conversations: ["Conversations", "Every chat with visitors. Open one to read it."],
+    analytics: ["Analytics", "What visitors ask and where the site has no answer"],
+    feedback: ["Feedback", "Thumbs up and thumbs down from visitors"],
+    knowledge: ["Knowledge base", "The website pages the assistant answers from"],
+    crawl: ["Crawl settings", "When and what the assistant reads from the website"],
+    prompt: ["Prompt and tone", "How the assistant speaks and what it may answer"],
+    model: ["Model and cost", "The AI model, your OpenRouter account and spending"],
+    widget: ["Widget settings", "Text, colors and the embed code for the chat widget"]
+  };
+  function go() {
+    var id = location.hash.replace("#", ""); if (!PAGES[id]) id = "dashboard";
+    $$("[data-page]").forEach(function (p) { p.hidden = p.dataset.page !== id; });
+    $$("[data-nav]").forEach(function (a) { if (a.dataset.nav === id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    $("#pageTitle").textContent = PAGES[id][0]; $("#pageSub").textContent = PAGES[id][1];
+    $("#side").classList.remove("is-open"); window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", go);
+  $("#menuBtn").addEventListener("click", function () { $("#side").classList.toggle("is-open"); });
+
+  /* ---------- Sign in and out (design only: the real check happens on the server) ---------- */
+  $("#loginForm").addEventListener("submit", function (e) { e.preventDefault(); $("#login").hidden = true; $("#app").hidden = false; go(); });
+  $("#signOut").addEventListener("click", function () { $("#app").hidden = true; $("#login").hidden = false; location.hash = ""; });
+})();
+</script>
+</body>
+</html>
