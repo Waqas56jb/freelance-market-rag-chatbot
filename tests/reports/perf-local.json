@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-10T14:18:53.089Z",
+  "size": {
+    "rawKb": 52.3,
+    "gzipKb": 18.1
+  },
+  "page": {
+    "withoutWidget": {
+      "dclMs": 397,
+      "loadMs": 397
+    },
+    "withWidget": {
+      "dclMs": 360,
+      "loadMs": 360
+    },
+    "scriptIsAsync": true
+  },
+  "timing": {
+    "count": 10,
+    "ok": 10,
+    "avgMs": 6188,
+    "medianMs": 6747,
+    "maxMs": 7894
+  },
+  "answers": [
+    {
+      "question": "What does it cost?",
+      "status": 200,
+      "outcome": "answered",
+      "ms": 7894
+    },
+    {
+      "question": "How does an introduction work?",
+      "status": 200,
+      "outcome": "answered",
+      "ms": 6795
+    },
+    {
+      "question": "How do I register as a freelancer?",
+      "status": 200,
+      "outcome": "answered",
+      "ms": 6747
+    },
+    {
+      "question": "Find an IT programmer in Sydney",
+      "status": 200,
+      "outcome": "answered",
+      "ms": 5393
+    },
+    {
+      "question": "I need a copywriter",
+      "status": 200,
+      "outcome": "answered",
+      "ms": 6870
+    },
+    {
+      "question": "How does the star rating work?",
+      "status": 200,
+      "outcome": "answered",
+      "ms": 6270
+    },
+    {
+      "question": "Do freelancers pay again for follow-up projects?",
+      "status": 200,
+      "outcome": "answered",
+      "ms": 7244
+    },
+    {
+      "question": "Do you have accountants in Brisbane?",
+      "status": 200,
+      "outcome": "answered",
+      "ms": 6415
+    },
+    {
+      "question": "Where can I read the terms and conditions?",
+      "status": 200,
+      "outcome": "answered",
+      "ms": 5636
+    },
+    {
+      "question": "What is the weather in Paris tomorrow?",
+      "status": 200,
+      "outcome": "no_answer",
+      "ms": 2611
+    }
+  ]
+}

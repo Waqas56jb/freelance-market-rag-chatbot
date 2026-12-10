@@ -1,0 +1,23 @@
+  25 pages read, 133 left
+  paused after 26 pages, 132 left; continues in the next slice
+slice 1 paused: run 3 running, saved pages_read 26, state saved true
+  50 pages read, 194 left
+  paused after 57 pages, 187 left; continues in the next slice
+slice 2 paused: run 3 running, saved pages_read 57, state saved true
+e:\Fiveer client\fiveer 01-12-2026\freelance-market-rag-chatbot\server\node_modules\pg-pool\index.js:45
+    Error.captureStackTrace(err)
+          ^
+
+Error: getaddrinfo ENOTFOUND aws-1-ap-northeast-1.pooler.supabase.com
+    at e:\Fiveer client\fiveer 01-12-2026\freelance-market-rag-chatbot\server\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async finishRun (file:///e:/Fiveer%20client/fiveer%2001-12-2026/freelance-market-rag-chatbot/server/src/crawler/crawl.js:243:3)
+    at async runCrawl (file:///e:/Fiveer%20client/fiveer%2001-12-2026/freelance-market-rag-chatbot/server/src/crawler/crawl.js:208:5)
+    at async file:///C:/Users/HP/AppData/Local/Temp/claude/s/054149868800/scratchpad/slices.mjs:10:7 {
+  errno: -3008,
+  code: 'ENOTFOUND',
+  syscall: 'getaddrinfo',
+  hostname: 'aws-1-ap-northeast-1.pooler.supabase.com'
+}
+
+Node.js v24.19.0

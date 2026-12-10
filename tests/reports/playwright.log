@@ -1,0 +1,39 @@
+
+Running 32 tests using 1 worker
+
+  ok  1 [desktop] › e2e\admin.spec.js:34:3 › sign-in › wrong password is rejected, the right one signs in, logout signs out (15.8s)
+  ok  2 [desktop] › e2e\admin.spec.js:54:3 › every page loads real data › all nine pages (28.9s)
+  ok  3 [desktop] › e2e\admin.spec.js:70:3 › admin tasks › conversations: search, filters, drawer and CSV export (19.8s)
+  ok  4 [desktop] › e2e\admin.spec.js:96:3 › admin tasks › feedback: mark a not-helpful answer as reviewed (16.0s)
+  ok  5 [desktop] › e2e\admin.spec.js:110:3 › admin tasks › knowledge base: add a page, re-sync, exclude and include (44.5s)
+  ok  6 [desktop] › e2e\admin.spec.js:135:3 › admin tasks › crawl settings: change and save the schedule (14.1s)
+  ok  7 [desktop] › e2e\admin.spec.js:154:3 › admin tasks › prompt: an edited text shows up in the next chat answer (32.1s)
+  ok  8 [desktop] › e2e\admin.spec.js:181:3 › admin tasks › model settings: change and save (14.9s)
+  ok  9 [desktop] › e2e\admin.spec.js:202:3 › admin tasks › widget settings: new text and colour show in the widget (23.1s)
+  ok 10 [desktop] › e2e\widget.spec.js:17:1 › floating icon opens the chat card and closes it (6.1s)
+  ok 11 [desktop] › e2e\widget.spec.js:40:1 › the site's own CSS does not reach the widget (5.6s)
+  ok 12 [desktop] › e2e\widget.spec.js:47:1 › popular question works and shows freelancer cards with the right profile URL (34.3s)
+  ok 13 [desktop] › e2e\widget.spec.js:61:1 › typed question gets an answer with a source link, and ratings are saved (19.0s)
+  ok 14 [desktop] › e2e\widget.spec.js:81:1 › inline search bar opens the chat with the question (15.1s)
+  ok 15 [desktop] › e2e\widget.spec.js:90:1 › unknown question shows the fallback with the support contact (10.3s)
+  ok 16 [desktop] › e2e\widget.spec.js:97:1 › script tags in a question are shown as text, never run (8.9s)
+  ok 17 [phone] › e2e\admin.spec.js:34:3 › sign-in › wrong password is rejected, the right one signs in, logout signs out (6.8s)
+  ok 18 [phone] › e2e\admin.spec.js:54:3 › every page loads real data › all nine pages (13.4s)
+  -  19 [phone] › e2e\admin.spec.js:70:3 › admin tasks › conversations: search, filters, drawer and CSV export
+  -  20 [phone] › e2e\admin.spec.js:96:3 › admin tasks › feedback: mark a not-helpful answer as reviewed
+  -  21 [phone] › e2e\admin.spec.js:110:3 › admin tasks › knowledge base: add a page, re-sync, exclude and include
+  -  22 [phone] › e2e\admin.spec.js:135:3 › admin tasks › crawl settings: change and save the schedule
+  -  23 [phone] › e2e\admin.spec.js:154:3 › admin tasks › prompt: an edited text shows up in the next chat answer
+  -  24 [phone] › e2e\admin.spec.js:181:3 › admin tasks › model settings: change and save
+  -  25 [phone] › e2e\admin.spec.js:202:3 › admin tasks › widget settings: new text and colour show in the widget
+  ok 26 [phone] › e2e\widget.spec.js:17:1 › floating icon opens the chat card and closes it (1.9s)
+  ok 27 [phone] › e2e\widget.spec.js:40:1 › the site's own CSS does not reach the widget (1.0s)
+  ok 28 [phone] › e2e\widget.spec.js:47:1 › popular question works and shows freelancer cards with the right profile URL (11.8s)
+  ok 29 [phone] › e2e\widget.spec.js:61:1 › typed question gets an answer with a source link, and ratings are saved (16.7s)
+  ok 30 [phone] › e2e\widget.spec.js:81:1 › inline search bar opens the chat with the question (13.8s)
+  ok 31 [phone] › e2e\widget.spec.js:90:1 › unknown question shows the fallback with the support contact (10.0s)
+  ok 32 [phone] › e2e\widget.spec.js:97:1 › script tags in a question are shown as text, never run (14.2s)
+E2E teardown: 13 conversations marked as test data
+
+  7 skipped
+  25 passed (7.1m)

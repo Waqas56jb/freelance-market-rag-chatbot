@@ -9,6 +9,7 @@ export default function PromptTone() {
   const [settings, setSettings] = useApiData(api.getPromptSettings);
   const [question, setQuestion] = useState("");
   const [reply, setReply] = useState(null);
+  const [asking, setAsking] = useState(false);
   const showToast = useToast();
 
   if (!settings) return null;
@@ -16,8 +17,12 @@ export default function PromptTone() {
   const change = (patch) => setSettings({ ...settings, ...patch });
 
   async function save() {
-    await api.savePromptSettings(settings);
-    showToast("Instructions saved");
+    try {
+      setSettings(await api.savePromptSettings(settings));
+      showToast("Instructions saved");
+    } catch {
+      /* already reported */
+    }
   }
 
   async function undo() {
@@ -28,7 +33,15 @@ export default function PromptTone() {
   async function tryQuestion(e) {
     e.preventDefault();
     const text = question.trim();
-    if (text) setReply(await api.testPrompt(text));
+    if (!text) return;
+    setAsking(true);
+    try {
+      setReply(await api.testPrompt(text, settings));
+    } catch {
+      setReply(null);
+    } finally {
+      setAsking(false);
+    }
   }
 
   return (
@@ -87,7 +100,7 @@ export default function PromptTone() {
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
               />
-              <button className="btn btn--ghost" type="submit">Ask</button>
+              <button className="btn btn--ghost" type="submit" disabled={asking}>{asking ? "Asking…" : "Ask"}</button>
             </form>
             {reply && (
               <div className="msg msg--bot">

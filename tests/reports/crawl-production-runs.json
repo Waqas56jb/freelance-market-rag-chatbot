@@ -1,0 +1,72 @@
+[
+  {
+    "id": "5",
+    "trigger": "manual",
+    "started_at": "2026-12-10T19:06:09.839Z",
+    "finished_at": "2026-12-10T19:22:38.482Z",
+    "seconds": 989,
+    "pages_read": 839,
+    "new_count": 34,
+    "updated_count": 550,
+    "removed_count": 0,
+    "failed_count": 0,
+    "embedding_tokens": 194219,
+    "status": "done"
+  },
+  {
+    "id": "6",
+    "trigger": "manual",
+    "started_at": "2026-12-10T19:31:18.588Z",
+    "finished_at": "2026-12-10T19:47:05.917Z",
+    "seconds": 947,
+    "pages_read": 822,
+    "new_count": 4,
+    "updated_count": 274,
+    "removed_count": 51,
+    "failed_count": 0,
+    "embedding_tokens": 145243,
+    "status": "done"
+  },
+  {
+    "id": "13",
+    "trigger": "manual",
+    "started_at": "2026-12-10T19:57:18.089Z",
+    "finished_at": "2026-12-10T20:13:04.439Z",
+    "seconds": 946,
+    "pages_read": 822,
+    "new_count": 28,
+    "updated_count": 12,
+    "removed_count": 0,
+    "failed_count": 0,
+    "embedding_tokens": 13357,
+    "status": "done"
+  },
+  {
+    "id": "20",
+    "trigger": "manual",
+    "started_at": "2026-12-10T22:25:54.375Z",
+    "finished_at": "2026-12-10T22:41:38.203Z",
+    "seconds": 944,
+    "pages_read": 822,
+    "new_count": 0,
+    "updated_count": 0,
+    "removed_count": 25,
+    "failed_count": 0,
+    "embedding_tokens": 0,
+    "status": "done"
+  },
+  {
+    "id": "25",
+    "trigger": "manual",
+    "started_at": "2026-12-10T23:17:35.461Z",
+    "finished_at": "2026-12-10T23:33:23.792Z",
+    "seconds": 948,
+    "pages_read": 822,
+    "new_count": 0,
+    "updated_count": 50,
+    "removed_count": 7,
+    "failed_count": 0,
+    "embedding_tokens": 12166,
+    "status": "done"
+  }
+]

@@ -1,0 +1,54 @@
+<claude-code-hint v="1" type="plugin" value="vercel@claude-plugins-official" />
+Vercel CLI 58.11.0 (Node.js 24.19.0)
+Deploying freelance-market-api
+Uploading [--------------------] (0.0B/5KB)
+Uploading [=====---------------] (1.4KB/5KB)
+Uploading [====================] (5.0KB/5KB)
+  Inspect         https://vercel.com/us-4e8d/freelance-market-api/GW7ZLHhdJMS643stFcWc8wk2DqAC
+  Production      https://freelance-market-kjk8qo9km-us-4e8d.vercel.app
+Building…
+Building…
+Running build in Washington, D.C., USA (East) – iad1
+Build machine configuration: 2 cores, 8 GB
+Retrieving list of deployment files...
+Downloading 61 deployment files...
+Restored build cache from previous deployment (9wz9ajCjZhh6rBHzPKambuNjjPDH)
+Running "vercel build"
+Vercel CLI 68.9.0
+Warning: Detected "engines": { "node": ">=20" } in your `package.json` that will automatically upgrade when a new major Node.js Version is released. Learn More: https://vercel.link/node-version
+Installing dependencies...
+npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+up to date in 704ms
+74 packages are looking for funding
+run `npm fund` for details
+Build Completed in /vercel/output [7s]
+Deploying outputs...
+[2K[1A[2K[G  Production      https://freelance-market-kjk8qo9km-us-4e8d.vercel.app
+Completing…
+▲ Aliased         https://freelance-market-api.vercel.app
+{
+  "status": "ok",
+  "deployment": {
+    "id": "dpl_GW7ZLHhdJMS643stFcWc8wk2DqAC",
+    "url": "https://freelance-market-kjk8qo9km-us-4e8d.vercel.app",
+    "inspectorUrl": "https://vercel.com/us-4e8d/freelance-market-api/GW7ZLHhdJMS643stFcWc8wk2DqAC",
+    "readyState": "READY",
+    "target": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_GW7ZLHhdJMS643stFcWc8wk2DqAC"
+  },
+  "message": "Deployment freelance-market-kjk8qo9km-us-4e8d.vercel.app ready.",
+  "next": [
+    {
+      "command": "vercel curl https://freelance-market-kjk8qo9km-us-4e8d.vercel.app",
+      "when": "Verify deployment, including when Deployment Protection is enabled"
+    },
+    {
+      "command": "vercel inspect freelance-market-kjk8qo9km-us-4e8d.vercel.app --scope us-4e8d",
+      "when": "Inspect deployment"
+    },
+    {
+      "command": "vercel deploy --prod --scope us-4e8d",
+      "when": "Promote to production"
+    }
+  ]
+}

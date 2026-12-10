@@ -1,0 +1,49 @@
+<claude-code-hint v="1" type="plugin" value="vercel@claude-plugins-official" />
+Vercel CLI 58.11.0 (Node.js 24.19.0)
+Deploying freelance-market-admin
+Uploading [--------------------] (0.0B/66.2KB)
+Uploading [=====---------------] (17.0KB/66.2KB)
+Uploading [===========---------] (36.7KB/66.2KB)
+Uploading [===============-----] (50.6KB/66.2KB)
+Uploading [====================] (66.2KB/66.2KB)
+  Inspect         https://vercel.com/us-4e8d/freelance-market-admin/HuVJk2siKQzAcdR21GTcub83Zayt
+  Production      https://freelance-market-admin-3dfsogek9-us-4e8d.vercel.app
+Building…
+Building…
+Running build in Washington, D.C., USA (East) – iad1
+Build machine configuration: 2 cores, 8 GB
+Retrieving list of deployment files...
+Downloading 41 deployment files...
+Restored build cache from previous deployment (EfkFvwsHw6tefVR5Ng2vPC4QAk5v)
+Running "vercel build"
+Vercel CLI 68.9.0
+Installing dependencies...
+[2K[1A[2K[G  Production      https://freelance-market-admin-3dfsogek9-us-4e8d.vercel.app
+Completing…
+▲ Aliased         https://freelance-market-admin-lac.vercel.app
+{
+  "status": "ok",
+  "deployment": {
+    "id": "dpl_HuVJk2siKQzAcdR21GTcub83Zayt",
+    "url": "https://freelance-market-admin-3dfsogek9-us-4e8d.vercel.app",
+    "inspectorUrl": "https://vercel.com/us-4e8d/freelance-market-admin/HuVJk2siKQzAcdR21GTcub83Zayt",
+    "readyState": "READY",
+    "target": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_HuVJk2siKQzAcdR21GTcub83Zayt"
+  },
+  "message": "Deployment freelance-market-admin-3dfsogek9-us-4e8d.vercel.app ready.",
+  "next": [
+    {
+      "command": "vercel curl https://freelance-market-admin-3dfsogek9-us-4e8d.vercel.app",
+      "when": "Verify deployment, including when Deployment Protection is enabled"
+    },
+    {
+      "command": "vercel inspect freelance-market-admin-3dfsogek9-us-4e8d.vercel.app --scope us-4e8d",
+      "when": "Inspect deployment"
+    },
+    {
+      "command": "vercel deploy --prod --scope us-4e8d",
+      "when": "Promote to production"
+    }
+  ]
+}

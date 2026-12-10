@@ -1,0 +1,10 @@
+2026-12-10T15:08:19.461Z start 202 {"started":true,"message":"Crawl started."}
+2026-12-10T15:08:49.925Z running=true {"id":"4","started":"Today, 02:08","duration":"Running","pagesRead":25,"added":0,"updated":0,"removed":0,"failed":0,"trigger":"manual","result":"Running"}
+2026-12-10T15:09:20.364Z running=true {"id":"4","started":"Today, 02:08","duration":"Running","pagesRead":50,"added":0,"updated":0,"removed":0,"failed":0,"trigger":"manual","result":"Running"}
+2026-12-10T15:09:51.322Z running=true {"id":"4","started":"Today, 02:08","duration":"Running","pagesRead":75,"added":0,"updated":0,"removed":0,"failed":0,"trigger":"manual","result":"Running"}
+2026-12-10T15:10:22.017Z running=true {"id":"4","started":"Today, 02:08","duration":"Running","pagesRead":100,"added":0,"updated":0,"removed":0,"failed":0,"trigger":"manual","result":"Running"}
+2026-12-10T15:10:53.147Z running=true {"id":"4","started":"Today, 02:08","duration":"Running","pagesRead":125,"added":0,"updated":0,"removed":0,"failed":0,"trigger":"manual","result":"Running"}
+2026-12-10T15:11:24.423Z running=true {"id":"4","started":"Today, 02:08","duration":"Running","pagesRead":150,"added":0,"updated":0,"removed":0,"failed":0,"trigger":"manual","result":"Running"}
+2026-12-10T15:11:54.956Z running=true {"id":"4","started":"Today, 02:08","duration":"Running","pagesRead":175,"added":0,"updated":0,"removed":0,"failed":0,"trigger":"manual","result":"Running"}
+2026-12-10T15:12:25.444Z running=true {"id":"4","started":"Today, 02:08","duration":"Running","pagesRead":200,"added":0,"updated":0,"removed":0,"failed":0,"trigger":"manual","result":"Running"}
+2026-12-10T15:12:56.051Z running=false {"id":"4","started":"Today, 02:08","duration":"4 min 31 s","pagesRead":244,"added":0,"updated":0,"removed":0,"failed":0,"trigger":"manual","result":"Done"}

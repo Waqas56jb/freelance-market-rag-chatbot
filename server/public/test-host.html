@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test host – Australia Freelance Market (imitation)</title>
+<style>
+  /* Rough imitation of australiafreelancemarket.com.au, including styles that could leak into a widget. */
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.6 Georgia, serif; color: #333; background: #f3f3f3; }
+  button, input { font: inherit; color: red; border: 3px dashed red; }   /* hostile site styles: must not reach the widget */
+  h1, h2 { font-family: Arial, sans-serif; color: #1b6a96; }
+  .top { background: #fff; border-bottom: 4px solid #8ecff5; }
+  .top__in { max-width: 1100px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .logo { font: 700 20px Arial, sans-serif; color: #1b6a96; text-decoration: none; }
+  nav a { color: #1b6a96; margin-left: 16px; text-decoration: none; font-family: Arial, sans-serif; }
+  .hero { background: linear-gradient(180deg, #8ecff5, #6fbdeb); padding: 48px 20px 56px; text-align: center; }
+  .hero h1 { color: #0f1c24; margin: 0 0 8px; font-size: clamp(26px, 5vw, 40px); }
+  .hero p { margin: 0 0 22px; color: #173646; }
+  main { max-width: 1100px; margin: 0 auto; padding: 32px 20px 140px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .card { background: #fff; border-radius: 8px; padding: 18px 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .cookie { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000; background: #263238; color: #fff; padding: 16px 20px; display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap; font-family: Arial, sans-serif; }
+  .cookie button { background: #f2b544; color: #000; border: 0; padding: 10px 18px; border-radius: 4px; cursor: pointer; }
+  .cookie[hidden] { display: none; }
+  @media (max-width: 600px) { nav { display: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top__in">
+    <a class="logo" href="#">AustraliaFreelanceMarket.com.au</a>
+    <nav><a href="#">Freelancers</a><a href="#">FAQ</a><a href="#">Registration</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Find the perfect freelancer – free of charge</h1>
+  <p>This page imitates the client site to test the widget. The search bar below comes from widget.js.</p>
+  <div id="afm-search"></div>
+</section>
+
+<main>
+  <article class="card"><h2>Free for clients</h2><p>Clients search and request introductions free of charge. Freelancers pay a one-off introduction fee.</p></article>
+  <article class="card"><h2>Transparent hourly rates</h2><p>Every profile shows the hourly rate. No negotiations, no agency margin.</p></article>
+  <article class="card"><h2>Fast introductions</h2><p>Send the free introduction form on a profile and the freelancer contacts you directly.</p></article>
+  <article class="card"><h2>Star ratings</h2><p>Ratings are based on client feedback and professional conduct.</p></article>
+</main>
+
+<div class="cookie" id="cookie-bar" role="region" aria-label="Cookie notice">
+  <span>This website uses cookies to improve your experience.</span>
+  <button type="button" id="cookie-ok">Accept</button>
+</div>
+
+<script src="/test-host.js"></script>
+<script src="/widget.js" data-market="au" async></script>
+</body>
+</html>

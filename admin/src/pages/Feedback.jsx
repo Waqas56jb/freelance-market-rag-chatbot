@@ -14,12 +14,16 @@ export default function Feedback() {
   if (!data) return null;
   const [ratings, answers] = data;
   const total = ratings.helpful + ratings.notHelpful;
-  const percent = (n) => Math.round((n / total) * 100);
+  const percent = (n) => (total ? Math.round((n / total) * 100) : 0);
 
   async function markReviewed(id) {
-    const remaining = await api.markFeedbackReviewed(id);
-    setData([ratings, remaining]);
-    showToast("Marked as reviewed");
+    try {
+      const remaining = await api.markFeedbackReviewed(id);
+      setData([ratings, remaining]);
+      showToast("Marked as reviewed");
+    } catch {
+      /* already reported */
+    }
   }
 
   const columns = [

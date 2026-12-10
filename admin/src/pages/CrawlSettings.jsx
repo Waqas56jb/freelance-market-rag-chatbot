@@ -29,13 +29,21 @@ export default function CrawlSettings() {
   const removeAt = (list, index) => list.filter((_, i) => i !== index);
 
   async function save() {
-    await api.saveCrawlSettings(settings);
-    showToast("Schedule saved");
+    try {
+      setSettings(await api.saveCrawlSettings(settings));
+      showToast("Schedule saved");
+    } catch {
+      /* already reported */
+    }
   }
 
   async function runNow() {
-    await api.startCrawl();
-    showToast("Crawl started. This takes a few minutes.");
+    try {
+      await api.startCrawl();
+      showToast("Crawl started. This takes about 10 minutes.");
+    } catch {
+      /* already reported */
+    }
   }
 
   return (

@@ -1,0 +1,41 @@
+/* ---------- Inline search bar, shown in <div id="afm-search"></div> on the site. Shadow DOM. ---------- */
+:host {
+  all: initial;
+  display: block;
+  font-family: var(--afm-body);
+  color: var(--afm-ink);
+  -webkit-font-smoothing: antialiased;
+}
+*, *::before, *::after { box-sizing: border-box; }
+
+.afm-search {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; max-width: 680px; margin: 0 auto;
+  background: #fff; border: 2px solid var(--afm-blue); border-radius: 999px;
+  padding: 6px 6px 6px 18px;
+  box-shadow: 0 6px 20px rgba(15, 28, 36, .12);
+}
+.afm-search:focus-within { box-shadow: 0 0 0 4px var(--afm-sky-soft), 0 6px 20px rgba(15, 28, 36, .12); }
+.afm-search__icon { flex: none; width: 20px; height: 20px; color: var(--afm-blue); }
+.afm-search__icon svg, .afm-search__go svg { display: block; width: 100%; height: 100%; }
+.afm-search input {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+  font: 400 16px/1.4 var(--afm-body); color: var(--afm-ink); padding: 10px 0;
+}
+.afm-search input::placeholder { color: var(--afm-muted); opacity: 1; }
+.afm-search__go {
+  flex: none; display: inline-flex; align-items: center; gap: 8px;
+  border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--afm-blue); color: #fff;
+  font: 600 15px/1 var(--afm-body); padding: 12px 18px;
+}
+.afm-search__go:hover { background: var(--afm-blue-dark); }
+.afm-search__go:focus-visible { outline: 3px solid var(--afm-ink); outline-offset: 2px; }
+.afm-search__go svg { width: 18px; height: 18px; }
+.afm-search__hint { font-size: 13px; color: var(--afm-muted); text-align: center; margin: 8px 0 0; }
+
+@media (max-width: 480px) {
+  .afm-search { padding-left: 14px; }
+  .afm-search__go span { display: none; }
+  .afm-search__go { padding: 12px; }
+}

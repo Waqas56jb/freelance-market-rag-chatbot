@@ -7,6 +7,7 @@ const TONES = {
   "Not helpful": "bad",
   Stopped: "bad",
   Changed: "warn",
+  Clarifying: "warn",
 };
 
 /* Status pill. The colour follows the text (Answered, No answer, Changed…), or pass tone: ok, warn, bad, plain. */

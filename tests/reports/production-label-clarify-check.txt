@@ -1,0 +1,43 @@
+
+> Ich suche einen Texter
+[answered] first 3231 ms, full 3371 ms
+Ich habe **18 Texter** gefunden. Hier sind 3 passende Vorschläge:
+
+Alle auf der Website ansehen: [Copywriter](https://www.australiafreelancemarket.com.au/c/Copywriter)
+CARDS: Paul (Copywriter, Coffs Harbour/NSW, $40/hr); Cathy (Copywriter, Shellharbour/NSW, $45/hr); Carolyn (Copywriter, Tarragindi/Brisbane, $95/hr)
+
+> Mujhe Sydney mein web designer chahiye
+[answered] first 2373 ms, full 2724 ms
+Mujhe Sydney mein web designer ke liye koi bhi freelancer nahi mila, lekin yahan kuch achay matches hain:
+
+See all on the website: [Web Designer](https://www.australiafreelancemarket.com.au/c/Web%20Designer)
+CARDS: Muhammad (Web Designer, Tarneit/Melbourne, $20/hr); David (Web Designer, Geraldton/WA, $30/hr); David (Web Designer, Geraldton near Perth, $30/hr)
+
+> i need someone
+[clarifying] first 1424 ms, full 1567 ms
+Could you tell me a bit more? What kind of work do you need help with?
+
+> help
+[clarifying] first 1202 ms, full 1618 ms
+Could you tell me a bit more? Are you looking for a freelancer, or do you have a specific question about the marketplace?
+
+> Mujhe Sydney mein web designer chahiye
+[answered] first 4150 ms, full 4574 ms
+Mujhe Sydney mein web designer ki talash mein koi bhi freelancer nahi mila. Lekin yahan kuch achay web designers hain jo aapki madad kar sakte hain:
+
+Website par sab dekhein: [Web Designer](https://www.australiafreelancemarket.com.au/c/Web%20Designer)
+CARDS: Muhammad (Web Designer, Tarneit/Melbourne, $20/hr); David (Web Designer, Geraldton/WA, $30/hr); David (Web Designer, Geraldton near Perth, $30/hr)
+
+> Ich suche einen Texter
+[answered] first 4968 ms, full 5313 ms
+Ich habe **18 Texter** gefunden. Hier sind 3 gute Übereinstimmungen:
+
+Alle auf der Website ansehen: [Copywriter](https://www.australiafreelancemarket.com.au/c/Copywriter)
+CARDS: Paul (Copywriter, Coffs Harbour/NSW, $40/hr); Cathy (Copywriter, Shellharbour/NSW, $45/hr); Carolyn (Copywriter, Tarragindi/Brisbane, $95/hr)
+
+> I need a copywriter
+[answered] first 3238 ms, full 3702 ms
+I found **18 copywriters** available. Here are 3 strong matches for you:
+
+See all on the website: [Copywriter](https://www.australiafreelancemarket.com.au/c/Copywriter)
+CARDS: Paul (Copywriter, Coffs Harbour/NSW, $40/hr); Cathy (Copywriter, Shellharbour/NSW, $45/hr); Carolyn (Copywriter, Tarragindi/Brisbane, $95/hr)

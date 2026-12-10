@@ -1,0 +1,10 @@
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: Baiduspider
+Disallow: /
+
+User-Agent: *
+Disallow: /gmp/
+Disallow: /portrait/
+Disallow: /worksample/

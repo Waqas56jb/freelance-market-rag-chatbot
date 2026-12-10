@@ -1,6 +1,6 @@
-import { useState } from "react";
-import { BrowserRouter, Navigate, Route, Routes, useNavigate } from "react-router-dom";
-import { ToastProvider } from "./components/Toast";
+import { useEffect, useState } from "react";
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import { ToastProvider, useToast } from "./components/Toast";
 import AdminLayout from "./layout/AdminLayout";
 import Analytics from "./pages/Analytics";
 import Conversations from "./pages/Conversations";
@@ -12,26 +12,54 @@ import Login from "./pages/Login";
 import ModelCost from "./pages/ModelCost";
 import PromptTone from "./pages/PromptTone";
 import WidgetSettings from "./pages/WidgetSettings";
+import * as api from "./services/adminApi";
 
-/* Sign-in is design only for now: a flag in memory, lost on reload. Real auth comes with the server. */
+/* Pages after sign-in need a valid token; without one (or when the server says 401) the sign-in page opens. */
+function RequireAuth({ signedIn, children }) {
+  const location = useLocation();
+  return signedIn ? children : <Navigate to="/login" replace state={{ from: location.pathname }} />;
+}
+
 function AdminRoutes() {
-  const [signedIn, setSignedIn] = useState(false);
+  const [signedIn, setSignedIn] = useState(api.isSignedIn);
   const navigate = useNavigate();
+  const showToast = useToast();
 
-  function signIn() {
+  useEffect(() => {
+    const onUnauthorized = () => {
+      setSignedIn(false);
+      showToast("Your session has ended. Please sign in again.");
+    };
+    const onError = (e) => showToast(e.detail);
+    window.addEventListener("afm:unauthorized", onUnauthorized);
+    window.addEventListener("afm:api-error", onError);
+    return () => {
+      window.removeEventListener("afm:unauthorized", onUnauthorized);
+      window.removeEventListener("afm:api-error", onError);
+    };
+  }, [showToast]);
+
+  function signIn(to) {
     setSignedIn(true);
-    navigate("/dashboard");
+    navigate(to || "/dashboard", { replace: true });
   }
 
-  function signOut() {
+  async function signOut() {
+    await api.logout();
     setSignedIn(false);
-    navigate("/login");
+    navigate("/login", { replace: true });
   }
 
   return (
     <Routes>
-      <Route path="/login" element={<Login onSignIn={signIn} />} />
-      <Route element={signedIn ? <AdminLayout onSignOut={signOut} /> : <Navigate to="/login" replace />}>
+      <Route path="/login" element={signedIn ? <Navigate to="/dashboard" replace /> : <Login onSignIn={signIn} />} />
+      <Route
+        element={
+          <RequireAuth signedIn={signedIn}>
+            <AdminLayout onSignOut={signOut} />
+          </RequireAuth>
+        }
+      >
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/conversations" element={<Conversations />} />
         <Route path="/analytics" element={<Analytics />} />

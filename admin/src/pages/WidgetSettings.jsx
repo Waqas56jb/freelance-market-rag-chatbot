@@ -31,8 +31,12 @@ export default function WidgetSettings() {
   }
 
   async function save() {
-    await api.saveWidgetSettings(settings);
-    showToast("Widget settings saved. Live on the site now.");
+    try {
+      setSettings(await api.saveWidgetSettings(settings));
+      showToast("Widget settings saved. Live on the site within a minute.");
+    } catch {
+      /* already reported */
+    }
   }
 
   async function copyEmbed() {

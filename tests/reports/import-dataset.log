@@ -1,0 +1,31 @@
+  embedded 50 pages
+  embedded 100 pages
+  embedded 150 pages
+  embedded 200 pages
+  embedded 250 pages
+  embedded 300 pages
+  embedded 350 pages
+  embedded 400 pages
+  embedded 450 pages
+  embedded 500 pages
+  embedded 550 pages
+  embedded 600 pages
+  embedded 650 pages
+  embedded 700 pages
+
+Dataset: dataset_website-content-crawler_2026-12-10_15-35-58-873.json (1122 items)
+Imported (new pages):          540
+Updated (text changed):        190
+Unchanged:                     0
+Kept as crawled (same words):  51
+Profiles written:              155
+Pages embedded:                730 of 730
+Chunks in the knowledge base:  942
+Embedding tokens / cost:       47147 / $0.0009
+Pages by type in this import:  {"page":17,"terms":1,"category":36,"testimonial":207,"info":7,"news":283,"document":38,"faq":37,"profile":155}
+Skipped:
+   241  same page under a second address (query string)
+    66  identical text to another page
+    25  HTTP 404
+     8  search, sign-in or feed page
+     1  FAQ overview (each FAQ is stored from its own page)

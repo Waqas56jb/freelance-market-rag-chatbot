@@ -21,10 +21,15 @@ export default function KnowledgeBase() {
   if (!data) return null;
   const [stats, types, pages] = data;
 
+  /* Errors are shown by the API layer as a toast; the list stays as it was. */
   async function update(request, message) {
-    const updated = await request;
-    setData([stats, types, updated]);
-    showToast(message);
+    try {
+      const updated = await request;
+      setData([await api.getKnowledgeStats(), types, updated]);
+      showToast(message);
+    } catch {
+      /* already reported */
+    }
   }
 
   function handleAdd(e) {
@@ -100,7 +105,7 @@ export default function KnowledgeBase() {
           <option value="">All types</option>
           {types.map((t) => <option key={t}>{t}</option>)}
         </select>
-        <button type="button" className="btn btn--ghost spacer" onClick={() => update(api.resyncAllKnowledgePages(), "All pages re-synced")}>
+        <button type="button" className="btn btn--ghost spacer" onClick={() => update(api.resyncAllKnowledgePages(), "Re-sync started. The whole site is read again in the background (about 10 minutes).")}>
           <Icon name="sync" />
           Re-sync all
         </button>

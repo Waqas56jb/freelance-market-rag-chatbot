@@ -6,8 +6,8 @@ import Icon from "./Icon";
 import StarterChips from "./StarterChips";
 import UserMessage from "./UserMessage";
 
-/* Header, message list and input form. onAsk(text) returns false while an answer is streaming. */
-export default function ChatScreen({ messages, typing, showStarters, onAsk }) {
+/* Header, message list and input form. onAsk(text) returns false when the question could not be taken (it then stays in the input). */
+export default function ChatScreen({ messages, typing, showStarters, onAsk, onRetry, onNewChat }) {
   const { labels } = config;
   const [draft, setDraft] = useState("");
   const logRef = useRef(null);
@@ -34,14 +34,20 @@ export default function ChatScreen({ messages, typing, showStarters, onAsk }) {
         <div className="afm-face" aria-hidden="true">
           <AssistantCharacter variant="face" />
         </div>
-        <div>
+        <div className="afm-head__text">
           <p className="afm-head__name">{config.assistantName}</p>
-          <p className="afm-head__status">{typing ? labels.statusTyping : labels.statusOnline}</p>
+          <p className={typing ? "afm-head__status afm-head__status--typing" : "afm-head__status"} aria-live="polite">
+            {typing ? labels.statusTyping : labels.statusOnline}
+          </p>
         </div>
+        <button type="button" className="afm-new" onClick={onNewChat} title={labels.newChatHint}>
+          <Icon name="plus" />
+          <span>{labels.newChat}</span>
+        </button>
       </header>
 
       <div className="afm-log" ref={logRef} aria-live="polite">
-        {messages.map((m) => (m.role === "user" ? <UserMessage key={m.id} text={m.text} /> : <BotMessage key={m.id} {...m} />))}
+        {messages.map((m) => (m.role === "user" ? <UserMessage key={m.id} text={m.text} /> : <BotMessage key={m.id} {...m} onRetry={() => onRetry(m.id)} />))}
         {showStarters && <StarterChips questions={config.starterQuestions} onPick={onAsk} />}
       </div>
 

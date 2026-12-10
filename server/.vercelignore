@@ -1,0 +1,7 @@
+# Never upload secrets or local-only files (environment variables are set in Vercel)
+.env
+.env.*
+!.env.example
+node_modules
+tests
+data

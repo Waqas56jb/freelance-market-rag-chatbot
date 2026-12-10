@@ -41,6 +41,12 @@ const config = {
     "How does an introduction work?",
   ],
 
+  /* Embedded widget (widget.js) */
+  position: "Bottom right",
+  floatingIcon: true,
+  homepageSearch: true,
+  searchPlaceholder: "Ask about freelancers, fees or introductions",
+
   supportEmail,
   supportPhone,
   supportHours,
@@ -66,6 +72,13 @@ const config = {
     viewProfile: "View profile",
     helpful: "Helpful",
     notHelpful: "Not helpful",
+    close: "Close chat",
+    open: "Open chat with the Freelance Market assistant",
+    ask: "Ask",
+    thanks: "Thanks for your feedback",
+    newChat: "New chat",
+    newChatHint: "Start a new conversation",
+    retry: "Try again",
   },
 };
 

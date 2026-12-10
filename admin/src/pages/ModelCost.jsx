@@ -3,7 +3,6 @@ import { Card, CardHead } from "../components/Card";
 import DataTable from "../components/DataTable";
 import StatTile from "../components/StatTile";
 import StatusPill from "../components/StatusPill";
-import Switch from "../components/Switch";
 import { useToast } from "../components/Toast";
 import useApiData from "../hooks/useApiData";
 import * as api from "../services/adminApi";
@@ -28,8 +27,12 @@ export default function ModelCost() {
   const change = (patch) => setSettings({ ...settings, ...patch });
 
   async function save() {
-    await api.saveModelSettings(settings);
-    showToast("Model settings saved");
+    try {
+      setSettings(await api.saveModelSettings(settings));
+      showToast("Model settings saved");
+    } catch {
+      /* already reported */
+    }
   }
 
   return (
@@ -39,18 +42,18 @@ export default function ModelCost() {
       </div>
       <div className="grid g2">
         <Card className="stack">
-          <CardHead title="OpenRouter" hint="You pay per use on your own account." style={{ marginBottom: 0 }}>
+          <CardHead title={settings.provider || "OpenRouter"} hint="You pay per use on your own account." style={{ marginBottom: 0 }}>
             {settings.connected && <StatusPill tone="ok">Connected</StatusPill>}
           </CardHead>
           <div className="field">
             <span>API key</span>
             <div className="row">
               <input className="input" style={{ flex: 1, minWidth: 160 }} value={settings.apiKeyMasked} readOnly aria-label="API key, hidden" />
-              <button type="button" className="btn btn--ghost" onClick={() => showToast("Paste the new key, then save")}>Replace key</button>
+              <button type="button" className="btn btn--ghost" onClick={() => showToast("The key is kept on the server: change LLM_API_KEY in server/.env and restart")}>Replace key</button>
             </div>
           </div>
           <label className="field">
-            <span>Answer model <span className="hint">the list loads from your OpenRouter account</span></span>
+            <span>Answer model <span className="hint">models with known prices on your account</span></span>
             <select className="select" value={settings.model} onChange={(e) => change({ model: e.target.value })}>
               {settings.models.map((m) => <option key={m}>{m}</option>)}
             </select>
@@ -77,12 +80,10 @@ export default function ModelCost() {
               <input className="input" type="number" value={settings.monthlyBudget} onChange={(e) => change({ monthlyBudget: e.target.value })} />
             </label>
           </div>
-          <Switch
-            title="Email me at 80% of the budget"
-            hint="The assistant pauses at 100%."
-            checked={settings.budgetAlert}
-            onChange={(budgetAlert) => change({ budgetAlert })}
-          />
+          <p className="note">
+            When this month&apos;s AI spending reaches the budget, the assistant pauses until next month. From 80%, a warning shows at the top of
+            every admin page.
+          </p>
           <div className="row">
             <button type="button" className="btn" onClick={save}>Save changes</button>
           </div>

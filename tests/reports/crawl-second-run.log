@@ -1,0 +1,28 @@
+25 pages read, 133 left
+50 pages read, 194 left
+75 pages read, 169 left
+100 pages read, 144 left
+125 pages read, 119 left
+150 pages read, 94 left
+175 pages read, 69 left
+200 pages read, 44 left
+225 pages read, 19 left
+
+Crawl 2 finished in 413 s
+pages read 244, new 0, updated 38, removed 0, failed 0, embedding tokens 8648
+
+Pages by type and status:
+  category  synced    36
+  faq       synced    36
+  page      synced    15
+  profile   synced    155
+  terms     synced    1
+
+Profiles: 155   Chunks: 256
+
+5 random profiles (compare with the site):
+  Katie | Marketing Expert | $60/hr | Morley/Perth | feature writing, producing marketing material | https://www.australiafreelancemarket.com.au/fl/13830
+  Zahoor | IT-Administrator | $35/hr | Beverley/Adelaide | Network Administration, Installation, hardening of Cisco routers, switches, firewalls, IPS | https://www.australiafreelancemarket.com.au/fl/13642
+  Patrick | Graphic Designer | $50/hr | Manly/Sydney | Sketching, storyboarding, painting, designing, conceptual illustrations, Photoshop artist | https://www.australiafreelancemarket.com.au/fl/10769
+  Margaret | Event Manager | $100/hr | Sydney | Wedding planning, Photographer, cinematographer, make up artist, invitations, wedding gift | https://www.australiafreelancemarket.com.au/fl/12591
+  Paul | Engineer | $75/hr | Melbourne | new builds, Sub-divisions, town planning, architectural design, contractor negotiations, construction documentation | https://www.australiafreelancemarket.com.au/fl/14208

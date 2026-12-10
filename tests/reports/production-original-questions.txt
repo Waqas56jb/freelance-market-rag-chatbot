@@ -1,0 +1,47 @@
+
+> hi
+[answered] first 1921 ms, full 2418 ms
+Hi there! 👋 I can help you find a freelancer or explain how Australia Freelance Market works. What are you looking for?
+
+> what type of services do you provide
+[answered] first 3594 ms, full 4190 ms
+Australia Freelance Market offers **a platform for direct contracts between clients and freelancers**, eliminating the need for costly recruitment agents. Clients can access freelancers for free, while freelancers benefit from a cost-effective alternative to agencies. Additional free services include sample contracts, invoices, and payment options.
+SOURCE: https://www.australiafreelancemarket.com.au/faq/What+advantages+does+Australia+Freelance+Market+offer+to+clients
+
+> what is freelance market ?
+[answered] first 3221 ms, full 4536 ms
+**Australia Freelance Market** is an online platform that connects clients directly with freelancers, eliminating the need for expensive recruitment agencies. Clients can use the service **free of charge**, allowing for significant savings compared to traditional agency fees. The platform facilitates quick comparisons of freelancers and promotes competitive pricing, ensuring clients get the best rates for their projects. You can learn more about it [here](https://www.australiafreelancemarket.com.au/faq/What+advantages+does+Australia+Freelance+Market+offer+to+clients).
+SOURCE: https://www.australiafreelancemarket.com.au/faq/What+advantages+does+Australia+Freelance+Market+offer+to+clients
+
+> i need developer from germany
+[answered] first 2073 ms, full 2439 ms
+This marketplace covers Australia only. However, Freelance Market also operates in Germany. If you're interested, I can help you find Australian freelancers instead!
+SOURCE: https://www.australiafreelancemarket.com.au/faq/How+can+I+become+a+licensee+of+Australia+Freelance+Market
+
+> show me lsit of all developers
+[answered] first 2906 ms, full 3130 ms
+I found **22 developers** across various IT categories. Here are 3 strong matches:
+
+See all on the website: [Web Designer](https://www.australiafreelancemarket.com.au/c/Web%20Designer) · [IT-Administrator](https://www.australiafreelancemarket.com.au/c/IT-Administrator) · [IT-Tester](https://www.australiafreelancemarket.com.au/c/IT-Tester) · [IT-Programmer](https://www.australiafreelancemarket.com.au/c/IT-Programmer)
+CARDS: Gill (IT-Programmer, Hornsby/Sydney, $200/hr); Tim (IT-Tester, Tanah Merah/Brisbane, $100/hr); S. (IT-Administrator, Hurstville/Sydney, $80/hr)
+
+> I need a copywriter
+[answered] first 2776 ms, full 3069 ms
+I found **18 copywriters** available. Here are 3 strong matches:
+
+See all on the website: [Copywriter](https://www.australiafreelancemarket.com.au/c/Copywriter)
+CARDS: Paul (Copywriter, Coffs Harbour/NSW, $40/hr); Cathy (Copywriter, Shellharbour/NSW, $45/hr); Carolyn (Copywriter, Tarragindi/Brisbane, $95/hr)
+
+> cheaper one?
+[answered] first 2971 ms, full 3385 ms
+I found **4 copywriters** who charge less than $40/hr. Here are 3 good matches:
+
+See all on the website: [Copywriter](https://www.australiafreelancemarket.com.au/c/Copywriter)
+CARDS: Lydia (Copywriter, Albury/VIC, $35/hr); Brian (Copywriter, Werribee/VIC, $18/hr); Kirsten (Copywriter, St Ives/Sydney, $30/hr)
+
+> and in Melbourne?
+[answered] first 2603 ms, full 3097 ms
+I couldn't find any copywriters in Melbourne under $40/hr, but here are 2 good matches from nearby in Victoria:
+
+See all on the website: [Copywriter](https://www.australiafreelancemarket.com.au/c/Copywriter)
+CARDS: Lydia (Copywriter, Albury/VIC, $35/hr); Brian (Copywriter, Werribee/VIC, $18/hr)

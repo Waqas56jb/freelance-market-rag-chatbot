@@ -1,0 +1,17 @@
+
+Dataset: dataset_website-content-crawler_2026-12-10_15-35-58-873.json (1122 items)
+Imported (new pages):          0
+Updated (text changed):        0
+Unchanged:                     155
+Kept as crawled (same words):  626
+Profiles written:              155
+Pages embedded:                0 of 0
+Chunks in the knowledge base:  942
+Embedding tokens / cost:       0 / $0.0000
+Pages by type in this import:  {"page":17,"terms":1,"category":36,"testimonial":207,"info":7,"news":283,"document":38,"faq":37,"profile":155}
+Skipped:
+   241  same page under a second address (query string)
+    66  identical text to another page
+    25  HTTP 404
+     8  search, sign-in or feed page
+     1  FAQ overview (each FAQ is stored from its own page)

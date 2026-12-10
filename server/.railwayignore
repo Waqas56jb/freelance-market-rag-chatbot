@@ -1,0 +1,7 @@
+# Never upload secrets or local files to Railway (variables are set in Railway instead)
+.env
+.env.*
+!.env.example
+node_modules
+tests
+data

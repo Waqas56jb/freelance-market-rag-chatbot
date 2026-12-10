@@ -20,7 +20,7 @@ export const NAV_GROUPS = [
     label: "Assistant",
     items: [
       { path: "/prompt", label: "Prompt and tone", icon: "prompt", subtitle: "How the assistant speaks and what it may answer" },
-      { path: "/model", label: "Model and cost", icon: "model", subtitle: "The AI model, your OpenRouter account and spending" },
+      { path: "/model", label: "Model and cost", icon: "model", subtitle: "The AI model, your provider account and spending" },
       { path: "/widget", label: "Widget settings", icon: "widget", subtitle: "Text, colors and the embed code for the chat widget" },
     ],
   },

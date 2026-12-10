@@ -1,0 +1,17 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+
+# Dependencies and builds
+node_modules
+dist
+.vercel
+
+# Test output that is regenerated (reports are kept)
+test-results
+playwright-report
+# Raw Playwright output: failure traces can hold typed form values (e.g. the admin password).
+# The videos are copied to tests/reports/videos, which is kept.
+tests/reports/playwright-output
+tests/reports/e2e-html

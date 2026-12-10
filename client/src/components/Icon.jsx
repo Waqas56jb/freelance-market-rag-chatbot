@@ -7,10 +7,12 @@ const PATHS = {
   chat: <path d="M21 12a8 8 0 0 1-11.6 7.100L4 20l1-4.600A8 8 0 1 1 21 12Z" />,
   send: <path d="M12 19V5M6 11l6-6 6 6" />,
   thumbUp: <path d="M7 11v9H4v-9h3Zm0 0 4-8a2 2 0 0 1 2 2v4h5a2 2 0 0 1 2 2.3l-1 6A2 2 0 0 1 17 20H7" />,
+  close: <path d="M6 6l12 12M18 6 6 18" />,
+  plus: <path d="M12 5v14M5 12h14" />,
   thumbDown: <path d="M17 13V4h3v9h-3Zm0 0-4 8a2 2 0 0 1-2-2v-4H6a2 2 0 0 1-2-2.3l1-6A2 2 0 0 1 7 4h10" />,
 };
 
-const BOLD = new Set(["chevron", "send"]);
+const BOLD = new Set(["chevron", "send", "close", "plus"]);
 
 export default function Icon({ name }) {
   return (
