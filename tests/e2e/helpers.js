@@ -71,3 +71,9 @@ export { expect };
 
 /* The widget lives in Shadow DOM; Playwright locators pierce open shadow roots. */
 export const widget = (page) => page.locator("#afm-widget-host");
+
+/* The AI search field the visitor sees: the sidebar one on desktop, the full-width one on phones (as on the client site). */
+export const searchField = (page) => page.locator(".afm-search").filter({ visible: true }).first();
+export const searchInput = (page) => searchField(page).locator(".afm-sf__input");
+export const searchButton = (page) => searchField(page).locator(".afm-sf__go");
+export const WIDE_HOST = `${API}/test-host-wide.html`;

@@ -135,6 +135,30 @@ To debug, set `RAG_DEBUG=1`: the raw model output and the tool calls are printed
 | Add a market (Phase 2) | insert a row in `fmrc_markets` with its code and base URL (settings fall back to the defaults until saved in the admin). `runCrawl` and `startScheduler` take a market code, but `index.js` and `scripts/crawl.js` call them for `au` only: add calls for the new code. Then embed the widget with `data-market="xx"` |
 | Check answer quality after changes | `cd server && npm run eval` → `tests/reports/chat-eval.md` |
 
+## Switching the AI to OpenRouter (pay per use on the client's own account)
+
+The chat connects to any OpenAI-compatible provider. The switch is **three settings, no code change**: `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`. An automated test (`server/tests/api/openrouter.test.js`) runs the chat against a mock server in OpenRouter's format (`…/api/v1`, an `sk-or-v1-…` key, the model `openai/gpt-4o-mini`) and checks that the model id and key reach the provider, the search tool runs, and tokens and cost are saved.
+
+1. **OpenRouter account.** Sign up at https://openrouter.ai, add credits (pay as you go, no subscription), then **Keys → Create key**. Optional: give the key a credit limit.
+2. **Set the three values** in Vercel: project **freelance-market-api → Settings → Environment Variables** (Production). Replace:
+
+   | Name | Value |
+   |---|---|
+   | `LLM_BASE_URL` | `https://openrouter.ai/api/v1` |
+   | `LLM_API_KEY` | the OpenRouter key (`sk-or-v1-…`), marked *Sensitive* |
+   | `LLM_MODEL` | `openai/gpt-4o-mini` |
+
+   For local runs, the same three lines in `server/.env`.
+3. **Keep `OPENAI_API_KEY`.** It is still used for the search vectors (`text-embedding-3-small`): every stored page was turned into vectors with that model, and questions must use the same one. This costs a few cents a month. (Moving the vectors to OpenRouter too would mean `EMBEDDING_BASE_URL`, `EMBEDDING_API_KEY` and `EMBEDDING_MODEL=openai/text-embedding-3-small`; this was **not tested**.)
+4. **Redeploy** so the new values are used: `cd server && npx vercel deploy --prod --yes` (or *Redeploy* in the Vercel dashboard).
+5. **Check.** Admin → **Model & cost**: the card says *OpenRouter* and *Connected*, the key shows as `sk-…` with its last 4 characters. Ask a question in the widget; in **Conversations** the reply shows the model `openai/gpt-4o-mini`. In OpenRouter's **Activity** page the same call appears. Optionally run `EVAL_API=https://freelance-market-api.vercel.app node scripts/chat-eval.js` (about 100 questions, a few cents).
+6. **Back to OpenAI:** `LLM_BASE_URL=https://api.openai.com/v1`, `LLM_API_KEY=` the OpenAI key, `LLM_MODEL=gpt-4o-mini`, redeploy.
+
+How it behaves on OpenRouter:
+- **Model choice.** The model picked in the admin (**Model & cost → Answer model**, e.g. `gpt-4.1-mini`) is sent as `openai/gpt-4.1-mini`; the page shows "Sent to OpenRouter as …". If `LLM_MODEL` names a model that is not in the admin's price list (e.g. `anthropic/claude-3.5-haiku`), that model is used as written and the admin choice is ignored. The chat needs **tool calls and JSON-schema replies**: OpenAI models support both; test any other model with the evaluation before using it live.
+- **Cost.** OpenRouter returns what it billed for each call (`usage.cost`); that amount is saved per message and counts against the monthly budget in the admin. Providers that do not send it (OpenAI) are priced from the `model_prices` table.
+- **Tokens** are saved per message as before (prompt and completion, all rounds of a reply added up).
+
 ## Tests
 
 | What | Command | Notes |

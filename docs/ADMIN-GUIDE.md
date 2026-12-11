@@ -106,8 +106,9 @@ All website pages the assistant answers from. Each page has a type, and the assi
 - **Texts**: assistant name, cover heading and text, greeting, and the popular questions shown as buttons.
 - **Colours**: header and buttons.
 - **Chat icon position**: bottom right or bottom left.
-- **Floating chat icon** and **Search bar on the homepage** switches.
-- **Embed code**: the line to paste into the website once (see EMBED.md).
+- **Floating chat icon** and **AI search field on the site** switches.
+- **Search field text**: the grey text in the AI search field (default "Ask our AI assistant or search for a freelancer"), and a **short text** for fields narrower than 260 px, e.g. on phones and in narrow side columns (default "Ask our AI assistant"). When the long text does not fit the field completely, the short one is shown.
+- **Embed code**: Line 1 (chat icon, once on every page) and Line 2 (the AI search field, in the "Find a freelancer" box). See EMBED.md.
 
 Changes reach new visitors within about 20 seconds (at most a minute). Visitors who already have the page open see them after reloading.
 

@@ -4,7 +4,7 @@ import { z } from "zod";
 import { config } from "../../config.js";
 import { query } from "../../db.js";
 import { TZ, fmtTokens, fmtUsd, lastDays } from "../../lib/format.js";
-import { chatClient } from "../../llm.js";
+import { chatClient, chatModelId } from "../../llm.js";
 import { HttpError, handle } from "../../middleware/errors.js";
 import { MAX_MESSAGE } from "../public.js";
 import { answerQuestion, monthSpendUsd } from "../../rag/chat.js";
@@ -50,7 +50,8 @@ const widgetBody = z.object({
   position: z.enum(POSITIONS),
   floatingIcon: z.boolean(),
   homepageSearch: z.boolean(),
-  searchPlaceholder: line(120).optional(),
+  searchPlaceholder: line(120).min(2).optional(),
+  searchPlaceholderShort: line(60).min(2).optional(),
   supportEmail: z.string().email().optional(),
   supportPhone: line(40).optional(),
   supportHours: line(80).optional(),
@@ -78,8 +79,9 @@ async function availableModels(prices) {
 
 function embedCode(req, market) {
   const base = config.PUBLIC_URL ?? `${req.protocol}://${req.get("host")}`;
-  return `<script src="${base.replace(/\/$/, "")}/widget.js"\n        data-market="${market.code}" async></script>`;
+  return `<script src="${base.replace(/\/$/, "")}/widget.js" data-market="${market.code}" async></script>`;
 }
+const SEARCH_CODE = `<div class="afm-search"></div>`;
 
 export function settingsRoutes() {
   const r = Router();
@@ -125,7 +127,7 @@ export function settingsRoutes() {
     const [stored, prices] = await Promise.all([getSetting(req.market.id, "model"), getSetting(req.market.id, "model_prices")]);
     const { budgetAlert: _unused, ...settings } = stored;
     const { models, connected } = await availableModels(prices);
-    res.json({ ...settings, models, connected, provider: providerName(), apiKeyMasked: maskKey(config.llmKey) });
+    res.json({ ...settings, models, connected, provider: providerName(), activeModel: chatModelId(settings.model, prices), apiKeyMasked: maskKey(config.llmKey) });
   }));
 
   r.get("/model/list", handle(async (req, res) => {
@@ -144,7 +146,7 @@ export function settingsRoutes() {
     const { budgetAlert: _unused, ...kept } = { ...current, ...body };
     const saved = await saveSetting(req.market.id, "model", { ...kept, model, minSimilarity: body.minSimilarity ?? current.minSimilarity ?? DEFAULT_SETTINGS.model.minSimilarity });
     const { models, connected } = await availableModels(prices);
-    res.json({ ...saved, models, connected, provider: providerName(), apiKeyMasked: maskKey(config.llmKey) });
+    res.json({ ...saved, models, connected, provider: providerName(), activeModel: chatModelId(saved.model, prices), apiKeyMasked: maskKey(config.llmKey) });
   }));
 
   r.get("/model/usage", handle(async (req, res) => {
@@ -183,14 +185,14 @@ export function settingsRoutes() {
 
   /* ---------- Widget ---------- */
   r.get("/widget", handle(async (req, res) => {
-    res.json({ ...(await getSetting(req.market.id, "widget")), positions: POSITIONS, embedCode: embedCode(req, req.market) });
+    res.json({ ...(await getSetting(req.market.id, "widget")), positions: POSITIONS, embedCode: embedCode(req, req.market), searchCode: SEARCH_CODE });
   }));
 
   r.put("/widget", handle(async (req, res) => {
     const body = widgetBody.parse(req.body ?? {});
     const current = await getSetting(req.market.id, "widget");
     const saved = await saveSetting(req.market.id, "widget", { ...current, ...body, starterQuestions: body.starterQuestions ?? body.popularQuestions });
-    res.json({ ...saved, positions: POSITIONS, embedCode: embedCode(req, req.market) });
+    res.json({ ...saved, positions: POSITIONS, embedCode: embedCode(req, req.market), searchCode: SEARCH_CODE });
   }));
 
   return r;

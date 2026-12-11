@@ -45,7 +45,9 @@ const config = {
   position: "Bottom right",
   floatingIcon: true,
   homepageSearch: true,
-  searchPlaceholder: "Ask about freelancers, fees or introductions",
+  searchPlaceholder: "Ask our AI assistant or search for a freelancer",
+  /* Used when the search field is narrower than 260 px. */
+  searchPlaceholderShort: "Ask our AI assistant",
 
   supportEmail,
   supportPhone,

@@ -190,7 +190,7 @@ export const saveModelSettings = (settings) =>
   });
 
 /* ---------- Widget settings ---------- */
-const WIDGET_FIELDS = ["assistantName", "coverHeading", "coverText", "greeting", "popularQuestions", "headerColor", "buttonColor", "position", "floatingIcon", "homepageSearch"];
+const WIDGET_FIELDS = ["assistantName", "coverHeading", "coverText", "greeting", "popularQuestions", "headerColor", "buttonColor", "position", "floatingIcon", "homepageSearch", "searchPlaceholder", "searchPlaceholderShort"];
 export const getWidgetSettings = () => get("/api/admin/widget");
 export const saveWidgetSettings = (settings) => send("PUT", "/api/admin/widget", pick(settings, WIDGET_FIELDS));
 

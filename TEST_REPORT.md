@@ -1,6 +1,6 @@
-# Test report: Milestone 1 (pre-delivery fixes)
+# Test report: Milestone 1 (pre-delivery fixes, and the client's change requests of 11 December)
 
-Date: 11 December 2026 (runs on 10 December, UTC). Everything below was run against the **real shared Supabase database**, the **real website** and the **real OpenAI API**, on the **live Vercel deployment** unless it says "local". Test data lives in its own markets (`test`, `test-crawl`) or is flagged `is_test`, and was removed after the runs. The database rule held: only `fmrc_` objects were created or changed (migration 007 changes two `fmrc_` check constraints).
+Date: 12 December 2026. The client's change requests (AI search field, embed code, OpenRouter) are in sections G and H; their last full runs were on 11 December, 19:40–20:45 UTC. The earlier fixes ran on 10 December, UTC. Everything below was run against the **real shared Supabase database**, the **real website** and the **real OpenAI API**, on the **live Vercel deployment** unless it says "local". Test data lives in its own markets (`test`, `test-crawl`) or is flagged `is_test`, and was removed after the runs. The database rule held: only `fmrc_` objects were created or changed (migration 007 changes two `fmrc_` check constraints).
 
 ## What was fixed in this round
 
@@ -18,13 +18,13 @@ Date: 11 December 2026 (runs on 10 December, UTC). Everything below was run agai
 | Area | Tool | Result | Details |
 |---|---|---|---|
 | A. Unit tests | vitest | **63 / 63 passed** | `server/tests/unit/` |
-| B. API tests | vitest + supertest | **90 / 90 passed** | `server/tests/api/` |
+| B. API tests | vitest + supertest | **93 / 93 passed** | `server/tests/api/` (90 API + 3 OpenRouter with a mock provider) |
 | C. Database and crawl tests | vitest + pg | **16 / 16 passed** | `server/tests/db/` (14 database, 2 crawl) |
-| D. Chat evaluation on production | `npm run eval` with `EVAL_API` | **100 / 100** (seed 13/13, real 87/87); first word 1.87 s, full answer 2.32 s on average; $0.00115 per conversation | [chat-eval-production.md](tests/reports/chat-eval-production.md) |
-| E. End-to-end with video on production | Playwright | **34 passed, 0 failed**, 8 skipped by design (desktop and phone) | [videos-production/](tests/reports/videos-production/) |
+| D. Chat evaluation on production | `npm run eval` with `EVAL_API` | **100 / 100** (seed 13/13, real 87/87), run again after the search-field and OpenRouter changes were deployed; first word 2.02 s, full answer 2.60 s on average (real data, per answer); $0.00115 per conversation | [chat-eval-production.md](tests/reports/chat-eval-production.md) |
+| E. End-to-end with video on production | Playwright | **55 passed, 0 failed**, 8 skipped by design (desktop and phone; tablet for the search field) | [videos-production/](tests/reports/videos-production/) |
 | F. Crawl on production | admin "Run now", 5 runs | first run **839 pages in 16 min 29 s, 0 failed**; final runs: 822 pages, 0 failed, **no duplicates** | section F, [crawl-production-runs.json](tests/reports/crawl-production-runs.json) |
 
-All 169 server tests (A + B + C) passed in one run after the last code change. Machine-readable results: [vitest-results.json](tests/reports/vitest-results.json), [e2e-results.json](tests/reports/e2e-results.json), [chat-eval-production.json](tests/reports/chat-eval-production.json). Logs: [playwright-production.log](tests/reports/playwright-production.log), [chat-eval-production.log](tests/reports/chat-eval-production.log).
+All 172 server tests (A + B + C) passed in one run after the last code change (local, 12 December). Machine-readable results: [vitest-results.json](tests/reports/vitest-results.json), [e2e-results.json](tests/reports/e2e-results.json), [chat-eval-production.json](tests/reports/chat-eval-production.json). Logs: [playwright-production.log](tests/reports/playwright-production.log), [chat-eval-production.log](tests/reports/chat-eval-production.log).
 
 **How to run them again:**
 
@@ -56,7 +56,7 @@ As before (chunker, hash, robots.txt, URL rules, cost, migration guard, crawl sc
 | **Newsletter addresses** | `/nl/166&Title:` and `/nl/166→Title` are one page; `newsletterKey` matches spellings with `:`, `’`, `%E2%86%92` |
 | **Newsletter footer** | footer-only sub-pages parse to empty text; footer pages from two issues parse to the same text |
 
-## B. API tests: 90 / 90
+## B. API tests: 93 / 93
 
 As before, plus: the **Clarifying** filter on Conversations; the dashboard note counts clarifying questions; `PUT /model` no longer stores `budgetAlert` and `GET /model` does not return it; **budget banner data** in `GET /me` and the usage report: `ok` below 80%, `warning` from 80%, `stopped` at 100%, and the chat then answers `limited`.
 
@@ -75,7 +75,7 @@ Migration `007_clarifying_outcome.sql` was applied with `npm run migrate` and pa
 
 ## D. Chat evaluation on production
 
-**100 / 100 passed** on the live streaming API (run `eval-mxi5ze9o`, after all answer fixes were deployed; [chat-eval-production.md](tests/reports/chat-eval-production.md)). An earlier run the same evening, before the label fix, also passed 100 / 100.
+**100 / 100 passed** on the live streaming API (latest run `eval-mxjeg65c`, 11 December 19:58 UTC, after the search-field and OpenRouter changes were deployed; [chat-eval-production.md](tests/reports/chat-eval-production.md)). The table below is from the earlier run `eval-mxi5ze9o` (10 December), which also passed 100 / 100; the latest run: real data 87/87, first word avg 2023 ms (median 2017 ms, 90th percentile 2661 ms), full answer avg 2599 ms, $0.0963 for the run, $0.00115 per conversation; seed 13/13.
 
 | Data | Questions | Passed | Avg. first word | Avg. full answer | Run cost | Avg. cost per conversation |
 |---|---|---|---|---|---|---|
@@ -92,7 +92,7 @@ Extra production checks ([production-label-clarify-check.txt](tests/reports/prod
 
 ## E. End-to-end tests on production (Playwright, video on)
 
-**34 passed, 0 failed, 8 skipped by design** on the live widget, API and admin, in each of three full runs: after fixes 1–4, after the label fix, and **after the final crawl** (4.3 minutes; the videos and the log are from this last run). Two projects: **desktop 1440×900** and **phone 390×844** (Chromium in mobile mode with touch).
+**Latest full run (11 December, after the search-field and OpenRouter changes): 55 passed, 0 failed, 8 skipped by design**, including the 21 search-field tests of section G and every test below. Earlier: **34 passed, 0 failed, 8 skipped by design** on the live widget, API and admin, in each of three full runs: after fixes 1–4, after the label fix, and **after the final crawl** (4.3 minutes; the videos and the log are from this last run). Two projects: **desktop 1440×900** and **phone 390×844** (Chromium in mobile mode with touch).
 
 | Test | Desktop | Phone |
 |---|---|---|
@@ -158,7 +158,9 @@ Cost of the five crawls: 364,985 embedding tokens ≈ **$0.007**. A crawl of an 
 
 ## Clean-up
 
-After the last runs: the E2E runs marked their conversations as tests; the eval removed its 84 conversations and the `test` market; the 7 production check sessions (`e2e-final-check-…`: label and clarifying checks) were marked as tests; `npm run cleanup:test` then deleted **28 test conversations**. The crawl test deletes its own market (`test-crawl`; also covered by the clean-up script).
+**After the client's change requests (12 December):** the E2E runs marked their 33 conversations as tests, the evaluation removed its 84 conversations and the `test` market, the OpenRouter mock test removed its own; `npm run cleanup:test` then found nothing left. Left in the live database: **4 conversations**, none created by tests: the two below, and two started on 11 December at 10:12 UTC ("Who can help me with an AI project?") and 18:01 UTC ("Find an IT programmer in Sydney"), when no test or script of ours was running (visitors or manual checks of the demo), so they were kept. Live widget settings checked: the default field texts and cover heading.
+
+**Earlier round:** After the last runs: the E2E runs marked their conversations as tests; the eval removed its 84 conversations and the `test` market; the 7 production check sessions (`e2e-final-check-…`: label and clarifying checks) were marked as tests; `npm run cleanup:test` then deleted **28 test conversations**. The crawl test deletes its own market (`test-crawl`; also covered by the clean-up script).
 
 Left in the live database: **2 conversations**, both not created by tests: the real visitor conversation from before (session `461e2331…`, "Find an IT programmer in Sydney") and one started at 21:52 UTC on 10 December ("Do I need to pay monthly?", session `539326e4…`), when no test or script was running: a visitor or a manual check, so it was kept. No test pages, no test markets, no running crawl. Settings checked after the admin tests: prompt, model (budget $20, no `budgetAlert`), widget and crawl settings as before.
 
@@ -180,11 +182,39 @@ Secret scan over the whole project (OpenAI keys, JWTs, Postgres URLs with passwo
 | Eval | "developer from germany" answered in Indonesian or Turkish; a made-up sister site for Brazil | Reply language named explicitly; unknown sites removed |
 | E2E | Typing dots after 976 ms; "Copywriter in Melbourne" said "3 matches" with no cards | History merged later; widened results handed over |
 
+## G. AI search field in the "Find a freelancer" box (client change, 11 December 2026)
+
+The AI field replaces the site's "Enter search term" field: `<div class="afm-search"></div>` (Line 2 in docs/EMBED.md). Placeholder "Ask our AI assistant or search for a freelancer", short text "Ask our AI assistant" below 260 px or when the long text does not fit; both are editable in **Widget Settings**. Test pages: [test-host.html](https://freelance-market-api.vercel.app/test-host.html) (copy of the site layout, 220 px left column, hostile site CSS) and [test-host-wide.html](https://freelance-market-api.vercel.app/test-host-wide.html) (wide container; `?w=180` sets its width).
+
+Full production E2E run after the last deploy (11 December, 19:40 UTC): **55 passed, 0 failed, 8 skipped by design** (desktop 1440×900, phone 390×844, and tablet 820×1180 with touch for the search field; video on). New file `tests/e2e/search-field.spec.js`, 7 tests × 3 projects, all passed:
+
+| Test | Desktop | Phone | Tablet |
+|---|---|---|---|
+| Field widths 180, 220, 320, 768, 1200 px and full width: field = 100% of the container, 26 px high, "»" button 30×26 inside, no page overflow, whole placeholder readable | ✅ | ✅ (180, 220, 320, full 360) | ✅ (180, 220, 320, 768, full 790) |
+| In the "Find a freelancer" box (sidebar on desktop, full-width box on phones), looks like the site's field (#ccc border, white, Work Sans, grey "»" button) despite hostile CSS on input, button, form, `div:empty`, `[class*=search]` | ✅ | ✅ | ✅ |
+| A question typed in the field opens the chat and gets an answer **with a source link** to the client site | ✅ | ✅ | ✅ |
+| Only a skill ("copywriter") shows freelancer cards with profile links | ✅ | ✅ | ✅ |
+| Empty submit (button and Enter) just opens the chat | ✅ | ✅ | ✅ |
+| Floating icon still works and shares the conversation with the field (2 questions, one session in `/api/chat/history`) | ✅ | ✅ | ✅ |
+| Keyboard only: Tab to the field, type, Enter; Escape closes | ✅ | ✅ | ✅ |
+| Admin: a placeholder changed in Widget Settings shows on the widget (short text in the 200 px sidebar, long text in the wide field); restored afterwards | ✅ | skipped* | – |
+
+The tablet layout keeps the 220 px left column (the field is 200 px, like desktop). Measured (production): 180 px → "Ask our AI assistant", 127 of 133 px of room, 13 px text; 320 px → short text (the long one needs 317 px); 768 and 1200 px → full text, 14 px. On phones and tablets fields of 260 px and more use 16 px text (768 px on the tablet: full text, 363 of 713 px).
+
+Screenshots: [tests/reports/search-field-production/](tests/reports/search-field-production/). Videos: `videos-production/{desktop,phone,tablet}-ai-search-field-*.webm` (21 from the last run). Server tests after the change: 172 / 172 (local). The test conversations were deleted afterwards (`npm run cleanup:test`); the widget settings were checked: restored.
+
+## H. OpenRouter readiness (client request 3)
+
+- **The switch is three settings, no code change:** `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`. Checking this found one gap, now fixed: the model picked in the admin (`gpt-4o-mini`) was sent without the `openai/` prefix that OpenRouter needs. Now `LLM_MODEL` decides how names are written (`openai/gpt-4o-mini` → the admin's choice is sent as `openai/<model>`; on OpenRouter the prefix is added anyway). On OpenRouter the cost saved is OpenRouter's own bill (`usage.cost`); otherwise the price table. Steps: [docs/HANDOVER.md](docs/HANDOVER.md), "Switching the AI to OpenRouter".
+- **Automated test** `server/tests/api/openrouter.test.js`, **3 / 3 passed** (local, part of the 172): a mock OpenAI-compatible server at `http://127.0.0.1:<port>/api/v1` (OpenRouter's path), key `sk-or-v1-…`, model `openai/gpt-4o-mini`. Checked: both streamed rounds reach `/api/v1/chat/completions` with model `openai/gpt-4o-mini` and that key; the search tool runs (embeddings also go to the mock); the answer is `answered`; the saved message has model `openai/gpt-4o-mini`, **2700 prompt and 80 completion tokens** (both rounds) and cost **$0.000453** (OpenRouter's `usage.cost` 0.000190 + 0.000262, plus the embedding); without `usage.cost` the price table gives $0.000454; model-name rules for prefixed, unprefixed and non-OpenAI models.
+- **Real OpenRouter calls: skipped.** There is no `OPENROUTER_API_KEY` (or any OpenRouter key) in `server/.env`, so the 5 real questions were not run.
+- Production still runs on OpenAI (`LLM_MODEL=gpt-4o-mini`): the change keeps the same model id there, and the 100-question evaluation after the deploy passed (section D).
+
 ## Known problems
 
 1. **Rotate the secrets.** The OpenAI key, Supabase service-role key, database password, JWT secret and admin password were shared in a chat during development. Rotate them, update `server/.env` and the Vercel variables (docs/DEPLOY.md), redeploy.
 2. **Some newsletter links on the website open an empty page** (e.g. "Should I have Worker's Compensation Insurance?" in News 127). The website must fix them; nothing is stored for them.
-3. **The widget is not on the website yet.** The embed code is ready (docs/EMBED.md); it needs access to the Joomla admin.
+3. **The widget is not on the website yet**, so the field was tested on copies of the layout (test-host pages), not on the real Joomla page. The two embed lines are ready (docs/EMBED.md). The site has **two** "Find a freelancer" boxes (left column, and one shown only on phones): the old field must be replaced in both. Joomla's TinyMCE editor strips the empty `<div class="afm-search"></div>`, so use the code view or "Editor - None". In fields narrower than 260 px the text is 13 px, so iPhones may zoom in a little when the field is tapped; at 260 px and more phones get 16 px (no zoom).
 4. **The website contradicts itself on client fees** (one FAQ mentions "1.0% of the freelancer's total turnover"; others say free for clients). Fix the page, then re-sync it.
 5. **No sister-site address for Germany.** The website names Freelance Market in Germany but gives no address, so the answer says "Freelance Market also operates in Germany" without a link. For countries the site does not mention, no site is suggested.
 6. **Some category pages list people from other categories** (e.g. Engineer). The site's own lists are like this; the cards use each profile's own category.
@@ -199,3 +229,5 @@ Secret scan over the whole project (OpenAI keys, JWTs, Postgres URLs with passwo
 15. **`npm audit`:** 4 moderate warnings in cheerio's `css-what`, accepted (it parses only the site's own pages).
 16. **The development machine's network was unreliable** (DNS failures, slow answers). One API test failed once because of it and was made independent of timing; runs that hit DNS failures were repeated. All numbers above are from complete runs.
 17. **Re-running the old dataset import** would store some newsletter addresses in the old spellings again; the next crawl removes them. The import is a one-time step and is not needed any more.
+18. **OpenRouter was tested only against a mock server.** No OpenRouter key exists yet, so no real OpenRouter call was made. Any model other than OpenAI's must support tool calls and JSON-schema replies; run the evaluation before using one live. Moving the search vectors to OpenRouter as well was not tested (they stay on OpenAI, a few cents a month).
+19. **On OpenRouter the admin's "Use by model" shows `openai/gpt-4o-mini`** as a separate line from the earlier `gpt-4o-mini` messages.

@@ -1,41 +1,86 @@
-/* ---------- Inline search bar, shown in <div id="afm-search"></div> on the site. Shadow DOM. ---------- */
+/* ---------- AI search field, shown in every <div class="afm-search"></div> (or #afm-search) on the site. Shadow DOM. ----------
+   Looks like the site's own search field (australiafreelancemarket.com.au, "Find a freelancer" box): 26 px high,
+   1 px #ccc border, 3 px corners, Work Sans 14 px, and a grey "»" button joined on the right.
+   Fills 100% of its container, from about 180 px up to full width. The site's CSS cannot reach inside;
+   the host element's size is set inline by widget.js. */
 :host {
   all: initial;
   display: block;
-  font-family: var(--afm-body);
-  color: var(--afm-ink);
-  -webkit-font-smoothing: antialiased;
+  width: 100%;
+  margin: 0 0 13px; /* like the site's form; the page may override it on the div */
+  -webkit-text-size-adjust: 100%;
 }
 *, *::before, *::after { box-sizing: border-box; }
 
-.afm-search {
-  display: flex; align-items: center; gap: 8px;
-  width: 100%; max-width: 680px; margin: 0 auto;
-  background: #fff; border: 2px solid var(--afm-blue); border-radius: 999px;
-  padding: 6px 6px 6px 18px;
-  box-shadow: 0 6px 20px rgba(15, 28, 36, .12);
+.afm-sf {
+  all: initial; /* nothing inherited from the page (font size, letter spacing, colour, alignment) */
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: "Work Sans", Arial, Verdana, sans-serif;
 }
-.afm-search:focus-within { box-shadow: 0 0 0 4px var(--afm-sky-soft), 0 6px 20px rgba(15, 28, 36, .12); }
-.afm-search__icon { flex: none; width: 20px; height: 20px; color: var(--afm-blue); }
-.afm-search__icon svg, .afm-search__go svg { display: block; width: 100%; height: 100%; }
-.afm-search input {
-  flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
-  font: 400 16px/1.4 var(--afm-body); color: var(--afm-ink); padding: 10px 0;
-}
-.afm-search input::placeholder { color: var(--afm-muted); opacity: 1; }
-.afm-search__go {
-  flex: none; display: inline-flex; align-items: center; gap: 8px;
-  border: 0; border-radius: 999px; cursor: pointer;
-  background: var(--afm-blue); color: #fff;
-  font: 600 15px/1 var(--afm-body); padding: 12px 18px;
-}
-.afm-search__go:hover { background: var(--afm-blue-dark); }
-.afm-search__go:focus-visible { outline: 3px solid var(--afm-ink); outline-offset: 2px; }
-.afm-search__go svg { width: 18px; height: 18px; }
-.afm-search__hint { font-size: 13px; color: var(--afm-muted); text-align: center; margin: 8px 0 0; }
 
-@media (max-width: 480px) {
-  .afm-search { padding-left: 14px; }
-  .afm-search__go span { display: none; }
-  .afm-search__go { padding: 12px; }
+.afm-sf__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  height: 26px;
+  margin: 0;
+  padding: 3px 6px;
+  border: 1px solid #ccc;
+  border-right: 0;
+  border-radius: 3px 0 0 3px;
+  background: #fff;
+  color: #1e1e1e;
+  font: 400 14px/18px "Work Sans", Arial, Verdana, sans-serif;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-transform: none;
+  text-indent: 0;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  outline: 0;
+  box-shadow: none;
+  -webkit-appearance: none;
+  appearance: none;
 }
+.afm-sf__input::placeholder { color: #767676; opacity: 1; text-overflow: ellipsis; }
+.afm-sf__input:focus { border-color: #49cdf9; box-shadow: 0 0 3px 0 #49cdf9; }
+
+.afm-sf__go {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 26px;
+  margin: 0;
+  padding: 0 0 2px;
+  border: 1px solid #ccc;
+  border-radius: 0 3px 3px 0;
+  background: #efefef;
+  color: #1e1e1e;
+  font: 700 16px/1 "Work Sans", Arial, Verdana, sans-serif;
+  text-align: center;
+  letter-spacing: normal;
+  text-transform: none;
+  text-indent: 0;
+  cursor: pointer;
+  box-shadow: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.afm-sf__go:hover { background: #f5f5f5; border-color: #999; box-shadow: 0 0 3px 0 #49cdf9; }
+.afm-sf__go:focus-visible { outline: 2px solid #1b6a96; outline-offset: 1px; }
+
+/* Phones: 16 px text, so iOS does not zoom the page when the field is tapped (fields of 260 px and more). */
+@media (pointer: coarse) {
+  .afm-sf:not(.afm-sf--small) .afm-sf__input { font-size: 16px; }
+}
+
+/* Narrow fields (under 260 px, e.g. a 180 px sidebar): a little less padding and 13 px text, so the short text fits whole. */
+.afm-sf--small .afm-sf__input { padding: 3px 4px; font-size: 13px; }

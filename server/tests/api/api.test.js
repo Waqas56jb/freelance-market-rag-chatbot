@@ -561,16 +561,26 @@ describe("admin: widget", () => {
     const get = await request(app).get(`/api/admin/widget?market=${M}`).set(auth());
     expect(get.status).toBe(200);
     expect(get.body.embedCode).toContain("widget.js");
-    const { positions, embedCode, ...settings } = get.body;
+    const { positions, embedCode, searchCode, ...settings } = get.body;
     expect(positions).toContain("Bottom left");
     expect(embedCode).toContain(`data-market="${M}"`);
-    const put = await request(app).put(`/api/admin/widget?market=${M}`).set(auth()).send({ ...settings, coverHeading: "Test heading", headerColor: "#123456" });
+    expect(searchCode).toBe(`<div class="afm-search"></div>`);
+    /* The search field texts have the client's defaults. */
+    expect(settings).toMatchObject({ searchPlaceholder: "Ask our AI assistant or search for a freelancer", searchPlaceholderShort: "Ask our AI assistant" });
+    const put = await request(app)
+      .put(`/api/admin/widget?market=${M}`)
+      .set(auth())
+      .send({ ...settings, coverHeading: "Test heading", headerColor: "#123456", searchPlaceholder: "Ask us anything", searchPlaceholderShort: "Ask us" });
     expect(put.status).toBe(200);
     const pub = await request(app).get(`/api/widget-config?market=${M}`);
-    expect(pub.body).toMatchObject({ coverHeading: "Test heading", headerColor: "#123456" });
+    expect(pub.body).toMatchObject({ coverHeading: "Test heading", headerColor: "#123456", searchPlaceholder: "Ask us anything", searchPlaceholderShort: "Ask us" });
   });
   it("validates colours and questions", async () => {
     const res = await request(app).put(`/api/admin/widget?market=${M}`).set(auth()).send({ assistantName: "A", headerColor: "red", popularQuestions: [] });
     expect(res.status).toBe(400);
+    const long = await request(app).get(`/api/admin/widget?market=${M}`).set(auth());
+    const { positions, embedCode, searchCode, ...settings } = long.body;
+    const tooLong = await request(app).put(`/api/admin/widget?market=${M}`).set(auth()).send({ ...settings, searchPlaceholderShort: "x".repeat(61) });
+    expect(tooLong.status).toBe(400);
   });
 });

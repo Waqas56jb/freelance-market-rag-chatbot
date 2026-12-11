@@ -4,7 +4,7 @@
    Facts come only from tool results; links, cards and sources are checked against those results before they are sent. */
 import { query } from "../db.js";
 import { costUsd } from "../lib/cost.js";
-import { chatClient } from "../llm.js";
+import { chatClient, chatModelId } from "../llm.js";
 import { getMarket, getSetting } from "../settings.js";
 import { createAnswerStream, prepare, renderAnswer } from "./answerText.js";
 import { asksPrivateData, isInjection } from "./privacy.js";
@@ -309,7 +309,7 @@ export async function answerQuestion({ marketCode = "au", sessionId, message, us
   if (asksPrivateData(question)) return fixed(MESSAGES.privateData, "refused");
   if (!dryRun && (await monthSpendUsd(market.id)) >= Number(modelSettings.monthlyBudget)) return fixed(MESSAGES.budget, "limited");
 
-  const model = modelSettings.model || "gpt-4o-mini";
+  const model = chatModelId(modelSettings.model, prices);
   const messages = [
     {
       role: "system",
@@ -348,6 +348,7 @@ export async function answerQuestion({ marketCode = "au", sessionId, message, us
   const toolCalls = [];
   let promptTokens = 0;
   let completionTokens = 0;
+  let providerCost = 0; /* null once a round comes without usage.cost */
   let full = "";
 
   /* The answer text is built by renderAnswer while it streams and at the end, so the saved message always starts with
@@ -400,6 +401,8 @@ export async function answerQuestion({ marketCode = "au", sessionId, message, us
     const res = await streamRound({ model, messages, settings: modelSettings, allowTools: round < MAX_ROUNDS, onRaw });
     promptTokens += res.usage.prompt_tokens ?? 0;
     completionTokens += res.usage.completion_tokens ?? 0;
+    /* OpenRouter reports what it billed for the call (usage.cost, USD); that is used when every round has it. */
+    providerCost = typeof res.usage.cost === "number" && providerCost !== null ? providerCost + res.usage.cost : null;
     if (!res.calls.length) {
       full = res.full;
       break;
@@ -437,7 +440,8 @@ export async function answerQuestion({ marketCode = "au", sessionId, message, us
     });
   }
 
-  const chatCost = costUsd(prices, model, promptTokens, completionTokens).usd;
+  /* The provider's own bill when it sends one (OpenRouter does, OpenAI does not), else the price table. */
+  const chatCost = providerCost !== null ? Math.round(providerCost * 1_000_000) / 1_000_000 : costUsd(prices, model, promptTokens, completionTokens).usd;
   const embedCost = costUsd(prices, "text-embedding-3-small", ctx.usage.embedTokens).usd;
   const meta = { model, promptTokens, completionTokens, cost: chatCost + embedCost, toolCalls };
 

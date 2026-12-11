@@ -16,6 +16,8 @@ export default defineConfig({
   projects: [
     { name: "desktop", use: { browserName: "chromium", viewport: { width: 1440, height: 900 } } },
     { name: "phone", use: { browserName: "chromium", viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 } },
+    /* Tablet (iPad Air size, touch): the AI search field only. */
+    { name: "tablet", testMatch: /search-field\.spec\.js/, use: { browserName: "chromium", viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 } },
   ],
   /* Local servers only when testing locally (no E2E_API). */
   webServer: process.env.E2E_API ? [] : [

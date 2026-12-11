@@ -1,5 +1,5 @@
 /* The admin panel against the real server and data. Every setting changed here is put back afterwards. */
-import { ADMIN, API, HOST, adminApi, adminCredentials, adminToken, expect, recordMessageId, test, widget } from "./helpers.js";
+import { ADMIN, API, HOST, WIDE_HOST, adminApi, adminCredentials, adminToken, expect, recordMessageId, searchInput, test, widget } from "./helpers.js";
 
 const SITE = "https://www.australiafreelancemarket.com.au";
 const PAGES = [
@@ -169,8 +169,8 @@ test.describe("admin tasks", () => {
 
       /* The widget uses the saved text. */
       await page.goto(HOST);
-      await page.locator("#afm-search input").fill("Do you have plumbers in Perth?");
-      await page.locator("#afm-search input").press("Enter");
+      await searchInput(page).fill("Do you have plumbers in Perth?");
+      await searchInput(page).press("Enter");
       await expect(widget(page).locator(".afm-msg--bot").last()).toContainText(marker, { timeout: 45_000 });
     } finally {
       const { tones, answerLengths, ...restore } = before;
@@ -228,7 +228,7 @@ test.describe("admin tasks", () => {
     await expect(page.locator(".budget-banner")).toHaveCount(0);
   });
 
-  test("widget settings: new text and colour show in the widget", async ({ page, browser }) => {
+  test("widget settings: new text, colour and search field text show in the widget", async ({ page, browser }) => {
     const token = await adminToken();
     const before = await adminApi(token, "GET", "/api/admin/widget");
     try {
@@ -236,6 +236,8 @@ test.describe("admin tasks", () => {
       await go(page, "/widget");
       await page.getByLabel("Cover heading").fill("Hello from the E2E test");
       await page.getByLabel("Header color").fill("#ff8800");
+      await page.getByLabel("Search field text").fill("Ask the E2E assistant about freelancers and fees");
+      await page.getByLabel(/^Short text/).fill("Ask the E2E bot");
       await expect(page.locator(".preview h3")).toHaveText("Hello from the E2E test");
       await page.getByRole("button", { name: "Save changes" }).click();
       await expect(page.locator(".toast")).toContainText("Widget settings saved");
@@ -243,6 +245,7 @@ test.describe("admin tasks", () => {
       /* A fresh visitor (new browser context, no cache) sees the change. A CDN may keep the old config up to 20 s,
          so new visitors are tried until it shows (at most about a minute). */
       let seen = null;
+      let placeholders = null;
       for (let attempt = 0; attempt < 8 && !seen; attempt++) {
         const visitor = await browser.newContext({ viewport: { width: 1440, height: 900 } });
         const site = await visitor.newPage();
@@ -251,15 +254,28 @@ test.describe("admin tasks", () => {
         const title = await site.locator("#afm-widget-host .afm-cover__title").innerText();
         if (title === "Hello from the E2E test") {
           seen = await site.locator("#afm-widget-host .afm-widget").evaluate((el) => getComputedStyle(el).getPropertyValue("--afm-sky").trim().toLowerCase());
+          /* The 200 px sidebar field shows the short text; the wide field the full one. */
+          const narrow = await searchInput(site).getAttribute("placeholder");
+          await site.goto(WIDE_HOST);
+          await expect(searchInput(site)).toBeVisible();
+          placeholders = { narrow, wide: await searchInput(site).getAttribute("placeholder") };
         } else {
           await site.waitForTimeout(8000);
         }
         await visitor.close();
       }
       expect(seen).toBe("#ff8800");
+      expect(placeholders).toEqual({ narrow: "Ask the E2E bot", wide: "Ask the E2E assistant about freelancers and fees" });
     } finally {
-      const { positions, embedCode, ...restore } = before;
+      const { positions, embedCode, searchCode, ...restore } = before;
       await adminApi(token, "PUT", "/api/admin/widget", restore);
+      /* Wait until the CDN serves the restored settings again (at most ~20 s), so later tests see the real texts. */
+      for (let attempt = 0; attempt < 15; attempt++) {
+        const live = await fetch(`${API}/api/widget-config?market=au`, { cache: "no-store" }).then((r) => r.json()).catch(() => ({}));
+        const w = live.widget ?? live;
+        if (w.searchPlaceholderShort === restore.searchPlaceholderShort && w.searchPlaceholder === restore.searchPlaceholder) break;
+        await new Promise((r) => setTimeout(r, 3000));
+      }
     }
   });
 });

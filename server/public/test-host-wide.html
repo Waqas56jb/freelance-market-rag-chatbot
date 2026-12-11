@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test host – AI search field in a wide container</title>
+<style>
+  /* The AI search field in a wide container. ?w=320 sets the container width in px (for width tests). */
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.6 Georgia, serif; color: #333; background: #f3f3f3; }
+  .hero { background: linear-gradient(180deg, #8ecff5, #6fbdeb); padding: 40px 15px 48px; }
+  .hero h1 { font: 700 clamp(24px, 5vw, 36px) Arial, sans-serif; color: #0f1c24; margin: 0 auto 16px; max-width: 1200px; }
+  #frame { max-width: 1200px; margin: 0 auto; background: rgba(255,255,255,.35); outline: 1px dashed #1b6a96; }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px 15px 160px; }
+
+  /* Hostile site styles. */
+  input, button { font: italic 22px/3 Georgia, serif !important; color: red !important; border: 3px dashed red !important; height: 60px !important; }
+  form { border: 3px dotted red; padding: 12px; }
+  div:empty { display: none; }
+  #frame div { padding: 20px; text-align: right; font-size: 28px; }
+</style>
+</head>
+<body>
+<section class="hero">
+  <h1>Ask our AI assistant</h1>
+  <div id="frame">
+    <div class="afm-search"></div>
+  </div>
+</section>
+<main>
+  <p>The same AI search field as in the "Find a freelancer" box, here in a wide container (up to 1200 px). It fills the whole width.
+    Narrow layout: <a href="/test-host.html">test-host.html</a>.</p>
+</main>
+<script src="/test-host-wide.js"></script>
+<script src="/widget.js" data-market="au" async></script>
+</body>
+</html>

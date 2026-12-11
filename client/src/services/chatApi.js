@@ -176,6 +176,7 @@ export async function loadWidgetConfig() {
       coverText: text("coverText"),
       greeting: text("greeting"),
       searchPlaceholder: text("searchPlaceholder"),
+      searchPlaceholderShort: text("searchPlaceholderShort"),
       position: w.position || config.position,
       floatingIcon: w.floatingIcon !== false,
       homepageSearch: w.homepageSearch !== false,

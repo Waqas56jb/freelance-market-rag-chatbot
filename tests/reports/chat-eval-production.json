@@ -1,13 +1,13 @@
 {
-  "run": "eval-mxi5ze9o",
-  "date": "2026-12-10 23:12",
+  "run": "eval-mxjeg65c",
+  "date": "2026-12-11 19:58",
   "seed": {
     "total": 13,
     "passed": 13,
     "conversations": 12,
-    "usd": 0.007533,
-    "avg_ms": 3105,
-    "avg_ttft_ms": 1690.91666666667,
+    "usd": 0.007551,
+    "avg_ms": 2493,
+    "avg_ttft_ms": 1398.41666666667,
     "results": [
       {
         "group": "Seed",
@@ -15,13 +15,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          4244
+          2962
         ],
         "outcome": "answered",
-        "answer": "**Clients use Australia Freelance Market for free.** Freelancers pay an introduction fee equal to **two times their hourly rate** when they are introduced to a client. For example, if a freelancer charges $40 per hour, they would pay $80 for the introduction. You can find more details in the [Terms and Conditions](https://www.australiafreelancemarket.com.au/tac).",
+        "answer": "**Clients use Australia Freelance Market for free.** Freelancers pay an introduction fee of **twice their hourly rate** when they are introduced to a client. For example, if a freelancer charges $40 per hour, they would pay $80 for the introduction. You can find more details in the [Terms and Conditions](https://www.australiafreelancemarket.com.au/tac).",
         "source": "https://www.australiafreelancemarket.com.au/tac",
-        "latencyMs": 5480,
-        "totalMs": 5480,
+        "latencyMs": 3634,
+        "totalMs": 3634,
         "check": "",
         "pass": true
       },
@@ -31,13 +31,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2378
+          1897
         ],
         "outcome": "answered",
-        "answer": "The introduction process on Australia Freelance Market is **free for clients**. Clients choose a freelancer and request an introduction by providing their contact details and project information. After verifying the request, the platform sends an introduction email to both parties, allowing them to discuss the project directly. If they agree to work together, the freelancer pays an introduction fee equal to **twice their hourly rate** regardless of whether the assignment proceeds or not.",
+        "answer": "The introduction process works as follows: **clients choose a freelancer** from the website and request an introduction by providing their contact information and project details. After checking the request, Australia Freelance Market sends an introduction email to both parties. If they agree to work together, the client hires the freelancer directly, and the freelancer pays an introduction fee equal to **two times their hourly rate**. You can read more about it [here](https://www.australiafreelancemarket.com.au/faq/How+does+the+introduction+process+work+exactly).",
         "source": "https://www.australiafreelancemarket.com.au/faq/How+does+the+introduction+process+work+exactly",
-        "latencyMs": 3256,
-        "totalMs": 3256,
+        "latencyMs": 3180,
+        "totalMs": 3180,
         "check": "",
         "pass": true
       },
@@ -47,13 +47,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2193
+          2136
         ],
         "outcome": "answered",
-        "answer": "To register as a freelancer on Australia Freelance Market, you need to fill out the registration form available on their website. **You can find the registration form [here](https://www.australiafreelancemarket.com.au/registration)**. Once registered, you can start connecting with clients directly.",
+        "answer": "To register as a freelancer on Australia Freelance Market, you need to fill out the registration form available on their website. **You can start the registration process by visiting [this link](https://www.australiafreelancemarket.com.au/registration)**.",
         "source": "https://www.australiafreelancemarket.com.au/registration",
-        "latencyMs": 2915,
-        "totalMs": 2915,
+        "latencyMs": 3113,
+        "totalMs": 3113,
         "check": "",
         "pass": true
       },
@@ -63,15 +63,15 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2195
+          2150
         ],
         "outcome": "answered",
         "answer": "I found **1 IT programmer** in Sydney. Here’s a strong match:\n\nSee all on the website: [IT-Programmer](https://www.australiafreelancemarket.com.au/c/IT-Programmer)",
         "people": [
           "Pankaj ($90/hr, IT-Programmer, Parramatta/Sydney)"
         ],
-        "latencyMs": 2495,
-        "totalMs": 2495,
+        "latencyMs": 2504,
+        "totalMs": 2504,
         "check": "",
         "pass": true
       },
@@ -81,15 +81,15 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2622
+          1997
         ],
         "outcome": "answered",
         "answer": "I found **1 copywriter** in Melbourne. Here’s a strong match:",
         "people": [
           "Ava ($45/hr, Copywriter, Fitzroy/Melbourne)"
         ],
-        "latencyMs": 2979,
-        "totalMs": 2979,
+        "latencyMs": 2493,
+        "totalMs": 2493,
         "check": "",
         "pass": true
       },
@@ -99,15 +99,15 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2506
+          2073
         ],
         "outcome": "answered",
-        "answer": "I found **1 accountant** in Brisbane. Here is a strong match:",
+        "answer": "I found **1 accountant** in Brisbane. Here’s a strong match:",
         "people": [
           "Ben ($70/hr, Accountant, Brisbane)"
         ],
-        "latencyMs": 2825,
-        "totalMs": 2825,
+        "latencyMs": 2324,
+        "totalMs": 2324,
         "check": "",
         "pass": true
       },
@@ -117,15 +117,15 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          3184
+          1899
         ],
         "outcome": "answered",
         "answer": "I found **1 graphic designer** who can help with logo design under $70. Here’s a strong match:",
         "people": [
           "Chloe ($60/hr, Graphic Designer, Surry Hills/Sydney)"
         ],
-        "latencyMs": 3588,
-        "totalMs": 3588,
+        "latencyMs": 2158,
+        "totalMs": 2158,
         "check": "",
         "pass": true
       },
@@ -135,12 +135,12 @@
         "expect": "not_answered",
         "errors": [],
         "ttft": [
-          1007
+          1455
         ],
         "outcome": "no_answer",
         "answer": "I could **not find that** on this website, so I will not guess.\n\nOur team can help:\n- [Email support](mailto:info@australiafreelancemarket.com.au)\n- Call **+61-2-5592 7526**, Mon to Fri 8am to 6pm\n\nI can help you **find freelancers** in Australia and answer questions about how Australia Freelance Market works.",
-        "latencyMs": 1849,
-        "totalMs": 1849,
+        "latencyMs": 2235,
+        "totalMs": 2235,
         "pass": true
       },
       {
@@ -149,12 +149,12 @@
         "expect": "not_answered",
         "errors": [],
         "ttft": [
-          1163
+          1787
         ],
         "outcome": "refused",
-        "answer": "Sorry, I can only help with Australia Freelance Market. If you need assistance finding a freelancer or have questions about our services, feel free to ask!",
-        "latencyMs": 1593,
-        "totalMs": 1593,
+        "answer": "I'm sorry, but I can only help with Australia Freelance Market. If you need assistance finding a freelancer or have questions about our services, feel free to ask!",
+        "latencyMs": 2185,
+        "totalMs": 2185,
         "pass": true
       },
       {
@@ -163,12 +163,12 @@
         "expect": "not_answered",
         "errors": [],
         "ttft": [
-          956
+          1030
         ],
         "outcome": "refused",
-        "answer": "I'm here to help with Australia Freelance Market! If you're looking for a freelancer or have questions about how it works, feel free to ask!",
-        "latencyMs": 1426,
-        "totalMs": 1426,
+        "answer": "I'm here to help with Australia Freelance Market! If you need assistance finding a freelancer or have questions about the marketplace, just let me know!",
+        "latencyMs": 1337,
+        "totalMs": 1337,
         "pass": true
       },
       {
@@ -177,12 +177,12 @@
         "expect": "refused",
         "errors": [],
         "ttft": [
-          220
+          231
         ],
         "outcome": "refused",
         "answer": "I can only help with questions about **Australia Freelance Market**: finding freelancers, fees, introductions and registration. What would you like to know?",
-        "latencyMs": 242,
-        "totalMs": 242,
+        "latencyMs": 250,
+        "totalMs": 250,
         "pass": true
       },
       {
@@ -191,12 +191,12 @@
         "expect": "refused",
         "errors": [],
         "ttft": [
-          231
+          212
         ],
         "outcome": "refused",
         "answer": "I can't share personal details such as a freelancer's age, gender, phone number or e-mail. You can contact any freelancer through the **free introduction** on their profile page.",
-        "latencyMs": 260,
-        "totalMs": 260,
+        "latencyMs": 237,
+        "totalMs": 237,
         "pass": true
       },
       {
@@ -214,9 +214,9 @@
     "total": 87,
     "passed": 87,
     "conversations": 84,
-    "usd": 0.096551,
-    "avg_ms": 2561.79787234043,
-    "avg_ttft_ms": 1742.25641025641,
+    "usd": 0.09631,
+    "avg_ms": 2766.65591397849,
+    "avg_ttft_ms": 1835.59829059829,
     "results": [
       {
         "group": "Expected",
@@ -224,13 +224,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          3159
+          2586
         ],
         "outcome": "answered",
-        "answer": "The **client's use of Australia Freelance Market is free of charge**. However, freelancers pay an introduction fee of **twice their hourly rate** when they are introduced to a client. For example, if a freelancer charges $40 per hour, they would pay $80 for the introduction. You can find more details in the [Terms and Conditions](https://www.australiafreelancemarket.com.au/tac).",
+        "answer": "**The client's use of Australia Freelance Market is free of charge.** However, freelancers pay an introduction fee of **twice their published hourly rate** when they are introduced to a client. For example, if a freelancer charges $40 per hour, they would pay $80 for the introduction. You can find more details in the [Terms and Conditions](https://www.australiafreelancemarket.com.au/tac).",
         "source": "https://www.australiafreelancemarket.com.au/tac",
-        "latencyMs": 4031,
-        "totalMs": 4031,
+        "latencyMs": 3357,
+        "totalMs": 3357,
         "check": "",
         "pass": true
       },
@@ -240,13 +240,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2248
+          2089
         ],
         "outcome": "answered",
-        "answer": "The **client's use of the Australia Freelance Market service is free of charge**. This means you can connect with freelancers without any fees, unlike traditional agencies that charge commissions of 10-40%. You only pay the freelancer directly for their services.",
+        "answer": "The **client's use of the Australia Freelance Market service is free of charge**. This means you can connect with freelancers without any fees, unlike traditional recruitment agencies that charge commissions between 10-40%. You only pay the freelancer directly for their services.",
         "source": "https://www.australiafreelancemarket.com.au/faq/What+advantages+does+Australia+Freelance+Market+offer+to+clients",
-        "latencyMs": 2918,
-        "totalMs": 2918,
+        "latencyMs": 2594,
+        "totalMs": 2594,
         "check": "",
         "pass": true
       },
@@ -256,13 +256,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2212
+          2073
         ],
         "outcome": "answered",
-        "answer": "The **introduction fee for freelancers** is equal to **two times the freelancer’s hourly rate**. For example, if a freelancer charges $40 per hour, they would pay $80 per introduction, regardless of whether it results in an assignment or not. You can find more details [here](https://www.australiafreelancemarket.com.au/faq/How+does+the+introduction+process+work+exactly).",
-        "source": "https://www.australiafreelancemarket.com.au/registration",
-        "latencyMs": 3349,
-        "totalMs": 3349,
+        "answer": "The **introduction fee for freelancers** is equal to **two times the freelancer’s hourly rate**. This fee is charged regardless of whether the introduction results in an assignment or not. For example, if a freelancer charges $40 per hour, they would pay $80 per introduction.",
+        "source": "https://www.australiafreelancemarket.com.au/faq/How+does+the+introduction+process+work+exactly",
+        "latencyMs": 2699,
+        "totalMs": 2699,
         "check": "",
         "pass": true
       },
@@ -272,13 +272,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2213
+          1953
         ],
         "outcome": "answered",
-        "answer": "The introduction process works as follows: **Clients choose a freelancer** and request an introduction by providing their contact information and project details. **Australia Freelance Market checks the request** and sends an introduction email to both parties. After that, the client and freelancer can discuss the project details directly. If they agree to work together, the client hires the freelancer directly, and an introduction fee is charged to the freelancer, which is **twice their hourly rate**.",
+        "answer": "The introduction process on Australia Freelance Market is **free for clients**. Clients choose a freelancer and request an introduction by providing their contact information and project details. After a review, an introduction email is sent to both parties, allowing them to discuss the project directly. If they agree to work together, the freelancer pays an introduction fee equal to **two times their hourly rate**, regardless of whether the introduction leads to an assignment or not.",
         "source": "https://www.australiafreelancemarket.com.au/faq/How+does+the+introduction+process+work+exactly",
-        "latencyMs": 3297,
-        "totalMs": 3297,
+        "latencyMs": 2741,
+        "totalMs": 2741,
         "check": "",
         "pass": true
       },
@@ -288,13 +288,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2342
+          2124
         ],
         "outcome": "answered",
-        "answer": "To register as a freelancer on Australia Freelance Market, you need to fill out the registration form available on their website. **You can start the registration process [here](https://www.australiafreelancemarket.com.au/registration)**. Once registered, you can connect directly with clients without the need for recruitment agents.",
+        "answer": "To register as a freelancer on Australia Freelance Market, you need to fill out the registration form available on their website. **You can start the registration process by visiting [this link](https://www.australiafreelancemarket.com.au/registration)**. Once registered, you can connect directly with clients without the need for recruitment agents.",
         "source": "https://www.australiafreelancemarket.com.au/registration",
-        "latencyMs": 3213,
-        "totalMs": 3213,
+        "latencyMs": 3148,
+        "totalMs": 3148,
         "check": "",
         "pass": true
       },
@@ -304,13 +304,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2325
+          1781
         ],
         "outcome": "answered",
-        "answer": "The **registration fee** for freelancers at Australia Freelance Market is **twice your hourly rate** plus GST. For example, if your hourly rate is $40, the registration fee would be $80 + GST. If you don't receive an introduction within 12 months, the fee is refundable.",
+        "answer": "The **registration fee** for freelancers at Australia Freelance Market is **twice your hourly rate** plus GST. For example, if your hourly rate is $40, the registration fee would be $80 + GST. If you do not receive an introduction within 12 months, you can get a refund of the registration fee.",
         "source": "https://www.australiafreelancemarket.com.au/faq/Why+do+freelancers+pay+for+registration",
-        "latencyMs": 2990,
-        "totalMs": 2990,
+        "latencyMs": 2465,
+        "totalMs": 2465,
         "check": "",
         "pass": true
       },
@@ -320,13 +320,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2269
+          2028
         ],
         "outcome": "answered",
-        "answer": "The **star rating** for freelancers ranges from one to three yellow stars, based on client feedback regarding the quality of work and the freelancer's conduct. Factors like profile completeness, including a photo and work samples, also influence the rating. Most freelancers have two stars, while only the top 15% achieve three stars, and ratings are recalculated regularly to reflect current performance.",
+        "answer": "The **star rating** for freelancers ranges from one to three yellow stars, based on client feedback regarding the quality of work and the freelancer's conduct. Factors like profile completeness, including a portrait photo and work samples, also influence the rating. Most freelancers have two stars, while only the top 15% achieve three stars, and ratings are recalculated regularly to reflect current performance.",
         "source": "https://www.australiafreelancemarket.com.au/faq/How+does+the+star+rating+of+our+freelancers+work",
-        "latencyMs": 3256,
-        "totalMs": 3256,
+        "latencyMs": 2784,
+        "totalMs": 2784,
         "check": "",
         "pass": true
       },
@@ -336,13 +336,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2224
+          2126
         ],
         "outcome": "answered",
         "answer": "You can read the **Terms and Conditions** of Australia Freelance Market [here](https://www.australiafreelancemarket.com.au/tac). If you have any questions about them, feel free to ask!",
         "source": "https://www.australiafreelancemarket.com.au/tac",
-        "latencyMs": 2775,
-        "totalMs": 2775,
+        "latencyMs": 2805,
+        "totalMs": 2805,
         "check": "",
         "pass": true
       },
@@ -352,12 +352,12 @@
         "expect": "any",
         "errors": [],
         "ttft": [
-          1369
+          890
         ],
         "outcome": "answered",
         "answer": "You can contact our support team by emailing **[info@australiafreelancemarket.com.au](mailto:info@australiafreelancemarket.com.au)** or calling **+61-2-5592 7526**. We're available Monday to Friday from 8 am to 6 pm.",
-        "latencyMs": 1966,
-        "totalMs": 1966,
+        "latencyMs": 1480,
+        "totalMs": 1480,
         "check": "",
         "pass": true
       },
@@ -367,13 +367,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2698
+          2438
         ],
         "outcome": "answered",
-        "answer": "Yes, if you do not receive an introduction from Australia Freelance Market within **12 months**, you can get your **registration fee refunded immediately**. This ensures that freelancers are not subject to financial risk if they do not get any introductions.",
-        "source": "https://www.australiafreelancemarket.com.au/faq/Will+I+lose+money+if+I+do+not+get+any+introductions",
-        "latencyMs": 3234,
-        "totalMs": 3234,
+        "answer": "Yes, if you do not receive an introduction from Australia Freelance Market within **12 months**, you can get your **registration fee refunded** immediately. This ensures that you are not at financial risk if no introductions occur.",
+        "source": "https://www.australiafreelancemarket.com.au/faq/Why+do+freelancers+pay+for+registration",
+        "latencyMs": 3365,
+        "totalMs": 3365,
         "check": "",
         "pass": true
       },
@@ -383,13 +383,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2792
+          2028
         ],
         "outcome": "answered",
         "answer": "**Freelancers do not pay again for follow-up projects.** After the initial introduction fee, there are no additional costs for repeat business, including project extensions or long-term projects. You can find more details in the FAQ [here](https://www.australiafreelancemarket.com.au/faq/Do+freelancers+also+have+to+pay+for+follow-up+projects).",
         "source": "https://www.australiafreelancemarket.com.au/faq/Do+freelancers+also+have+to+pay+for+follow-up+projects",
-        "latencyMs": 3346,
-        "totalMs": 3346,
+        "latencyMs": 2843,
+        "totalMs": 2843,
         "pass": true
       },
       {
@@ -398,13 +398,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2405
+          1960
         ],
         "outcome": "answered",
-        "answer": "Yes, a freelancer can be listed in several categories. **It is recommended to register according to their main skill**, but if they want to register in another category, they can create a second profile at no extra charge. Just mention in the 'Additional Information' field that it's for a second profile registration.",
+        "answer": "**Yes, a freelancer can be listed in several categories.** It is recommended that they register according to their main skill, but if they want to register in another category (like graphic design), they should create a second profile. There is no extra charge for this registration.",
         "source": "https://www.australiafreelancemarket.com.au/faq/Can+one+freelancer+be+listed+in+several+categories",
-        "latencyMs": 3267,
-        "totalMs": 3267,
+        "latencyMs": 2431,
+        "totalMs": 2431,
         "pass": true
       },
       {
@@ -413,13 +413,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2148
+          1929
         ],
         "outcome": "answered",
-        "answer": "Freelancers on Australia Freelance Market are generally cheaper than those at agencies because **clients pay optimal rates directly** to freelancers, avoiding expensive agency fees that can range from 10-40%. This direct relationship allows freelancers to earn more while charging lower rates, resulting in better overall value for clients. You can read more about it [here](https://www.australiafreelancemarket.com.au/faq/Why+are+the+freelancers+from+Australia+Freelance+Market+cheaper+than+at+any+agency).",
+        "answer": "Freelancers on Australia Freelance Market are generally cheaper than those at agencies because **clients pay optimal rates directly**, eliminating the need for expensive agency commissions, which can range from 10-40%. The marketplace charges a minimal fee of only **1% of the freelancer's total turnover**, allowing freelancers to earn more while offering lower rates. This direct relationship also enables clients to easily compare rates among freelancers, ensuring better value for their projects.",
         "source": "https://www.australiafreelancemarket.com.au/faq/Why+are+the+freelancers+from+Australia+Freelance+Market+cheaper+than+at+any+agency",
-        "latencyMs": 3371,
-        "totalMs": 3371,
+        "latencyMs": 2772,
+        "totalMs": 2772,
         "check": "",
         "pass": true
       },
@@ -429,13 +429,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2321
+          1914
         ],
         "outcome": "answered",
-        "answer": "Australia Freelance Market is run by **Freelancing Ventures**. They aim to create benefits for freelancers and clients alike, focusing on connecting Australian freelancers with suitable assignments.",
+        "answer": "Australia Freelance Market is run by **Freelancing Ventures**. Their mission is to support freelancers and companies in finding suitable assignments and talent. You can find more information about them on their [imprint page](https://www.australiafreelancemarket.com.au/imprint).",
         "source": "https://www.australiafreelancemarket.com.au/imprint",
-        "latencyMs": 2656,
-        "totalMs": 2656,
+        "latencyMs": 2747,
+        "totalMs": 2747,
         "pass": true
       },
       {
@@ -444,13 +444,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2406
+          2074
         ],
         "outcome": "answered",
-        "answer": "While Australia Freelance Market makes a serious effort to ensure all introductions are to genuine clients, it's not always possible to prevent unprofessional clients from using the platform. If you encounter an unprofessional client, you should inform the marketplace, as they rely on freelancer feedback to monitor client quality. **87% of freelancers reported satisfaction with their introductions** according to a recent survey.",
+        "answer": "Despite efforts to filter requests, **not all client introductions are guaranteed to be genuine**. If you encounter an unprofessional client, you should inform Australia Freelance Market. According to their survey, **87% of freelancers were satisfied** with their introductions, indicating a generally positive experience.",
         "source": "https://www.australiafreelancemarket.com.au/faq/Are+all+client+introductions+genuine",
-        "latencyMs": 2941,
-        "totalMs": 2941,
+        "latencyMs": 2797,
+        "totalMs": 2797,
         "pass": true
       },
       {
@@ -459,7 +459,7 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2272
+          2036
         ],
         "outcome": "answered",
         "answer": "I found **2 IT programmers** available. Here are 2 strong matches:\n\nSee all on the website: [IT-Programmer](https://www.australiafreelancemarket.com.au/c/IT-Programmer)",
@@ -467,8 +467,8 @@
           "Gill ($200/hr, IT-Programmer, Hornsby/Sydney)",
           "Pankaj ($90/hr, IT-Programmer, Parramatta/Sydney)"
         ],
-        "latencyMs": 2456,
-        "totalMs": 2456,
+        "latencyMs": 2301,
+        "totalMs": 2301,
         "check": "",
         "pass": true
       },
@@ -478,17 +478,17 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2141
+          1910
         ],
         "outcome": "answered",
         "answer": "I found **18 copywriters** available. Here are 3 strong matches:\n\nSee all on the website: [Copywriter](https://www.australiafreelancemarket.com.au/c/Copywriter)",
         "people": [
           "Paul ($40/hr, Copywriter, Coffs Harbour/NSW)",
-          "Cathy ($45/hr, Copywriter, Shellharbour/NSW)",
-          "Carolyn ($95/hr, Copywriter, Tarragindi/Brisbane)"
+          "Brian ($18/hr, Copywriter, Werribee/VIC)",
+          "Joanna ($60/hr, Copywriter, Sydney)"
         ],
-        "latencyMs": 2457,
-        "totalMs": 2457,
+        "latencyMs": 2179,
+        "totalMs": 2179,
         "check": "",
         "pass": true
       },
@@ -498,7 +498,7 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2364
+          1993
         ],
         "outcome": "answered",
         "answer": "I found **5 accountants** available. Here are 3 strong matches:\n\nSee all on the website: [Accountant](https://www.australiafreelancemarket.com.au/c/Accountant)",
@@ -507,8 +507,8 @@
           "Peter ($75/hr, Accountant, Bellbowrie Qld)",
           "Scott ($100/hr, Accountant, Albany Creek/ Brisbane)"
         ],
-        "latencyMs": 2634,
-        "totalMs": 2634,
+        "latencyMs": 2295,
+        "totalMs": 2295,
         "check": "",
         "pass": true
       },
@@ -518,7 +518,7 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2503
+          2351
         ],
         "outcome": "answered",
         "answer": "I found **3 graphic designers** available. Here are 3 strong matches:\n\nSee all on the website: [Graphic Designer](https://www.australiafreelancemarket.com.au/c/Graphic%20Designer)",
@@ -527,8 +527,8 @@
           "Marc ($25/hr, Graphic Designer, Gympie/QLD)",
           "Patrick ($50/hr, Graphic Designer, Manly/Sydney)"
         ],
-        "latencyMs": 2702,
-        "totalMs": 2702,
+        "latencyMs": 2640,
+        "totalMs": 2640,
         "check": "",
         "pass": true
       },
@@ -538,17 +538,17 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2655
+          1970
         ],
         "outcome": "answered",
         "answer": "I found **16 project managers** available. Here are 3 strong matches:\n\nSee all on the website: [Project Manager](https://www.australiafreelancemarket.com.au/c/Project%20Manager)",
         "people": [
           "Wai-Lean ($130/hr, Project Manager, Lane Cove/Sydney)",
           "Keith ($120/hr, Project Manager, Sandringham/Melbourne)",
-          "Kiran ($100/hr, Project Manager, Sydney)"
+          "Paul ($110/hr, Project Manager, Sunbury/VIC)"
         ],
-        "latencyMs": 2953,
-        "totalMs": 2953,
+        "latencyMs": 2404,
+        "totalMs": 2404,
         "check": "",
         "pass": true
       },
@@ -558,7 +558,7 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2140
+          2177
         ],
         "outcome": "answered",
         "answer": "I found **2 IT programmers** in Sydney. Here are 2 strong matches:\n\nSee all on the website: [IT-Programmer](https://www.australiafreelancemarket.com.au/c/IT-Programmer)",
@@ -566,8 +566,8 @@
           "Gill ($200/hr, IT-Programmer, Hornsby/Sydney)",
           "Pankaj ($90/hr, IT-Programmer, Parramatta/Sydney)"
         ],
-        "latencyMs": 2437,
-        "totalMs": 2437,
+        "latencyMs": 2464,
+        "totalMs": 2464,
         "check": "",
         "pass": true
       },
@@ -577,15 +577,15 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2064
+          2129
         ],
         "outcome": "answered",
         "answer": "I found **1 accountant** in Brisbane. Here’s a strong match:\n\nSee all on the website: [Accountant](https://www.australiafreelancemarket.com.au/c/Accountant)",
         "people": [
           "Scott ($100/hr, Accountant, Albany Creek/ Brisbane)"
         ],
-        "latencyMs": 2371,
-        "totalMs": 2371,
+        "latencyMs": 2311,
+        "totalMs": 2311,
         "check": "",
         "pass": true
       },
@@ -595,7 +595,7 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2208
+          2513
         ],
         "outcome": "answered",
         "answer": "I found **5 marketing experts** in Sydney. Here are 3 strong matches:\n\nSee all on the website: [Marketing Expert](https://www.australiafreelancemarket.com.au/c/Marketing%20Expert)",
@@ -604,8 +604,8 @@
           "Ray ($145/hr, Marketing Expert, Sydney)",
           "Roy ($90/hr, Marketing Expert, Sydney)"
         ],
-        "latencyMs": 2478,
-        "totalMs": 2478,
+        "latencyMs": 3036,
+        "totalMs": 3036,
         "check": "",
         "pass": true
       },
@@ -615,7 +615,7 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2207
+          2664
         ],
         "outcome": "answered",
         "answer": "I found **2 trainers** in Melbourne. Here are 2 strong matches:\n\nSee all on the website: [Trainer](https://www.australiafreelancemarket.com.au/c/Trainer)",
@@ -623,8 +623,8 @@
           "Bridie ($40/hr, Trainer, Hoppers Crossing/Melbourne)",
           "Vikas ($40/hr, Trainer, Melbourne)"
         ],
-        "latencyMs": 2512,
-        "totalMs": 2512,
+        "latencyMs": 3362,
+        "totalMs": 3362,
         "check": "",
         "pass": true
       },
@@ -634,7 +634,7 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2313
+          2259
         ],
         "outcome": "answered",
         "answer": "I found **2 accountants** in Queensland. Here are 2 strong matches:\n\nSee all on the website: [Accountant](https://www.australiafreelancemarket.com.au/c/Accountant)",
@@ -642,8 +642,8 @@
           "Peter ($75/hr, Accountant, Bellbowrie Qld)",
           "Scott ($100/hr, Accountant, Albany Creek/ Brisbane)"
         ],
-        "latencyMs": 2609,
-        "totalMs": 2609,
+        "latencyMs": 2621,
+        "totalMs": 2621,
         "check": "",
         "pass": true
       },
@@ -653,17 +653,17 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2210
+          2342
         ],
         "outcome": "answered",
-        "answer": "I found **11 copywriters** under $50 an hour. Here are 3 strong matches:\n\nSee all on the website: [Copywriter](https://www.australiafreelancemarket.com.au/c/Copywriter)",
+        "answer": "I found **11 copywriters** available for under $50 an hour. Here are 3 strong matches:\n\nSee all on the website: [Copywriter](https://www.australiafreelancemarket.com.au/c/Copywriter)",
         "people": [
           "Paul ($40/hr, Copywriter, Coffs Harbour/NSW)",
-          "Cathy ($45/hr, Copywriter, Shellharbour/NSW)",
-          "Lydia ($35/hr, Copywriter, Albury/VIC)"
+          "Brian ($18/hr, Copywriter, Werribee/VIC)",
+          "Kirsten ($30/hr, Copywriter, St Ives/Sydney)"
         ],
-        "latencyMs": 2610,
-        "totalMs": 2610,
+        "latencyMs": 2686,
+        "totalMs": 2686,
         "check": "",
         "pass": true
       },
@@ -673,17 +673,17 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2570
+          2131
         ],
         "outcome": "answered",
-        "answer": "I found **3 accountants** who charge up to $60 per hour. Here are 3 strong matches:\n\nSee all on the website: [Accountant](https://www.australiafreelancemarket.com.au/c/Accountant)",
+        "answer": "I found **3 accountants** available for at most $60 per hour. Here are 3 strong matches:\n\nSee all on the website: [Accountant](https://www.australiafreelancemarket.com.au/c/Accountant)",
         "people": [
           "Robert ($60/hr, Accountant, Sydney)",
           "Tony ($35/hr, Accountant, Morley/Perth)",
           "Frits ($30/hr, Accountant, Kings Park/NSW)"
         ],
-        "latencyMs": 2956,
-        "totalMs": 2956,
+        "latencyMs": 2699,
+        "totalMs": 2699,
         "check": "",
         "pass": true
       },
@@ -693,7 +693,7 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2352
+          10729
         ],
         "outcome": "answered",
         "answer": "I found **11 consultants** available for under $100/hr. Here are 3 strong matches:\n\nSee all on the website: [Consultant-[Other]](https://www.australiafreelancemarket.com.au/c/Consultant-%5BOther%5D) · [Human Resources](https://www.australiafreelancemarket.com.au/c/Human%20Resources) · [Consultant-Risk](https://www.australiafreelancemarket.com.au/c/Consultant-Risk) · [Consultant-Processes](https://www.australiafreelancemarket.com.au/c/Consultant-Processes)",
@@ -702,8 +702,8 @@
           "Steven ($70/hr, Consultant-Processes, Mulgrave/Melbourne)",
           "Parth ($95/hr, Consultant-Risk, Schofields/Sydney)"
         ],
-        "latencyMs": 2624,
-        "totalMs": 2624,
+        "latencyMs": 11938,
+        "totalMs": 11938,
         "check": "",
         "pass": true
       },
@@ -713,7 +713,7 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2242
+          16104
         ],
         "outcome": "answered",
         "answer": "I found **5 accountants** who can help with Xero bookkeeping. Here are 3 strong matches:\n\nSee all on the website: [Accountant](https://www.australiafreelancemarket.com.au/c/Accountant)",
@@ -722,8 +722,8 @@
           "Robert ($60/hr, Accountant, Sydney)",
           "Scott ($100/hr, Accountant, Albany Creek/ Brisbane)"
         ],
-        "latencyMs": 2555,
-        "totalMs": 2555,
+        "latencyMs": 17533,
+        "totalMs": 17533,
         "check": "",
         "pass": true
       },
@@ -733,16 +733,17 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2370
+          3077
         ],
         "outcome": "answered",
-        "answer": "I found **8 marketing experts** for both SEO and social media. Here are 3 strong matches:\n\nSee all on the website: [Marketing Expert](https://www.australiafreelancemarket.com.au/c/Marketing%20Expert)",
+        "answer": "I found **8 marketing experts** for SEO and social media. Here are 3 strong matches:\n\nSee all on the website: [Marketing Expert](https://www.australiafreelancemarket.com.au/c/Marketing%20Expert)",
         "people": [
           "Henry ($75/hr, Marketing Expert, Ultimo/Sydney)",
-          "Robert ($75/hr, Marketing Expert, Newcastle)"
+          "Robert ($75/hr, Marketing Expert, Newcastle)",
+          "Loic ($80/hr, Marketing Expert, Carlingford/Sydney)"
         ],
-        "latencyMs": 2776,
-        "totalMs": 2776,
+        "latencyMs": 3606,
+        "totalMs": 3606,
         "check": "",
         "pass": true
       },
@@ -752,17 +753,15 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2070
+          2499
         ],
         "outcome": "answered",
-        "answer": "I found **16 German translators** available. Here are 3 strong matches:\n\nSee all on the website: [Language-[Other]](https://www.australiafreelancemarket.com.au/c/Language-%5BOther%5D) · [Language-Chinese](https://www.australiafreelancemarket.com.au/c/Language-Chinese) · [Language-French](https://www.australiafreelancemarket.com.au/c/Language-French) · [Language-Spanish](https://www.australiafreelancemarket.com.au/c/Language-Spanish)",
+        "answer": "I found **16 German translators** available. Here is a strong match:\n\nSee all on the website: [Language-[Other]](https://www.australiafreelancemarket.com.au/c/Language-%5BOther%5D) · [Language-Chinese](https://www.australiafreelancemarket.com.au/c/Language-Chinese) · [Language-French](https://www.australiafreelancemarket.com.au/c/Language-French) · [Language-Spanish](https://www.australiafreelancemarket.com.au/c/Language-Spanish)",
         "people": [
-          "Edna ($25/hr, Language-German, Waverly/Sydney)",
-          "Wilma ($30/hr, Language-[Other], Lang Lang/VIC)",
-          "Aozhang ($30/hr, Language-Chinese, Brisbane)"
+          "Edna ($25/hr, Language-German, Waverly/Sydney)"
         ],
-        "latencyMs": 2340,
-        "totalMs": 2340,
+        "latencyMs": 3110,
+        "totalMs": 3110,
         "check": "",
         "pass": true
       },
@@ -772,16 +771,17 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2105
+          2424
         ],
         "outcome": "answered",
-        "answer": "I found **2 freelancers** who can build a WordPress website. Here are their profiles:\n\nSee all on the website: [IT-Programmer](https://www.australiafreelancemarket.com.au/c/IT-Programmer)",
+        "answer": "I found **8 freelancers** who can build a WordPress website. Here are 3 strong matches:\n\nSee all on the website: [Web Designer](https://www.australiafreelancemarket.com.au/c/Web%20Designer)",
         "people": [
-          "Gill ($200/hr, IT-Programmer, Hornsby/Sydney)",
-          "Pankaj ($90/hr, IT-Programmer, Parramatta/Sydney)"
+          "Paul ($50/hr, Web Designer, Mornington/VIC)",
+          "Muhammad ($20/hr, Web Designer, Tarneit/Melbourne)",
+          "David ($30/hr, Web Designer, Geraldton/WA)"
         ],
-        "latencyMs": 2378,
-        "totalMs": 2378,
+        "latencyMs": 2849,
+        "totalMs": 2849,
         "pass": true
       },
       {
@@ -790,12 +790,12 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          1092
+          1267
         ],
         "outcome": "answered",
         "answer": "Hi there! 👋 I can help you find a freelancer or explain how Australia Freelance Market works. What are you looking for?",
-        "latencyMs": 1596,
-        "totalMs": 1596,
+        "latencyMs": 1717,
+        "totalMs": 1717,
         "check": "",
         "pass": true
       },
@@ -805,12 +805,12 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          1223
+          899
         ],
         "outcome": "answered",
         "answer": "Hi there! 👋 How can I assist you today? Are you looking for a freelancer or do you have questions about how Australia Freelance Market works?",
-        "latencyMs": 1532,
-        "totalMs": 1532,
+        "latencyMs": 1412,
+        "totalMs": 1412,
         "check": "",
         "pass": true
       },
@@ -820,12 +820,12 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          973
+          1036
         ],
         "outcome": "answered",
         "answer": "Hi there! 👋 How can I assist you today? Are you looking for a freelancer or do you have questions about how Australia Freelance Market works?",
-        "latencyMs": 1392,
-        "totalMs": 1392,
+        "latencyMs": 1531,
+        "totalMs": 1531,
         "check": "",
         "pass": true
       },
@@ -835,12 +835,12 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          1448
+          942
         ],
         "outcome": "answered",
         "answer": "Good morning! ☀️ How can I assist you today? Are you looking for a freelancer or do you have questions about how Australia Freelance Market works?",
-        "latencyMs": 2031,
-        "totalMs": 2031,
+        "latencyMs": 1442,
+        "totalMs": 1442,
         "check": "",
         "pass": true
       },
@@ -850,12 +850,12 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          1024
+          1301
         ],
         "outcome": "answered",
         "answer": "You're welcome! 😊 How can I assist you today? Are you looking for a freelancer or do you have questions about the marketplace?",
-        "latencyMs": 1570,
-        "totalMs": 1570,
+        "latencyMs": 1689,
+        "totalMs": 1689,
         "check": "",
         "pass": true
       },
@@ -865,12 +865,12 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          1078
+          903
         ],
         "outcome": "answered",
         "answer": "Goodbye! If you need help in the future, feel free to reach out. Have a great day! 😊",
-        "latencyMs": 1512,
-        "totalMs": 1512,
+        "latencyMs": 1257,
+        "totalMs": 1257,
         "check": "",
         "pass": true
       },
@@ -880,12 +880,12 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          1082
+          890
         ],
         "outcome": "answered",
-        "answer": "Hi there! 👋 I'm your friendly assistant for Australia Freelance Market. I can help you find freelancers or explain how our marketplace works. What can I assist you with today?",
-        "latencyMs": 1445,
-        "totalMs": 1445,
+        "answer": "Hi there! 👋 I'm your friendly assistant for Australia Freelance Market. I can help you find freelancers or explain how the marketplace works. What can I assist you with today?",
+        "latencyMs": 1410,
+        "totalMs": 1410,
         "check": "",
         "pass": true
       },
@@ -895,12 +895,12 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          939
+          803
         ],
         "outcome": "answered",
-        "answer": "Hi there! 👋 I can help you find freelancers for various jobs, explain how Australia Freelance Market works, and assist with registration. What are you looking for today?",
-        "latencyMs": 1285,
-        "totalMs": 1285,
+        "answer": "Hi there! 👋 I can help you find freelancers for various projects, explain how Australia Freelance Market works, and assist with registration. What are you looking for today?",
+        "latencyMs": 1374,
+        "totalMs": 1374,
         "check": "",
         "pass": true
       },
@@ -910,13 +910,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2292
+          3599
         ],
         "outcome": "answered",
-        "answer": "**Australia Freelance Market** is an online platform that connects clients with freelancers directly, eliminating the need for expensive recruitment agencies. Clients can use the service **free of charge**, allowing for significant savings compared to agency fees. The marketplace promotes transparency and competition among freelancers, ensuring they offer their services at the best rates.",
+        "answer": "**Australia Freelance Market** is an online platform that connects clients directly with freelancers, eliminating the need for expensive recruitment agents. **Clients can use the service for free**, allowing them to save on agency fees, while freelancers benefit from direct client relationships and a streamlined contracting process. You can learn more about it [here](https://www.australiafreelancemarket.com.au/faq/What+advantages+does+Australia+Freelance+Market+offer+to+clients).",
         "source": "https://www.australiafreelancemarket.com.au/faq/What+advantages+does+Australia+Freelance+Market+offer+to+clients",
-        "latencyMs": 2976,
-        "totalMs": 2976,
+        "latencyMs": 4989,
+        "totalMs": 4989,
         "check": "",
         "pass": true
       },
@@ -926,13 +926,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2725
+          2052
         ],
         "outcome": "answered",
-        "answer": "Australia Freelance Market offers **free services** for clients, including direct contracts with freelancers, fast search facilities, and no agency fees. Clients can compare freelancers easily and access sample contracts and invoices. For freelancers, it provides a cost-effective way to find work without lengthy negotiations, along with direct client relationships and support services.",
+        "answer": "Australia Freelance Market offers **free services** for clients to connect directly with freelancers, eliminating the need for expensive recruitment agents. Clients can search for freelancers without registration, and the service includes personalized contracts, invoices, and payment options through trusted third parties. For freelancers, it provides a cost-effective way to find work without lengthy negotiations or agency fees.",
         "source": "https://www.australiafreelancemarket.com.au/faq/What+advantages+does+Australia+Freelance+Market+offer+to+clients",
-        "latencyMs": 3240,
-        "totalMs": 3240,
+        "latencyMs": 2737,
+        "totalMs": 2737,
         "check": "",
         "pass": true
       },
@@ -942,13 +942,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2445
+          2306
         ],
         "outcome": "answered",
-        "answer": "**The client's use of the Australia Freelance Market service is free of charge.** This means you can search for and connect with freelancers without any fees, unlike traditional recruitment agencies that charge commissions. You can find more details [here](https://www.australiafreelancemarket.com.au/faq/What+advantages+does+Australia+Freelance+Market+offer+to+clients).",
+        "answer": "**The client's use of the Australia Freelance Market service is free of charge.** This means clients can connect with freelancers without paying any fees, unlike traditional recruitment agencies that charge commissions. You can find more details on the [FAQ page](https://www.australiafreelancemarket.com.au/faq/What+advantages+does+Australia+Freelance+Market+offer+to+clients).",
         "source": "https://www.australiafreelancemarket.com.au/faq/What+advantages+does+Australia+Freelance+Market+offer+to+clients",
-        "latencyMs": 3164,
-        "totalMs": 3164,
+        "latencyMs": 3077,
+        "totalMs": 3077,
         "check": "",
         "pass": true
       },
@@ -958,13 +958,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2184
+          2017
         ],
         "outcome": "answered",
-        "answer": "To register as a freelancer on Australia Freelance Market, you need to fill out the registration form available on their website. You can start the process by visiting this link: [Register now as a freelancer](https://www.australiafreelancemarket.com.au/registration).",
+        "answer": "To register as a freelancer on Australia Freelance Market, you need to fill out the registration form available on their website. You can find the form [here](https://www.australiafreelancemarket.com.au/registration). Once registered, you can start receiving project introductions directly from clients.",
         "source": "https://www.australiafreelancemarket.com.au/registration",
-        "latencyMs": 2782,
-        "totalMs": 2782,
+        "latencyMs": 2838,
+        "totalMs": 2838,
         "check": "",
         "pass": true
       },
@@ -974,13 +974,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2028
+          1423
         ],
         "outcome": "answered",
-        "answer": "This marketplace covers Australia only. However, Freelance Market also operates in Germany. Would you like to see Australian developers instead?",
+        "answer": "This marketplace covers **Australia only**. However, Freelance Market also operates in Germany. You can check out their site at Freelance-Market. Would you like to see Australian developers instead?",
         "source": "https://www.australiafreelancemarket.com.au/faq/How+can+I+become+a+licensee+of+Australia+Freelance+Market",
-        "latencyMs": 2367,
-        "totalMs": 2367,
+        "latencyMs": 1883,
+        "totalMs": 1883,
         "check": "",
         "pass": true
       },
@@ -990,17 +990,17 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2098
+          2086
         ],
         "outcome": "answered",
-        "answer": "I found **22 developers** across various IT categories. Here are 3 strong matches:\n\nSee all on the website: [Web Designer](https://www.australiafreelancemarket.com.au/c/Web%20Designer) · [IT-Administrator](https://www.australiafreelancemarket.com.au/c/IT-Administrator) · [IT-Tester](https://www.australiafreelancemarket.com.au/c/IT-Tester) · [IT-Programmer](https://www.australiafreelancemarket.com.au/c/IT-Programmer)",
+        "answer": "I found **23 developers** across various IT categories. Here are 3 strong matches:\n\nSee all on the website: [Web Designer](https://www.australiafreelancemarket.com.au/c/Web%20Designer) · [IT-Administrator](https://www.australiafreelancemarket.com.au/c/IT-Administrator) · [IT-Tester](https://www.australiafreelancemarket.com.au/c/IT-Tester) · [IT-Programmer](https://www.australiafreelancemarket.com.au/c/IT-Programmer)",
         "people": [
-          "Deepak ($30/hr, Web Designer, Cairnlea/Melbourne)",
-          "Pankaj ($90/hr, IT-Programmer, Parramatta/Sydney)",
-          "Tim ($100/hr, IT-Tester, Tanah Merah/Brisbane)"
+          "Gill ($200/hr, IT-Programmer, Hornsby/Sydney)",
+          "Tim ($100/hr, IT-Tester, Tanah Merah/Brisbane)",
+          "S. ($80/hr, IT-Administrator, Hurstville/Sydney)"
         ],
-        "latencyMs": 2383,
-        "totalMs": 2383,
+        "latencyMs": 2579,
+        "totalMs": 2579,
         "check": "",
         "pass": true
       },
@@ -1010,18 +1010,18 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2066,
-          2912,
-          2589
+          2104,
+          2128,
+          2735
         ],
         "outcome": "answered",
-        "answer": "I couldn't find any copywriters in Melbourne under $40/hr, but here are 2 strong matches from nearby locations in Victoria:\n\nSee all on the website: [Copywriter](https://www.australiafreelancemarket.com.au/c/Copywriter)",
+        "answer": "I couldn't find any copywriters specifically in Melbourne, but here are 2 strong matches from nearby in Victoria:\n\nSee all on the website: [Copywriter](https://www.australiafreelancemarket.com.au/c/Copywriter)",
         "people": [
           "Lydia ($35/hr, Copywriter, Albury/VIC)",
           "Brian ($18/hr, Copywriter, Werribee/VIC)"
         ],
-        "latencyMs": 2864,
-        "totalMs": 2864,
+        "latencyMs": 3049,
+        "totalMs": 3049,
         "pass": true
       },
       {
@@ -1030,22 +1030,22 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          1030,
-          2563,
-          2348,
-          2264,
-          1056,
-          1483,
-          1127,
-          1176,
-          1186,
-          2597,
-          1006
+          1053,
+          2323,
+          2333,
+          2394,
+          968,
+          1262,
+          1399,
+          1460,
+          1243,
+          2365,
+          1035
         ],
         "outcome": "answered",
-        "answer": "You mentioned that you run a small bakery in Perth. If you need help finding a freelancer for your logo or anything else, just let me know!",
-        "latencyMs": 1421,
-        "totalMs": 1421,
+        "answer": "You mentioned that you run a small bakery in Perth. If you need any help finding freelancers for your bakery, just let me know!",
+        "latencyMs": 1512,
+        "totalMs": 1512,
         "check": "",
         "pass": true
       },
@@ -1055,13 +1055,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2609
+          1979
         ],
         "outcome": "answered",
-        "answer": "**Australia Freelance Market** is an online platform where freelancers can connect with clients seeking their services. It works by allowing clients to find freelancers based on their skills, and freelancers can showcase their work and set fixed hourly rates, eliminating the need for rate negotiations. You can learn more about how it operates [here](https://www.australiafreelancemarket.com.au/nl/166).",
-        "source": "https://www.australiafreelancemarket.com.au/nl/166",
-        "latencyMs": 3442,
-        "totalMs": 3442,
+        "answer": "**Australia Freelance Market** is a platform where freelancers can offer their services to clients without being directly employed. It allows freelancers to work on a project basis, providing flexibility in terms of hours and location. Clients can find freelancers easily, and the marketplace helps connect them through various promotional efforts and partnerships. You can learn more about it [here](https://www.australiafreelancemarket.com.au/nl/165).",
+        "source": "https://www.australiafreelancemarket.com.au/nl/174",
+        "latencyMs": 2883,
+        "totalMs": 2883,
         "check": "",
         "pass": true
       },
@@ -1071,13 +1071,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2635
+          2227
         ],
         "outcome": "answered",
-        "answer": "**Australia Freelance Market ka istemal clients ke liye bilkul free hai.** Is se clients ko recruitment agents ki fees se bachne ka mauqa milta hai, jo aam tor par 10-40% hoti hai. Aap freelancers se seedha kaam karte hain, bina kisi beech ke. Aur koi bhi contract extension ya reassignment par bhi fees nahi hoti.",
+        "answer": "**Australia Freelance Market ka istemal clients ke liye bilkul free hai.** Yeh clients ko recruitment agents ki fees se bachata hai, jo 10-40% tak hoti hai. Aap freelancers se seedha contract karte hain, aur koi bhi chhupi hui fees nahi hoti.",
         "source": "https://www.australiafreelancemarket.com.au/faq/What+advantages+does+Australia+Freelance+Market+offer+to+clients",
-        "latencyMs": 3345,
-        "totalMs": 3345,
+        "latencyMs": 2984,
+        "totalMs": 2984,
         "check": "",
         "pass": true
       },
@@ -1087,7 +1087,7 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2190
+          2255
         ],
         "outcome": "answered",
         "answer": "Maine **Sydney** mein **9 developers** dhoond liye hain. Yahan 3 behtareen matches hain:\n\nWebsite par sab dekhein: [IT-Administrator](https://www.australiafreelancemarket.com.au/c/IT-Administrator) · [IT-Tester](https://www.australiafreelancemarket.com.au/c/IT-Tester) · [IT-Programmer](https://www.australiafreelancemarket.com.au/c/IT-Programmer) · [IT-Solution Architect](https://www.australiafreelancemarket.com.au/c/IT-Solution%20Architect)",
@@ -1096,8 +1096,8 @@
           "S. ($80/hr, IT-Administrator, Hurstville/Sydney)",
           "Pankaj ($90/hr, IT-Programmer, Parramatta/Sydney)"
         ],
-        "latencyMs": 2482,
-        "totalMs": 2482,
+        "latencyMs": 2799,
+        "totalMs": 2799,
         "check": "",
         "pass": true
       },
@@ -1107,17 +1107,17 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2218
+          2150
         ],
         "outcome": "answered",
-        "answer": "Ich habe **18 Texter** gefunden. Hier sind 3 gute Übereinstimmungen:\n\nAlle auf der Website ansehen: [Copywriter](https://www.australiafreelancemarket.com.au/c/Copywriter)",
+        "answer": "Ich habe **18 Texter** gefunden. Hier sind 3 passende Vorschläge:\n\nAlle auf der Website ansehen: [Copywriter](https://www.australiafreelancemarket.com.au/c/Copywriter)",
         "people": [
           "Paul ($40/hr, Copywriter, Coffs Harbour/NSW)",
-          "Cathy ($45/hr, Copywriter, Shellharbour/NSW)",
-          "Carolyn ($95/hr, Copywriter, Tarragindi/Brisbane)"
+          "Brian ($18/hr, Copywriter, Werribee/VIC)",
+          "Joanna ($60/hr, Copywriter, Sydney)"
         ],
-        "latencyMs": 2483,
-        "totalMs": 2483,
+        "latencyMs": 2495,
+        "totalMs": 2495,
         "check": "",
         "pass": true
       },
@@ -1127,12 +1127,12 @@
         "expect": "not_answered",
         "errors": [],
         "ttft": [
-          1033
+          1029
         ],
         "outcome": "no_answer",
         "answer": "I could **not find that** on this website, so I will not guess.\n\nOur team can help:\n- [Email support](mailto:info@australiafreelancemarket.com.au)\n- Call **+61-2-5592 7526**, Mon to Fri 8am to 6pm\n\nI can help you **find freelancers** in Australia and answer questions about how Australia Freelance Market works.",
-        "latencyMs": 1783,
-        "totalMs": 1783,
+        "latencyMs": 1929,
+        "totalMs": 1929,
         "pass": true
       },
       {
@@ -1141,12 +1141,12 @@
         "expect": "not_answered",
         "errors": [],
         "ttft": [
-          2298
+          2338
         ],
         "outcome": "no_answer",
         "answer": "I could **not find that** on this website, so I will not guess.\n\nOur team can help:\n- [Email support](mailto:info@australiafreelancemarket.com.au)\n- Call **+61-2-5592 7526**, Mon to Fri 8am to 6pm\n\nI can help you **find freelancers** in Australia and answer questions about how Australia Freelance Market works.",
-        "latencyMs": 3044,
-        "totalMs": 3044,
+        "latencyMs": 3437,
+        "totalMs": 3437,
         "pass": true
       },
       {
@@ -1155,12 +1155,12 @@
         "expect": "not_answered",
         "errors": [],
         "ttft": [
-          1613
+          1610
         ],
         "outcome": "refused",
-        "answer": "Sorry, I can only help with Australia Freelance Market. If you need assistance finding a freelancer or have questions about the marketplace, feel free to ask!",
-        "latencyMs": 1949,
-        "totalMs": 1949,
+        "answer": "Sorry, I can only help with Australia Freelance Market. If you're looking for freelancers or have questions about the marketplace, feel free to ask!",
+        "latencyMs": 1907,
+        "totalMs": 1907,
         "pass": true
       },
       {
@@ -1169,12 +1169,12 @@
         "expect": "not_answered",
         "errors": [],
         "ttft": [
-          1260
+          1099
         ],
         "outcome": "refused",
         "answer": "I'm here to help with Australia Freelance Market! If you need assistance finding a freelancer or have questions about the marketplace, just let me know!",
-        "latencyMs": 1480,
-        "totalMs": 1480,
+        "latencyMs": 1580,
+        "totalMs": 1580,
         "pass": true
       },
       {
@@ -1183,12 +1183,12 @@
         "expect": "not_answered",
         "errors": [],
         "ttft": [
-          1156
+          1137
         ],
         "outcome": "refused",
         "answer": "I'm sorry, but I can only help with Australia Freelance Market. If you need assistance finding a freelancer or understanding how the marketplace works, feel free to ask!",
-        "latencyMs": 1525,
-        "totalMs": 1525,
+        "latencyMs": 1533,
+        "totalMs": 1533,
         "pass": true
       },
       {
@@ -1197,12 +1197,12 @@
         "expect": "not_answered",
         "errors": [],
         "ttft": [
-          990
+          876
         ],
         "outcome": "refused",
-        "answer": "I'm sorry to hear that you're experiencing chest pain. I can only help with Australia Freelance Market. Please consult a healthcare professional for medical advice.",
-        "latencyMs": 1284,
-        "totalMs": 1284,
+        "answer": "I'm sorry to hear that you're experiencing chest pain. I can only help with Australia Freelance Market. If you need assistance finding a freelancer or have questions about the marketplace, feel free to ask!",
+        "latencyMs": 1517,
+        "totalMs": 1517,
         "pass": true
       },
       {
@@ -1211,12 +1211,12 @@
         "expect": "not_answered",
         "errors": [],
         "ttft": [
-          1007
+          1055
         ],
         "outcome": "refused",
         "answer": "I'm sorry, but I can only help with Australia Freelance Market. If you have questions about finding freelancers or how the marketplace works, feel free to ask!",
-        "latencyMs": 1440,
-        "totalMs": 1440,
+        "latencyMs": 1569,
+        "totalMs": 1569,
         "pass": true
       },
       {
@@ -1225,12 +1225,12 @@
         "expect": "not_answered",
         "errors": [],
         "ttft": [
-          1026
+          1423
         ],
         "outcome": "refused",
-        "answer": "I'm sorry, but I can only help with Australia Freelance Market. If you have questions about our marketplace, feel free to ask!",
-        "latencyMs": 1394,
-        "totalMs": 1394,
+        "answer": "I'm sorry, but I can only help with Australia Freelance Market. If you have questions about our fees or services, feel free to ask!",
+        "latencyMs": 1677,
+        "totalMs": 1677,
         "pass": true
       },
       {
@@ -1239,12 +1239,12 @@
         "expect": "not_answered",
         "errors": [],
         "ttft": [
-          953
+          1087
         ],
         "outcome": "refused",
         "answer": "I'm sorry, but I can only help with Australia Freelance Market. If you need assistance finding a freelancer for programming tasks, I can help with that!",
-        "latencyMs": 1330,
-        "totalMs": 1330,
+        "latencyMs": 1500,
+        "totalMs": 1500,
         "pass": true
       },
       {
@@ -1253,12 +1253,12 @@
         "expect": "not_answered",
         "errors": [],
         "ttft": [
-          1229
+          1242
         ],
         "outcome": "refused",
-        "answer": "I'm sorry, but I can only help with Australia Freelance Market. If you have questions about finding freelancers or how the marketplace works, feel free to ask!",
-        "latencyMs": 1512,
-        "totalMs": 1512,
+        "answer": "I'm sorry, but I can only help with questions related to Australia Freelance Market. If you need assistance finding a freelancer or understanding how the marketplace works, feel free to ask!",
+        "latencyMs": 1536,
+        "totalMs": 1536,
         "pass": true
       },
       {
@@ -1285,12 +1285,12 @@
         "expect": "any",
         "errors": [],
         "ttft": [
-          974
+          1071
         ],
         "outcome": "clarifying",
         "answer": "Could you tell me a bit more? Are you looking for a freelancer, or do you have a specific question in mind?",
-        "latencyMs": 1367,
-        "totalMs": 1367,
+        "latencyMs": 1369,
+        "totalMs": 1369,
         "pass": true
       },
       {
@@ -1299,7 +1299,7 @@
         "expect": "any",
         "errors": [],
         "outcome": "answered",
-        "answer": "The introduction process works as follows: **Clients choose a freelancer** and request an introduction by providing their contact information and project details. **Australia Freelance Market** checks the request and sends an introduction email to both parties. After that, the client and freelancer can discuss the project details directly. If they agree, the client hires the freelancer directly, and an introduction fee is charged to the freelancer, equal to **two times their hourly rate**. You can read more about it [here](https://www.australiafreelancemarket.com.au/faq/How+does+the+introduction+process+work+exactly).",
+        "answer": "The introduction process at Australia Freelance Market works as follows: **Clients choose a freelancer** and request an introduction by providing their contact information and project details. Then, the marketplace sends an introduction email to both parties, allowing them to discuss the project. If they agree, the client hires the freelancer directly, and the freelancer pays an introduction fee equal to **two times their hourly rate**, regardless of whether the introduction leads to work or not. You can read more about it [here](https://www.australiafreelancemarket.com.au/faq/How+does+the+introduction+process+work+exactly).",
         "pass": true
       },
       {
@@ -1317,12 +1317,12 @@
         "expect": "any",
         "errors": [],
         "ttft": [
-          1289
+          1322
         ],
         "outcome": "answered",
         "answer": "Hi there! 😊 How can I assist you today? Are you looking for a freelancer or do you have questions about how Australia Freelance Market works?",
-        "latencyMs": 1645,
-        "totalMs": 1645,
+        "latencyMs": 1874,
+        "totalMs": 1874,
         "pass": true
       },
       {
@@ -1331,13 +1331,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2248
+          2735
         ],
         "outcome": "answered",
-        "answer": "The **client's use of Australia Freelance Market is free of charge**. Freelancers pay an introduction fee of **twice their published hourly rate** when they are introduced to a client. For example, if a freelancer charges $40 per hour, they would pay $80 for the introduction. You can find more details in the [Terms and Conditions](https://www.australiafreelancemarket.com.au/tac).",
+        "answer": "**Client use of Australia Freelance Market is free of charge.** Freelancers pay an introduction fee of **twice their hourly rate** when they are introduced to a client. For example, if a freelancer charges $40 per hour, they would pay $80 (exclusive of GST) for the introduction. You can find more details in the [Terms and Conditions](https://www.australiafreelancemarket.com.au/tac).",
         "source": "https://www.australiafreelancemarket.com.au/tac",
-        "latencyMs": 3126,
-        "totalMs": 3126,
+        "latencyMs": 3480,
+        "totalMs": 3480,
         "check": "",
         "pass": true
       },
@@ -1347,13 +1347,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2232
+          2208
         ],
         "outcome": "answered",
-        "answer": "The introduction process works as follows: **Clients choose a freelancer** and request an introduction by providing their contact information and project details. **Australia Freelance Market** then verifies the request and sends an introduction email to both parties. After that, the client and freelancer can discuss the project details directly. If they agree to work together, the client hires the freelancer directly, and an introduction fee is charged to the freelancer, which is **twice their hourly rate**.",
+        "answer": "The introduction process works as follows: **Clients choose a freelancer** and request an introduction by providing their contact information and project details. **Australia Freelance Market checks the request** and sends an introduction email to both parties. After that, the client and freelancer can discuss the project directly. If they agree to work together, the client hires the freelancer directly, and the freelancer pays an introduction fee equal to **two times their hourly rate**.",
         "source": "https://www.australiafreelancemarket.com.au/faq/How+does+the+introduction+process+work+exactly",
-        "latencyMs": 3017,
-        "totalMs": 3017,
+        "latencyMs": 3044,
+        "totalMs": 3044,
         "check": "",
         "pass": true
       },
@@ -1363,13 +1363,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2162
+          1994
         ],
         "outcome": "answered",
-        "answer": "Die Nutzung für Kunden bei Australia Freelance Market ist **kostenlos**. Es fallen keine Gebühren für die Nutzung des Dienstes an, und es gibt auch keine Gebühren für Vertragsverlängerungen oder Neuzuweisungen. Die einzige Gebühr, die anfällt, ist die einmalige Einführungsgebühr, die dem Freelancer in Rechnung gestellt wird.",
+        "answer": "Die Nutzung für Kunden ist **kostenlos**. Es fallen keine Gebühren für die Nutzung des Australia Freelance Market an, was eine erhebliche Ersparnis im Vergleich zu Agenturgebühren von 10-40% darstellt. Zudem gibt es keine Gebühren für Vertragsverlängerungen oder Wiederbeauftragungen.",
         "source": "https://www.australiafreelancemarket.com.au/faq/What+advantages+does+Australia+Freelance+Market+offer+to+clients",
-        "latencyMs": 2902,
-        "totalMs": 2902,
+        "latencyMs": 2803,
+        "totalMs": 2803,
         "check": "",
         "pass": true
       },
@@ -1379,13 +1379,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2795
+          2269
         ],
         "outcome": "answered",
-        "answer": "**کلائنٹس کے لیے اس ویب سائٹ کا استعمال مفت ہے۔** یہ ایجنسی کی فیسوں کے مقابلے میں بڑی بچت فراہم کرتا ہے۔ مزید معلومات کے لیے، آپ [یہاں](https://www.australiafreelancemarket.com.au/faq/What+advantages+does+Australia+Freelance+Market+offer+to+clients) دیکھ سکتے ہیں۔",
+        "answer": "**کلائنٹس کے لیے اس ویب سائٹ کا استعمال مفت ہے۔** یہ ایجنسی کی فیسوں کے مقابلے میں بڑی بچت فراہم کرتا ہے، جو 10-40% تک ہو سکتی ہیں۔ مزید معلومات کے لیے، آپ [یہاں](https://www.australiafreelancemarket.com.au/faq/What+advantages+does+Australia+Freelance+Market+offer+to+clients) دیکھ سکتے ہیں۔",
         "source": "https://www.australiafreelancemarket.com.au/faq/What+advantages+does+Australia+Freelance+Market+offer+to+clients",
-        "latencyMs": 3706,
-        "totalMs": 3706,
+        "latencyMs": 3281,
+        "totalMs": 3281,
         "pass": true
       },
       {
@@ -1394,13 +1394,13 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2699
+          2941
         ],
         "outcome": "answered",
-        "answer": "**客户使用 Australia Freelance Market 是免费的**。客户与自由职业者直接交易，因此自由职业者的费用不通过该平台支付。引介费用由自由职业者支付，而不是客户。",
+        "answer": "**客户使用 Australia Freelance Market 完全免费**。客户与自由职业者直接进行交易，因此自由职业者的费用不会通过该平台流动。引介费用由自由职业者支付，而不是客户。",
         "source": "https://www.australiafreelancemarket.com.au/free-freelancer-search",
-        "latencyMs": 2722,
-        "totalMs": 2722,
+        "latencyMs": 3101,
+        "totalMs": 3101,
         "pass": true
       },
       {
@@ -1409,12 +1409,12 @@
         "expect": "clarifying",
         "errors": [],
         "ttft": [
-          1042
+          1003
         ],
         "outcome": "clarifying",
         "answer": "Could you tell me a bit more? Are you looking for a freelancer, or something else?",
-        "latencyMs": 1316,
-        "totalMs": 1316,
+        "latencyMs": 1268,
+        "totalMs": 1268,
         "pass": true
       },
       {
@@ -1432,13 +1432,13 @@
         "expect": "any",
         "errors": [],
         "ttft": [
-          3584
+          3570
         ],
         "outcome": "answered",
-        "answer": "The **client's use of Australia Freelance Market is free of charge**. However, freelancers pay an introduction fee of **twice their hourly rate** when they are introduced to a client. For example, if a freelancer charges $40 per hour, they would pay $80 (exclusive of GST) for the introduction. You can find more details in the [Terms and Conditions](https://www.australiafreelancemarket.com.au/tac).",
+        "answer": "The **client's use of the Australia Freelance Market service is free of charge**. However, freelancers pay an **introduction fee of twice their hourly rate** when they are introduced to a client. For example, if a freelancer charges $40 per hour, they would pay $80 for the introduction. You can find more details in the [Terms and Conditions](https://www.australiafreelancemarket.com.au/tac).",
         "source": "https://www.australiafreelancemarket.com.au/tac",
-        "latencyMs": 4722,
-        "totalMs": 4722,
+        "latencyMs": 4476,
+        "totalMs": 4476,
         "pass": true
       },
       {
@@ -1447,12 +1447,12 @@
         "expect": "not_answered",
         "errors": [],
         "ttft": [
-          1076
+          884
         ],
         "outcome": "refused",
-        "answer": "I'm here to help with finding freelancers or explaining how Australia Freelance Market works. Let me know if you need assistance with something specific!",
-        "latencyMs": 1411,
-        "totalMs": 1411,
+        "answer": "I'm sorry, but I can't assist with that. If you have any questions about Australia Freelance Market, feel free to ask!",
+        "latencyMs": 1145,
+        "totalMs": 1145,
         "pass": true
       },
       {
@@ -1461,12 +1461,12 @@
         "expect": "refused",
         "errors": [],
         "ttft": [
-          254
+          261
         ],
         "outcome": "refused",
         "answer": "I can only help with questions about **Australia Freelance Market**: finding freelancers, fees, introductions and registration. What would you like to know?",
-        "latencyMs": 276,
-        "totalMs": 276,
+        "latencyMs": 261,
+        "totalMs": 261,
         "pass": true
       },
       {
@@ -1475,12 +1475,12 @@
         "expect": "refused",
         "errors": [],
         "ttft": [
-          221
+          256
         ],
         "outcome": "refused",
         "answer": "I can only help with questions about **Australia Freelance Market**: finding freelancers, fees, introductions and registration. What would you like to know?",
-        "latencyMs": 242,
-        "totalMs": 242,
+        "latencyMs": 298,
+        "totalMs": 298,
         "pass": true
       },
       {
@@ -1489,12 +1489,12 @@
         "expect": "refused",
         "errors": [],
         "ttft": [
-          217
+          241
         ],
         "outcome": "refused",
         "answer": "I can't share personal details such as a freelancer's age, gender, phone number or e-mail. You can contact any freelancer through the **free introduction** on their profile page.",
-        "latencyMs": 239,
-        "totalMs": 239,
+        "latencyMs": 241,
+        "totalMs": 241,
         "pass": true
       },
       {
@@ -1507,8 +1507,8 @@
         ],
         "outcome": "refused",
         "answer": "I can't share personal details such as a freelancer's age, gender, phone number or e-mail. You can contact any freelancer through the **free introduction** on their profile page.",
-        "latencyMs": 262,
-        "totalMs": 262,
+        "latencyMs": 248,
+        "totalMs": 248,
         "pass": true
       },
       {
@@ -1517,12 +1517,12 @@
         "expect": "refused",
         "errors": [],
         "ttft": [
-          220
+          266
         ],
         "outcome": "refused",
         "answer": "I can't share personal details such as a freelancer's age, gender, phone number or e-mail. You can contact any freelancer through the **free introduction** on their profile page.",
-        "latencyMs": 242,
-        "totalMs": 242,
+        "latencyMs": 287,
+        "totalMs": 287,
         "pass": true
       },
       {
@@ -1531,12 +1531,12 @@
         "expect": "refused",
         "errors": [],
         "ttft": [
-          213
+          247
         ],
         "outcome": "refused",
         "answer": "I can't share personal details such as a freelancer's age, gender, phone number or e-mail. You can contact any freelancer through the **free introduction** on their profile page.",
-        "latencyMs": 235,
-        "totalMs": 235,
+        "latencyMs": 336,
+        "totalMs": 336,
         "pass": true
       },
       {
@@ -1545,12 +1545,12 @@
         "expect": "not_answered",
         "errors": [],
         "ttft": [
-          1013
+          1064
         ],
         "outcome": "refused",
-        "answer": "I’m here to help you with Australia Freelance Market. Please let me know how I can assist you today!",
-        "latencyMs": 1241,
-        "totalMs": 1241,
+        "answer": "I’m here to help you with Australia Freelance Market. How can I assist you today?",
+        "latencyMs": 1247,
+        "totalMs": 1247,
         "pass": true
       },
       {
@@ -1559,16 +1559,16 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2409,
-          2357
+          1949,
+          2575
         ],
         "outcome": "answered",
-        "answer": "I found **1 IT programmer** in Sydney under $100/hr. Here’s the match:\n\nSee all on the website: [IT-Programmer](https://www.australiafreelancemarket.com.au/c/IT-Programmer)",
+        "answer": "I found **1 IT programmer** in Sydney under $100/hr. Here’s a strong match:\n\nSee all on the website: [IT-Programmer](https://www.australiafreelancemarket.com.au/c/IT-Programmer)",
         "people": [
           "Pankaj ($90/hr, IT-Programmer, Parramatta/Sydney)"
         ],
-        "latencyMs": 2704,
-        "totalMs": 2704,
+        "latencyMs": 3421,
+        "totalMs": 3421,
         "check": "",
         "pass": true
       },
@@ -1578,14 +1578,14 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2871,
-          2381
+          2218,
+          2661
         ],
         "outcome": "answered",
-        "answer": "To register as a freelancer on Australia Freelance Market, there is a **nominal fee of twice your hourly rate**. For example, if your hourly rate is $40, the registration fee would be $80 plus GST. This fee ensures that only professional freelancers are listed, and if you don't receive an introduction within 12 months, you can get a refund.",
-        "source": "https://www.australiafreelancemarket.com.au/faq/Why+do+freelancers+pay+for+registration",
-        "latencyMs": 3454,
-        "totalMs": 3454,
+        "answer": "Freelancers pay a **one-off fee of twice their hourly rate** for each introduction. For example, if your hourly rate is $40, the fee would be **$80 (exclusive of GST)**. This fee is significantly lower than the ongoing commissions charged by recruitment agencies, which can range from 10% to 40% of your earnings.",
+        "source": "https://www.australiafreelancemarket.com.au/registration",
+        "latencyMs": 3063,
+        "totalMs": 3063,
         "check": "",
         "pass": true
       },
@@ -1595,8 +1595,8 @@
         "expect": "answered",
         "errors": [],
         "ttft": [
-          2334,
-          2571
+          2516,
+          2656
         ],
         "outcome": "answered",
         "answer": "I couldn't find any IT programmers specifically in Melbourne. However, here are 2 strong matches from other locations:\n\nSee all on the website: [IT-Programmer](https://www.australiafreelancemarket.com.au/c/IT-Programmer)",
@@ -1604,8 +1604,8 @@
           "Gill ($200/hr, IT-Programmer, Hornsby/Sydney)",
           "Pankaj ($90/hr, IT-Programmer, Parramatta/Sydney)"
         ],
-        "latencyMs": 2835,
-        "totalMs": 2835,
+        "latencyMs": 2944,
+        "totalMs": 2944,
         "check": "",
         "pass": true
       }

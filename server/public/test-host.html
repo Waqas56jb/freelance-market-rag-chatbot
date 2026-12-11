@@ -3,48 +3,96 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Test host – Australia Freelance Market (imitation)</title>
+<title>Test host – Australia Freelance Market layout (imitation)</title>
 <style>
-  /* Rough imitation of australiafreelancemarket.com.au, including styles that could leak into a widget. */
+  /* Copy of the layout of australiafreelancemarket.com.au (Joomla 4, Cassiopeia): a 220 px left column with the
+     "Find a freelancer" box, the category list below it, and the main column. Below 652 px the sidebar is hidden and
+     the same box appears full width in the main column, as on the real site. */
   * { box-sizing: border-box; }
-  body { margin: 0; font: 15px/1.6 Georgia, serif; color: #333; background: #f3f3f3; }
-  button, input { font: inherit; color: red; border: 3px dashed red; }   /* hostile site styles: must not reach the widget */
-  h1, h2 { font-family: Arial, sans-serif; color: #1b6a96; }
-  .top { background: #fff; border-bottom: 4px solid #8ecff5; }
-  .top__in { max-width: 1100px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-  .logo { font: 700 20px Arial, sans-serif; color: #1b6a96; text-decoration: none; }
-  nav a { color: #1b6a96; margin-left: 16px; text-decoration: none; font-family: Arial, sans-serif; }
-  .hero { background: linear-gradient(180deg, #8ecff5, #6fbdeb); padding: 48px 20px 56px; text-align: center; }
-  .hero h1 { color: #0f1c24; margin: 0 0 8px; font-size: clamp(26px, 5vw, 40px); }
-  .hero p { margin: 0 0 22px; color: #173646; }
-  main { max-width: 1100px; margin: 0 auto; padding: 32px 20px 140px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-  .card { background: #fff; border-radius: 8px; padding: 18px 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  body { margin: 0; font: 14px/1.5 "Work Sans", Arial, Verdana, sans-serif; color: #1e1e1e; background: #fff; }
+  .top { background: #8ecff5; }
+  .top__in { max-width: 1200px; margin: 0 auto; padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .logo { font: 700 20px Arial, sans-serif; color: #0f1c24; text-decoration: none; }
+  nav a { color: #0f1c24; margin-left: 16px; text-decoration: none; }
+  .container-main { max-width: 1200px; margin: 0 auto; padding: 20px 15px 160px; display: flex; gap: 20px; align-items: flex-start; }
+  .container-sidebar-left { flex: 0 0 auto; width: 220px; min-width: 220px; }
+  .container-component { flex: 1 1 auto; min-width: 0; }
+  .card-header { margin: 0; font: 800 18px Arial, sans-serif; color: #1e1e1e; }
+  .card-body_2 { padding: 20px 10px 10px 10px; }
+  .card-body_2 ul { margin: 0; padding: 0; }
+  .card-body_2 li { list-style: none; margin: 0 0 4px; }
+  .card-body_2 a { color: #1b6a96; text-decoration: none; }
+  .card-body_2 a span { color: #888; font-size: 12px; }
+  .mobile_yes { display: none; }
+  @media (max-width: 652px) {
+    .container-main { flex-direction: column; }
+    .mobile_no { display: none; }
+    .mobile_yes { display: block; width: 100%; }
+    nav { display: none; }
+  }
+
+  /* ---------- Hostile site styles: none of these may change the AI search field or the chat. ---------- */
+  input, button, select, textarea { font: italic 22px/3 Georgia, serif !important; color: red !important; border: 3px dashed red !important;
+    background: yellow !important; height: 60px !important; padding: 12px !important; border-radius: 0 !important; text-transform: uppercase !important; }
+  form { display: block !important; border: 3px dotted red; padding: 12px; margin: 20px 0; }
+  div:empty { display: none; }
+  .card-body_2 div { padding: 14px; text-align: center; line-height: 3; letter-spacing: 3px; color: red; font-size: 30px; }
+  .afm-search { height: 8px; width: 50%; border: 5px solid red; padding: 30px; overflow: hidden; display: inline; }
+  [class*="search"] { transform: rotate(3deg); opacity: .3; }
+  ::placeholder { color: red !important; font-size: 30px !important; }
+
   .cookie { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000; background: #263238; color: #fff; padding: 16px 20px; display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap; font-family: Arial, sans-serif; }
-  .cookie button { background: #f2b544; color: #000; border: 0; padding: 10px 18px; border-radius: 4px; cursor: pointer; }
+  .cookie button { all: unset; background: #f2b544; color: #000; padding: 10px 18px; border-radius: 4px; cursor: pointer; }
   .cookie[hidden] { display: none; }
-  @media (max-width: 600px) { nav { display: none; } }
 </style>
 </head>
 <body>
 <header class="top">
   <div class="top__in">
     <a class="logo" href="#">AustraliaFreelanceMarket.com.au</a>
-    <nav><a href="#">Freelancers</a><a href="#">FAQ</a><a href="#">Registration</a></nav>
+    <nav><a href="#">Register</a><a href="#">News</a><a href="#">Docs</a><a href="#">FAQ</a></nav>
   </div>
 </header>
 
-<section class="hero">
-  <h1>Find the perfect freelancer – free of charge</h1>
-  <p>This page imitates the client site to test the widget. The search bar below comes from widget.js.</p>
-  <div id="afm-search"></div>
-</section>
+<div class="container-main">
+  <div class="container-sidebar-left mobile_no" id="sidebar">
+    <div class="sidebar-left card"><div class="card-body">
+      <h3 class="card-header">Find a freelancer</h3>
+      <div class="card-body_2">
+        <!-- The site's old search form was here. It is replaced by this one line: -->
+        <div class="afm-search"></div>
+        <ul>
+          <li><a href="https://www.australiafreelancemarket.com.au/c/Accountant">Accountant<span>&nbsp;&nbsp;$30-100/hr</span></a></li>
+          <li><a href="https://www.australiafreelancemarket.com.au/c/Architect">Architect<span>&nbsp;&nbsp;$120-225/hr</span></a></li>
+          <li><a href="https://www.australiafreelancemarket.com.au/c/Business%20Analyst">Business Analyst<span>&nbsp;&nbsp;$40-100/hr</span></a></li>
+          <li><a href="https://www.australiafreelancemarket.com.au/c/Consultant">Consultant...<span>&nbsp;&nbsp;$50-250/hr</span></a></li>
+          <li><a href="https://www.australiafreelancemarket.com.au/c/Copywriter">Copywriter<span>&nbsp;&nbsp;$18-110/hr</span></a></li>
+          <li><a href="https://www.australiafreelancemarket.com.au/c/IT-Programmer">IT-Programmer<span>&nbsp;&nbsp;$60-200/hr</span></a></li>
+          <li><a href="https://www.australiafreelancemarket.com.au/c/Web%20Designer">Web Designer<span>&nbsp;&nbsp;$20-120/hr</span></a></li>
+        </ul>
+      </div>
+    </div></div>
+  </div>
 
-<main>
-  <article class="card"><h2>Free for clients</h2><p>Clients search and request introductions free of charge. Freelancers pay a one-off introduction fee.</p></article>
-  <article class="card"><h2>Transparent hourly rates</h2><p>Every profile shows the hourly rate. No negotiations, no agency margin.</p></article>
-  <article class="card"><h2>Fast introductions</h2><p>Send the free introduction form on a profile and the freelancer contacts you directly.</p></article>
-  <article class="card"><h2>Star ratings</h2><p>Ratings are based on client feedback and professional conduct.</p></article>
-</main>
+  <div class="container-component">
+    <div class="mobile_yes" id="mobile-box">
+      <h3 class="card-header">Find a freelancer</h3>
+      <div class="card-body_2">
+        <div class="afm-search"></div>
+        <ul>
+          <li><a href="https://www.australiafreelancemarket.com.au/c/Accountant">Accountant<span>&nbsp;&nbsp;$30-100/hr</span></a></li>
+          <li><a href="https://www.australiafreelancemarket.com.au/c/Copywriter">Copywriter<span>&nbsp;&nbsp;$18-110/hr</span></a></li>
+          <li><a href="https://www.australiafreelancemarket.com.au/c/IT-Programmer">IT-Programmer<span>&nbsp;&nbsp;$60-200/hr</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <h1 style="font: 700 26px Arial, sans-serif; margin: 0 0 10px;">Find the perfect freelancer – free of charge</h1>
+    <p>This page copies the layout of the client site to test widget.js: the AI search field replaces the site's search field in
+      the "Find a freelancer" box (left column; full width on phones), and the chat icon sits at the bottom right.
+      The page's own CSS is deliberately hostile to inputs, buttons, forms and empty divs.</p>
+    <p>Wide container: <a href="/test-host-wide.html">test-host-wide.html</a>.</p>
+  </div>
+</div>
 
 <div class="cookie" id="cookie-bar" role="region" aria-label="Cookie notice">
   <span>This website uses cookies to improve your experience.</span>

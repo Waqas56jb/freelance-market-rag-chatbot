@@ -51,7 +51,7 @@ Set these in the host's dashboard. Never commit them. `server/.env.example` list
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | from Supabase → Project settings → API |
 | `SUPABASE_DB_URL` | the **pooler** connection string (Supabase → Connect → Session pooler); URL-encode the password |
 | `OPENAI_API_KEY` | OpenAI key (chat and embeddings) |
-| `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` | optional; for OpenRouter: `https://openrouter.ai/api/v1`, the OpenRouter key, e.g. `openai/gpt-4o-mini` |
+| `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` | optional; for OpenRouter: `https://openrouter.ai/api/v1`, the OpenRouter key, e.g. `openai/gpt-4o-mini` (keep `OPENAI_API_KEY` for the search vectors; steps in HANDOVER.md, "Switching the AI to OpenRouter") |
 | `EMBEDDING_BASE_URL`, `EMBEDDING_API_KEY`, `EMBEDDING_MODEL` | leave empty (OpenAI `text-embedding-3-small`). Changing them makes all stored vectors useless until a full re-crawl |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | the admin login; only read by `npm run migrate`, which stores a bcrypt hash |
 | `JWT_SECRET` | a random string of at least 32 characters, e.g. `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"` |

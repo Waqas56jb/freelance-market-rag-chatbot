@@ -28,7 +28,7 @@ const feedbackBody = z.object({
 /* Only fields the widget shows. Nothing secret lives in the widget settings. */
 const PUBLIC_WIDGET_FIELDS = [
   "brandName", "logo", "assistantName", "coverHeading", "coverText", "greeting", "popularQuestions", "starterQuestions",
-  "headerColor", "buttonColor", "position", "floatingIcon", "homepageSearch", "searchPlaceholder", "supportEmail", "supportPhone", "supportHours",
+  "headerColor", "buttonColor", "position", "floatingIcon", "homepageSearch", "searchPlaceholder", "searchPlaceholderShort", "supportEmail", "supportPhone", "supportHours",
 ];
 
 export function publicRoutes() {

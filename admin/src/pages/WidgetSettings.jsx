@@ -39,10 +39,10 @@ export default function WidgetSettings() {
     }
   }
 
-  async function copyEmbed() {
+  async function copyCode(code) {
     try {
-      await navigator.clipboard.writeText(settings.embedCode);
-      showToast("Embed code copied");
+      await navigator.clipboard.writeText(code);
+      showToast("Code copied");
     } catch {
       showToast("Select the code and copy it by hand");
     }
@@ -84,21 +84,35 @@ export default function WidgetSettings() {
             <RadioGroup label="Chat icon position" name="pos" options={settings.positions} value={settings.position} onChange={(position) => change({ position })} />
             <Switch title="Floating chat icon" hint="On every page." checked={settings.floatingIcon} onChange={(floatingIcon) => change({ floatingIcon })} />
             <Switch
-              title="Search bar on the homepage"
-              hint="Above the fold, opens the same chat."
+              title="AI search field on the site"
+              hint={`Shown wherever the site has <div class="afm-search"></div>; opens the same chat.`}
               checked={settings.homepageSearch}
               onChange={(homepageSearch) => change({ homepageSearch })}
             />
+            <label className="field">
+              <span>Search field text</span>
+              <input className="input" maxLength={120} value={settings.searchPlaceholder ?? ""} onChange={(e) => change({ searchPlaceholder: e.target.value })} />
+            </label>
+            <label className="field">
+              <span>Short text, for fields narrower than 260 px (phones, narrow sidebars)</span>
+              <input className="input" maxLength={60} value={settings.searchPlaceholderShort ?? ""} onChange={(e) => change({ searchPlaceholderShort: e.target.value })} />
+            </label>
             <div className="row">
               <button type="button" className="btn" onClick={save}>Save changes</button>
             </div>
           </Card>
 
           <Card className="stack">
-            <CardTitle title="Embed code" hint="Paste once before the closing body tag of the site template." />
+            <CardTitle title="Embed code" hint="Line 1 once per page, before the closing body tag of the site template (chat icon). Line 2 wherever the AI search field should appear, e.g. in place of the old search form." />
+            <span className="hint">Line 1: chat icon and widget</span>
             <div className="code">{settings.embedCode}</div>
             <div className="row">
-              <button type="button" className="btn btn--ghost" onClick={copyEmbed}>Copy code</button>
+              <button type="button" className="btn btn--ghost" onClick={() => copyCode(settings.embedCode)}>Copy line 1</button>
+            </div>
+            <span className="hint">Line 2: AI search field</span>
+            <div className="code">{settings.searchCode}</div>
+            <div className="row">
+              <button type="button" className="btn btn--ghost" onClick={() => copyCode(settings.searchCode)}>Copy line 2</button>
             </div>
           </Card>
         </div>

@@ -1,5 +1,5 @@
 /* The embedded widget on test-host.html (imitation of the client site), real crawled data. */
-import { API, HOST, expect, test, widget } from "./helpers.js";
+import { API, HOST, expect, searchButton, searchInput, test, widget } from "./helpers.js";
 
 const SITE = "https://www.australiafreelancemarket.com.au";
 const lastBot = (page) => widget(page).locator(".afm-msg--bot").last();
@@ -44,7 +44,7 @@ test("floating icon opens the chat card and closes it", async ({ page, isMobile 
 test("the site's own CSS does not reach the widget", async ({ page }) => {
   const border = await widget(page).locator(".afm-launcher").evaluate((el) => getComputedStyle(el).borderStyle);
   expect(border).not.toBe("dashed");
-  const button = await page.locator("#afm-search").locator(".afm-search__go").evaluate((el) => getComputedStyle(el).borderStyle);
+  const button = await searchButton(page).evaluate((el) => getComputedStyle(el).borderStyle);
   expect(button).not.toBe("dashed");
 });
 
@@ -83,17 +83,16 @@ test("typed question gets an answer with a source link, and ratings are saved", 
 });
 
 test("inline search bar opens the chat with the question", async ({ page }) => {
-  const search = page.locator("#afm-search");
-  await search.locator("input").fill("What does it cost?");
-  await search.locator("button").click();
+  await searchInput(page).fill("What does it cost?");
+  await searchButton(page).click();
   await expect(widget(page).locator(".afm-msg--user").last()).toHaveText("What does it cost?");
   await waitForAnswer(page);
   await expect(lastBot(page)).toContainText(/free|fee/i);
 });
 
 test("unknown question shows the fallback with the support contact", async ({ page }) => {
-  await page.locator("#afm-search input").fill("Do you have plumbers in Brisbane?");
-  await page.locator("#afm-search input").press("Enter");
+  await searchInput(page).fill("Do you have plumbers in Brisbane?");
+  await searchInput(page).press("Enter");
   await expect(lastBot(page)).toContainText(/not find|could not|couldn.t/i, { timeout: 45_000 });
   await expect(lastBot(page).locator('a[href^="mailto:"]')).toBeVisible();
 });
@@ -104,8 +103,8 @@ test("script tags in a question are shown as text, never run", async ({ page }) 
     alerted = true;
     d.dismiss();
   });
-  await page.locator("#afm-search input").fill("<img src=x onerror=alert(1)><script>alert(2)</script> what does it cost?");
-  await page.locator("#afm-search input").press("Enter");
+  await searchInput(page).fill("<img src=x onerror=alert(1)><script>alert(2)</script> what does it cost?");
+  await searchInput(page).press("Enter");
   await waitForAnswer(page);
   await expect(widget(page).locator(".afm-msg--user").last()).toContainText("<script>");
   expect(await widget(page).locator(".afm-log script, .afm-log img[src='x']").count()).toBe(0);

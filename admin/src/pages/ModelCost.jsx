@@ -58,6 +58,9 @@ export default function ModelCost() {
               {settings.models.map((m) => <option key={m}>{m}</option>)}
             </select>
           </label>
+          {settings.activeModel && settings.activeModel !== settings.model && (
+            <p className="hint">Sent to {settings.provider || "the provider"} as <strong>{settings.activeModel}</strong> (set by LLM_MODEL on the server).</p>
+          )}
           <label className="field">
             <span>Creativity <span className="hint">{settings.temperature}, lower sticks closer to the source</span></span>
             <input
