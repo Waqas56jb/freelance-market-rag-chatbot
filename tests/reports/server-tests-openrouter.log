@@ -1,0 +1,96 @@
+
+ RUN  v5.1.2 E:/Fiveer client/fiveer 01-12-2026/freelance-market-rag-chatbot/server
+
+ ✓ tests/api/api.test.js (89 tests) 145237ms
+   ✓ GET /api/widget-config (3)
+     ✓ returns texts, colours and questions 347ms
+   ✓ POST /api/chat (10)
+     ✓ answers from the seed data with the widget shape 7732ms
+     ✓ returns real freelancer cards for a search 5864ms
+     ✓ declines off-topic questions politely, without cards or a source 2872ms
+     ✓ answers a greeting directly, without the fallback 3059ms
+     ✓ accepts exactly 1000 characters 7064ms
+     ✓ blocks the same question sent twice at once 1186ms
+   ✓ POST /api/chat/stream and GET /api/chat/history (5)
+     ✓ streams the answer as Server-Sent Events, then sends the final text and cards 5361ms
+     ✓ returns the saved conversation of a session, with cards 347ms
+     ✓ uses earlier messages of the session for a follow-up 5876ms
+   ✓ POST /api/feedback (3)
+     ✓ saves a rating and lets the visitor change it 855ms
+   ✓ admin sign-in (7)
+     ✓ rejects a wrong password 413ms
+     ✓ returns a token for the right password, never the hash 582ms
+     ✓ GET /api/admin/me works with the token 1188ms
+     ✓ logout ends the token 1146ms
+     ✓ a logout holds on every server instance (stored in the database) 1286ms
+   ✓ admin: dashboard, conversations, analytics (7)
+     ✓ dashboard 1735ms
+     ✓ conversations with search, filters and paging 2428ms
+     ✓ conversation filters are validated 536ms
+     ✓ one conversation, and 404 / 400 for bad ids 1039ms
+     ✓ CSV export 349ms
+     ✓ analytics 530ms
+     ✓ unknown market → 404 349ms
+   ✓ admin: feedback (2)
+     ✓ lists not-helpful answers and marks them reviewed 1041ms
+     ✓ 400 / 404 698ms
+   ✓ admin: knowledge base (6)
+     ✓ lists pages with search and type filter 1550ms
+     ✓ adds a page only from the market's own host 1166ms
+     ✓ adds a real page from the site 6449ms
+     ✓ excludes and includes a page 4513ms
+     ✓ re-syncs one page 5236ms
+     ✓ 400 / 404 for bad page ids and bodies 1208ms
+   ✓ admin: crawl (3)
+     ✓ reads and saves the schedule; robots paths are always skipped 1026ms
+     ✓ validates the schedule 345ms
+     ✓ crawl history 681ms
+   ✓ admin: prompt (3)
+     ✓ reads and saves the prompt 855ms
+     ✓ tests a question with unsaved settings, saving nothing 6634ms
+   ✓ admin: model and cost (4)
+     ✓ reads the settings without exposing the key 346ms
+     ✓ saves valid settings and refuses unknown models 1727ms
+     ✓ budget banner data: ok below 80%, warning from 80%, stopped at 100% 11068ms
+     ✓ usage and model list 1036ms
+   ✓ admin: widget (2)
+     ✓ saves texts and colours and the public config follows 1210ms
+     ✓ validates colours and questions 698ms
+ ✓ tests/db/crawl.test.js (2 tests) 89486ms
+   ✓ crawl: one copy per page, also across slices and spellings (2)
+     ✓ a crawl in several slices keeps every page once and removes the old copies 52386ms
+     ✓ a second crawl changes nothing 31963ms
+ ✓ tests/api/openrouter.test.js (7 tests) 47454ms
+   ✓ OpenRouter: switched by LLM_BASE_URL, LLM_API_KEY and LLM_MODEL only (3)
+     ✓ sends the OpenRouter model id and key, runs a tool round, and saves tokens and OpenRouter's billed cost 3244ms
+     ✓ without usage.cost from the provider, the cost comes from the price table 2263ms
+   ✓ OpenRouter refuses because the key's daily limit or the credit is used up (4)
+     ✓ 402 (credit used up) on the chat: the visitor gets the short-break message, never an error, and the admin shows a warning 3820ms
+     ✓ the next answer that works clears the warning 3672ms
+     ✓ 403 'Key limit exceeded' during the search (embeddings): the same short-break message 4578ms
+ ✓ tests/db/db.test.js (16 tests) 20688ms
+   ✓ only fmrc_ objects are ours (4)
+     ✓ our tables are exactly the fmrc_ list 1714ms
+     ✓ our functions have the prefix, no trigger was added, and our tables' policies are ours and for fmrc_app only 560ms
+   ✓ row level security (2)
+     ✓ the public API roles cannot read or write our tables 343ms
+   ✓ the server's login role fmrc_app (3)
+     ✓ cannot read other projects' tables, and cannot create tables or schemas 8753ms
+     ✓ has rights on fmrc_ tables only, and no special role attributes 1376ms
+   ✓ fmrc_search_chunks (hybrid search, vector passed as text) (5)
+     ✓ finds a chunk by its vector and ranks it first 1770ms
+     ✓ adds full-text matches and can filter by page type 1166ms
+     ✓ never returns excluded pages (checked in a rolled-back transaction) 887ms
+     ✓ fmrc_profile_similarity gives a profile's own vector a similarity of about 1 559ms
+     ✓ the public API roles cannot run our functions, and fmrc_app runs only the text versions 2192ms
+   ✓ no other project's table changed (2)
+     ✓ no data about freelancers' birth year or gender is stored 439ms
+ ✓ tests/unit/parse-rag.test.js (40 tests) 134ms
+ ✓ tests/unit/lib.test.js (21 tests) 9ms
+
+ Test Files  6 passed (6)
+      Tests  175 passed (175)
+   Start at  03:29:49
+   Duration  310.93s (tests 98%, import 2%)
+
+JSON report written to E:/Fiveer client/fiveer 01-12-2026/freelance-market-rag-chatbot/tests/reports/vitest-results.json

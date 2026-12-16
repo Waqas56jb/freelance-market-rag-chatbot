@@ -4,6 +4,11 @@ import { config } from "../config.js";
 import { query } from "../db.js";
 import { HttpError } from "./errors.js";
 
+const requireSecret = () => {
+  if (!config.JWT_SECRET) throw new Error("JWT_SECRET is not set");
+  return config.JWT_SECRET;
+};
+
 const TOKEN_HOURS = 12;
 /* Signed-out tokens are stored in fmrc_revoked_tokens until they expire, so a logout holds on every server instance.
    This instance also remembers them, to skip the database check next time. */
@@ -11,7 +16,7 @@ const revokedHere = new Set();
 export const revokedHereForTests = revokedHere;
 
 export function signToken(user) {
-  return jwt.sign({ sub: String(user.id), email: user.email, jti: crypto.randomUUID() }, config.JWT_SECRET, { expiresIn: `${TOKEN_HOURS}h` });
+  return jwt.sign({ sub: String(user.id), email: user.email, jti: crypto.randomUUID() }, requireSecret(), { expiresIn: `${TOKEN_HOURS}h` });
 }
 
 export async function revokeToken(payload) {
@@ -34,7 +39,7 @@ export async function requireAdmin(req, res, next) {
   if (!token) return next(new HttpError(401, "Please sign in."));
   let payload;
   try {
-    payload = jwt.verify(token, config.JWT_SECRET);
+    payload = jwt.verify(token, requireSecret());
   } catch {
     return next(new HttpError(401, "Your session has expired. Please sign in again."));
   }

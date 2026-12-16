@@ -3,30 +3,36 @@
   all: initial;
   --afm-gap: 20px;
   --afm-offset: 0px;         /* height of the site's cookie bar, measured by widget.js */
-  --afm-launch: 64px;
+  --afm-launch: 52px;        /* height of the floating button */
   font-family: var(--afm-body);
   color: var(--afm-ink);
   -webkit-font-smoothing: antialiased;
 }
 *, *::before, *::after { box-sizing: border-box; }
 
-/* Floating icon */
+/* Floating button: a slim pill "AI Assistant / How can I help you?" with the chat icon (the client's first choice).
+   Slightly see-through at rest so the page shows through; solid on hover, focus and while the chat is open. */
 .afm-launcher {
   position: fixed; z-index: 2147483000;
   bottom: calc(var(--afm-gap) + var(--afm-offset)); right: var(--afm-gap);
-  width: var(--afm-launch); height: var(--afm-launch); padding: 0;
-  border-radius: 50%; border: 3px solid #fff; overflow: hidden; cursor: pointer;
-  background: linear-gradient(180deg, #E4F4FD 0%, #BFE3F8 100%);
-  box-shadow: 0 0 0 3px var(--afm-blue), 0 10px 26px rgba(4, 20, 30, .35);
-  transition: transform .18s ease, bottom .25s ease;
+  height: var(--afm-launch); max-width: calc(100vw - 2 * var(--afm-gap)); margin: 0; padding: 0 20px 0 12px;
+  display: flex; align-items: center; gap: 11px;
+  border: 0; border-radius: 999px; cursor: pointer; text-align: left;
+  font-family: var(--afm-body); color: #fff;
+  background: linear-gradient(135deg, var(--afm-blue) 0%, var(--afm-blue-dark) 100%);
+  box-shadow: 0 8px 22px rgba(4, 20, 30, .28);
+  opacity: .9;
+  transition: opacity .18s ease, transform .18s ease, bottom .25s ease;
 }
-.afm-launcher:hover { transform: translateY(-2px) scale(1.04); }
-.afm-launcher:focus-visible { outline: 3px solid var(--afm-ink); outline-offset: 5px; }
-.afm-launcher svg { display: block; width: 100%; height: 100%; }
-.afm-launcher__dot {
-  position: absolute; right: 4px; bottom: 4px; width: 14px; height: 14px; border-radius: 50%;
-  background: var(--afm-ok); border: 2px solid #fff;
-}
+.afm-launcher:hover, .afm-launcher:focus-visible, .afm-open .afm-launcher { opacity: 1; }
+.afm-launcher:hover { transform: translateY(-2px); }
+.afm-launcher:focus-visible { outline: 3px solid var(--afm-ink); outline-offset: 4px; }
+.afm-launcher__icon { flex: none; width: 34px; height: 34px; }
+.afm-launcher__icon svg { display: block; width: 100%; height: 100%; }
+.afm-launcher__line { flex: none; width: 1px; height: 28px; background: rgba(255, 255, 255, .4); }
+.afm-launcher__text { display: flex; flex-direction: column; gap: 1px; white-space: nowrap; }
+.afm-launcher__title { font-weight: 600; font-size: 15px; line-height: 1.15; letter-spacing: .01em; }
+.afm-launcher__sub { font-size: 12.5px; line-height: 1.2; opacity: .92; }
 .afm-left .afm-launcher { right: auto; left: var(--afm-gap); }
 
 /* Chat card */
@@ -58,7 +64,11 @@
   }
   .afm-panel .afm-widget { border-radius: 0; box-shadow: none; }
   .afm-open .afm-launcher { display: none; }
-  :host { --afm-gap: 16px; --afm-launch: 58px; }
+  :host { --afm-gap: 16px; --afm-launch: 52px; }
+  /* Phones: only the round chat icon, so the button covers as little of the page as possible. */
+  .afm-launcher { width: var(--afm-launch); padding: 0; justify-content: center; }
+  .afm-launcher__line, .afm-launcher__text { display: none; }
+  .afm-launcher__icon { width: 32px; height: 32px; }
 }
 @keyframes afm-slide { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 

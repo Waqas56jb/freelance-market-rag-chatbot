@@ -6,7 +6,7 @@ import { requireAdmin, revokeToken, signToken } from "../../middleware/auth.js";
 import { HttpError, handle } from "../../middleware/errors.js";
 import { loginLimit } from "../../middleware/limits.js";
 import { getMarket } from "../../settings.js";
-import { budgetStatus, live } from "./shared.js";
+import { budgetStatus, live, providerStatus } from "./shared.js";
 
 const loginBody = z.object({
   email: z.string().trim().toLowerCase().email().max(200),
@@ -60,6 +60,7 @@ export function authRoutes() {
       user: userView(rows[0]),
       markets: [...markets, ...PLANNED],
       budget: market ? await budgetStatus(market.id) : null,
+      provider: market ? await providerStatus(market.id) : null,
       navBadges: badge.rows[0].n ? { "/feedback": badge.rows[0].n } : {},
     });
   }));

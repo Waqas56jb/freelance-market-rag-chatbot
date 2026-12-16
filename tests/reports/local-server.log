@@ -1,0 +1,6 @@
+
+> afm-server@0.1.0 start
+> node src/index.js
+
+Freelance Market assistant API on port 3001
+Crawl scheduled (0 2 * * *, Australia/Sydney)

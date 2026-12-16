@@ -399,4 +399,23 @@ describe("answer Markdown (widget renderer)", () => {
   it("drops a stray ** so no stars show", () => {
     expect(renderMarkdown("a ** b")).not.toContain("**");
   });
+
+  it("on the client's site, its own pages open in the same tab; other sites in a new tab; mail links without a tab", () => {
+    const before = globalThis.window;
+    globalThis.window = { location: { href: "https://www.australiafreelancemarket.com.au/faq", hostname: "www.australiafreelancemarket.com.au" } };
+    try {
+      const html = renderMarkdown(
+        "[Fees](https://www.australiafreelancemarket.com.au/tac) [Home](https://australiafreelancemarket.com.au/) [Germany](https://www.freelance-market.de/) [Mail](mailto:info@australiafreelancemarket.com.au)"
+      );
+      expect(html).toContain('<a href="https://www.australiafreelancemarket.com.au/tac">Fees</a>');
+      expect(html).toContain('<a href="https://australiafreelancemarket.com.au/">Home</a>'); /* with or without www */
+      expect(html).toContain('<a href="https://www.freelance-market.de/" target="_blank" rel="noopener">Germany</a>');
+      expect(html).toContain('<a href="mailto:info@australiafreelancemarket.com.au">Mail</a>');
+      /* On the demo and test pages the client's site is another site: new tab. */
+      globalThis.window = { location: { href: "https://fmrc-api-821979363350.asia-northeast1.run.app/test-host.html", hostname: "fmrc-api-821979363350.asia-northeast1.run.app" } };
+      expect(renderMarkdown("[Fees](https://www.australiafreelancemarket.com.au/tac)")).toContain('target="_blank"');
+    } finally {
+      globalThis.window = before;
+    }
+  });
 });

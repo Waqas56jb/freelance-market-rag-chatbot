@@ -3,6 +3,8 @@ import { config } from "./config.js";
 import { pool, query } from "./db.js";
 import { startScheduler } from "./scheduler.js";
 
+if (!config.JWT_SECRET) throw new Error("Missing or invalid settings in server/.env: JWT_SECRET (at least 32 characters)");
+
 /* A crawl that was "running" when the server stopped will never finish. */
 await query("update fmrc_crawl_runs set status = 'failed', finished_at = now(), error = 'Server restarted during the crawl' where status = 'running' and started_at < now() - interval '3 hours'");
 

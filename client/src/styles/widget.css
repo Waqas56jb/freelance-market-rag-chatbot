@@ -33,10 +33,8 @@ html, body { margin: 0; }
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;
 }
 
-/* ---------- Assistant character (original illustrated person with a headset). Static, only blinks ---------- */
-.afm-mascot { display: block; width: 100%; height: 100%; }
-.afm-mascot .afm-eyes { transform-box: fill-box; transform-origin: center; animation: afm-blink 4.6s infinite; }
-@keyframes afm-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.08); } }
+/* ---------- The assistant's sign: a chat bubble with a sparkle (components/AiIcon.jsx), no person ---------- */
+.afm-ai-icon { display: block; width: 100%; height: 100%; }
 
 /* ---------- Screen A: cover page ---------- */
 /* The cover page fits the card without scrolling: the portrait takes whatever height is left,
@@ -61,17 +59,13 @@ html, body { margin: 0; }
 .afm-cover__bar { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; }
 .afm-brand { display: inline-flex; align-items: center; gap: 8px; font-family: var(--afm-head); font-weight: 700; font-size: 14px; color: var(--afm-blue-dark); }
 .afm-brand__logo { display: block; height: 24px; width: auto; }
-.afm-live {
-  display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500;
-  background: rgba(255, 255, 255, .8); border-radius: 999px; padding: 4px 11px 4px 9px;
-}
-.afm-live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--afm-ok); }
-.afm-portrait {
+.afm-portrait {             /* the round sign on the cover page */
   position: relative; z-index: 1; width: var(--afm-size); height: var(--afm-size); margin: 22px auto 0;
-  border-radius: 50%; overflow: hidden;
-  background: linear-gradient(180deg, #F2FAFE 0%, #CBE8F9 100%);
+  border-radius: 50%; overflow: hidden; display: grid; place-items: center;
+  background: #fff;
   border: 5px solid #fff; box-shadow: 0 14px 30px rgba(19, 78, 112, .3);
 }
+.afm-portrait .afm-ai-icon { width: 62%; height: 62%; margin: 4% 0 0 -2%; }
 .afm-cover__title { position: relative; z-index: 1; font-family: var(--afm-head); font-weight: 700; font-size: 25px; line-height: 1.2; margin: 18px 0 6px; }
 .afm-cover__text { position: relative; z-index: 1; font-size: 15.5px; color: #173646; margin: 0 auto; max-width: 30ch; }
 
@@ -111,11 +105,12 @@ html, body { margin: 0; }
   background: linear-gradient(180deg, var(--afm-sky) 0%, var(--afm-sky-deep) 100%);
   display: flex; align-items: center; gap: 12px; padding: 14px 16px;
 }
-.afm-face {
-  flex: none; width: 58px; height: 58px; border-radius: 50%; overflow: hidden;
-  background: linear-gradient(180deg, #E4F4FD 0%, #BFE3F8 100%);
+.afm-face {                 /* the round sign in the chat header */
+  flex: none; width: 50px; height: 50px; border-radius: 50%; overflow: hidden; display: grid; place-items: center;
+  background: #fff;
   border: 3px solid #fff; box-shadow: 0 3px 8px rgba(19, 78, 112, .25);
 }
+.afm-face .afm-ai-icon { width: 72%; height: 72%; margin: 4% 0 0 -2%; }
 .afm-head__name { font-family: var(--afm-head); font-weight: 700; font-size: 18px; line-height: 1.2; margin: 0; }
 .afm-head__status { font-size: 13px; color: #173646; margin: 3px 0 0; display: flex; align-items: center; gap: 6px; }
 .afm-head__status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--afm-ok); }

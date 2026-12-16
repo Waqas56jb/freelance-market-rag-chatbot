@@ -1,0 +1,33 @@
+Connected as fmrc_app via aws-1-ap-northeast-1.pooler.supabase.com:6543 (Supabase pooler, transaction mode); Postgres 17.6
+
+SELECT on every table/view NOT starting with fmrc_: 331 tried, 331 "permission denied", 0 allowed, 0 other errors
+Examples:
+  public.admin_knowledge: permission denied for table admin_knowledge
+  public.admin_languages: permission denied for table admin_languages
+  public.admin_services: permission denied for table admin_services
+  public.admin_settings: permission denied for table admin_settings
+  auth.audit_log_entries: permission denied for schema auth
+  auth.custom_oauth_providers: permission denied for schema auth
+  auth.flow_state: permission denied for schema auth
+  auth.identities: permission denied for schema auth
+  extensions.pg_stat_statements: permission denied for schema extensions
+  extensions.pg_stat_statements_info: permission denied for schema extensions
+
+CREATE TABLE public.fmrc_proof_x: failed: permission denied for schema public
+CREATE TABLE public.proof_x: failed: permission denied for schema public
+CREATE TABLE extensions.proof_x: failed: permission denied for schema extensions
+CREATE SCHEMA proof_x: failed: permission denied for database postgres
+CREATE FUNCTION public.proof_x(): failed: permission denied for schema public
+ALTER TABLE fmrc_markets (DDL on our own table): failed: must be owner of table fmrc_markets
+DROP TABLE fmrc_feedback: failed: must be owner of table fmrc_feedback
+Use extensions.vector directly: failed: permission denied for schema extensions
+SET ROLE postgres: failed: permission denied to set role "postgres"
+CREATE ROLE proof_x: failed: permission denied to create role
+CREATE TEMP TABLE (session-only, Postgres default for every role): SUCCEEDED
+
+Own tables readable: fmrc_markets 1, fmrc_documents 850, fmrc_chunks 967, fmrc_conversations 4 rows
+Insert into own table inside a transaction: 1 row (rolled back)
+Vector search through fmrc_search_chunks: 5 rows
+Other projects' functions in public that fmrc_app may call (granted to PUBLIC by their owners): 10, of them SECURITY DEFINER: 0
+Grants to fmrc_app on non-fmrc_ tables: 0
+Role attributes: {"rolsuper":false,"rolcreaterole":false,"rolcreatedb":false,"rolinherit":false,"rolbypassrls":false,"rolconnlimit":20,"memberships":"0"}

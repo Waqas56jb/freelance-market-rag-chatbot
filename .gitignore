@@ -15,3 +15,6 @@ playwright-report
 # The videos are copied to tests/reports/videos, which is kept.
 tests/reports/playwright-output
 tests/reports/e2e-html
+
+# Built copy of the old Vercel address (bash deploy/vercel-api/build.sh)
+deploy/vercel-api/public

@@ -16,6 +16,13 @@ export async function budgetStatus(marketId) {
   return { spentUsd: Number(spent.toFixed(4)), monthlyBudget: budget, percent, level };
 }
 
+/* Set when the AI provider refused a request because the OpenRouter key's daily spending limit or the account's credit
+   was used up (rag/chat.js); cleared by the next answer that works. level "refused": a red banner in the admin. */
+export async function providerStatus(marketId) {
+  const s = await getSetting(marketId, "provider_status");
+  return s.refusedAt ? { level: "refused", refusedAt: s.refusedAt, provider: s.provider ?? "OpenRouter", status: s.status ?? null } : { level: "ok" };
+}
+
 export const live = (alias) => (config.isTest ? "" : ` and not ${alias}.is_test`);
 
 /* Adds req.market from ?market= (default "au"). */

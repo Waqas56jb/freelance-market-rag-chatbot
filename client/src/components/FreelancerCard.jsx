@@ -1,5 +1,6 @@
 import { useState } from "react";
 import config from "../config";
+import { linkProps } from "../utils/links";
 
 /* Freelancers without a portrait (or whose photo fails to load) get their initial instead. */
 export default function FreelancerCard({ name, rate, meta, tags = [], url, photo }) {
@@ -22,7 +23,7 @@ export default function FreelancerCard({ name, rate, meta, tags = [], url, photo
             {tags.map((tag) => <span key={tag}>{tag}</span>)}
           </div>
         )}
-        <a className="afm-fl__link" href={url} target="_blank" rel="noopener">
+        <a className="afm-fl__link" href={url} {...linkProps(url)}>
           {config.labels.viewProfile}
         </a>
       </div>

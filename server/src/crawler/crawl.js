@@ -39,12 +39,8 @@ async function fetchPage(url) {
 }
 
 /* The lock is the database: a unique index allows one 'running' row per market, across all server instances.
-   A run counts as stale when its heartbeat (updated every 25 pages and between slices) is older than this. */
+   A run counts as stale when its heartbeat (updated every 25 pages) is older than this. */
 const STALE_MINUTES = 10;
-/* On Vercel a request may run 300 s, so a crawl runs in slices that stop taking new pages after this long
-   and continue in a new request. Elsewhere a crawl runs in one go. */
-export const SLICE_MS = process.env.VERCEL ? 220_000 : Infinity;
-
 async function markStaleRuns() {
   await query(
     `update fmrc_crawl_runs set status = 'failed', finished_at = now(), state = null,
@@ -63,7 +59,8 @@ export async function isCrawlRunning(marketId = null) {
 const ZERO_STATS = { pages_read: 0, new_count: 0, updated_count: 0, removed_count: 0, failed_count: 0, embedding_tokens: 0 };
 
 /* Full crawl of one market, recorded in fmrc_crawl_runs.
-   timeBudgetMs: stop after this long, save the progress and return { partial: true }; resumeRunId continues such a run. */
+   A crawl runs in one go (Cloud Run Job). timeBudgetMs (optional): stop after this long, save the progress and return
+   { partial: true }; resumeRunId continues such a run. */
 export async function runCrawl({ marketCode = "au", trigger = "manual", log = () => {}, timeBudgetMs = Infinity, resumeRunId = null } = {}) {
   const started = Date.now();
   const outOfTime = () => Date.now() - started > timeBudgetMs;
@@ -249,27 +246,6 @@ export async function runCrawl({ marketCode = "au", trigger = "manual", log = ()
     await finishRun(runId, stats, "failed", err.message);
     throw err;
   }
-}
-
-/* One slice of a crawl; when it pauses, the next slice is started as a new request (serverless only). */
-export async function crawlStep(options) {
-  const result = await runCrawl({ ...options, timeBudgetMs: SLICE_MS });
-  if (result.partial) await continueInNewRequest(result.runId);
-  return result;
-}
-
-async function continueInNewRequest(runId) {
-  const host = config.PUBLIC_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : null);
-  if (!host || !config.CRON_SECRET) {
-    console.error("[crawl] cannot continue the crawl: PUBLIC_URL and CRON_SECRET are needed");
-    return;
-  }
-  /* The route answers 202 at once and works on in the background, so this request is short. */
-  const res = await fetch(`${host.replace(/\/$/, "")}/api/cron/crawl?continue=${runId}`, {
-    headers: { Authorization: `Bearer ${config.CRON_SECRET}` },
-    signal: AbortSignal.timeout(30_000),
-  }).catch((err) => ({ status: 0, statusText: err.message }));
-  if (res.status !== 202) console.error(`[crawl] continuing run ${runId} failed: ${res.status} ${res.statusText ?? ""}`);
 }
 
 /* A page counts as removed when it is no longer allowed to be read, or the site answers 404/410.

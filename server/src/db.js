@@ -1,10 +1,10 @@
 import pg from "pg";
 import { config } from "./config.js";
 
-/* One small pool through the Supabase pooler. The pooler runs in transaction mode,
+/* One small pool through the Supabase pooler, as role fmrc_app (FMRC_DB_URL). The pooler runs in transaction mode,
    so only unnamed statements are used (the pg default). */
 export const pool = new pg.Pool({
-  connectionString: config.SUPABASE_DB_URL,
+  connectionString: config.FMRC_DB_URL,
   ssl: { rejectUnauthorized: false },
   max: 5,
   idleTimeoutMillis: 10_000,

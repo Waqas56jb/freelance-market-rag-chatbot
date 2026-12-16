@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import cors from "cors";
@@ -5,7 +6,6 @@ import express from "express";
 import helmet from "helmet";
 import { config } from "./config.js";
 import { requireAdmin } from "./middleware/auth.js";
-import { cronRoutes } from "./routes/cron.js";
 import { errorHandler, notFound } from "./middleware/errors.js";
 import { authRoutes } from "./routes/admin/auth.js";
 import { knowledgeRoutes } from "./routes/admin/knowledge.js";
@@ -15,6 +15,24 @@ import { withMarket } from "./routes/admin/shared.js";
 import { publicRoutes } from "./routes/public.js";
 
 const PUBLIC_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "public");
+/* Built frontends copied in by the Docker image: the admin panel (/admin) and the chat demo page (/demo). */
+const STATIC_APPS = { "/admin": "admin", "/demo": "demo" };
+const STATIC_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "static");
+
+/* Serves a single-page app under a path: its files, and index.html for every other address below it. */
+function staticApp(app, mount, dir) {
+  const index = path.join(dir, "index.html");
+  if (!fs.existsSync(index)) return;
+  app.get(mount, (req, res, next) => (req.originalUrl.split("?")[0].endsWith("/") ? next() : res.redirect(301, `${mount}/`)));
+  app.use(mount, express.static(dir, {
+    index: false,
+    setHeaders: (res, file) => res.set("Cache-Control", file.includes(`${path.sep}assets${path.sep}`) ? "public, max-age=31536000, immutable" : "no-cache"),
+  }));
+  app.get(new RegExp(`^${mount}/.*`), (req, res) => {
+    res.set("Cache-Control", "no-cache");
+    res.sendFile(index);
+  });
+}
 
 export function createApp() {
   const app = express();
@@ -62,8 +80,9 @@ export function createApp() {
     })
   );
 
+  for (const [mount, folder] of Object.entries(STATIC_APPS)) staticApp(app, mount, path.join(STATIC_DIR, folder));
+
   app.use(publicRoutes());
-  app.use(cronRoutes());
 
   const admin = express.Router();
   admin.use(authRoutes());

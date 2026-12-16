@@ -37,7 +37,7 @@ export default function AdminLayout({ onSignOut }) {
       {menuOpen && <div className="side-scrim" onClick={() => setMenuOpen(false)} />}
       <div className="main">
         <Topbar title={page.label} subtitle={page.subtitle} session={session} onMenu={() => setMenuOpen((open) => !open)} />
-        <BudgetBanner initial={session.budget} />
+        <BudgetBanner initial={session.budget} initialProvider={session.provider} />
         <Outlet />
       </div>
     </div>

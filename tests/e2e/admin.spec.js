@@ -26,7 +26,8 @@ async function signIn(page) {
 /* Sidebar on desktop; on phones it opens from the menu button. */
 async function go(page, path, isMobile) {
   if (isMobile) await page.getByRole("button", { name: "Open menu" }).click();
-  await page.locator(`.side a[href="${path}"], nav a[href="${path}"]`).first().click();
+  /* The admin may live below a path (/admin on Cloud Run), so links are matched by their end. */
+  await page.locator(`.side a[href$="${path}"], nav a[href$="${path}"]`).first().click();
   await expect(page).toHaveURL(new RegExp(`${path}$`));
 }
 
@@ -138,12 +139,12 @@ test.describe("admin tasks", () => {
     try {
       await signIn(page);
       await go(page, "/crawl");
-      await page.getByLabel(/Start time/).selectOption("03:00");
+      await page.getByLabel(/Start time/).fill("03:15");
       await page.getByLabel("Weekly").check();
       await page.getByRole("button", { name: "Save schedule" }).click();
       await expect(page.locator(".toast")).toHaveText("Schedule saved");
       await page.reload();
-      await expect(page.getByLabel(/Start time/)).toHaveValue("03:00");
+      await expect(page.getByLabel(/Start time/)).toHaveValue("03:15");
       await expect(page.getByLabel("Weekly")).toBeChecked();
     } finally {
       const { frequencies, startTimes, timezone, ...restore } = before;

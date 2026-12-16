@@ -5,7 +5,8 @@ import path from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-const OUT = path.resolve(__dirname, "../server/public");
+/* WIDGET_OUT: another folder, for the copy hosted at the old Vercel address (deploy/vercel-api). */
+const OUT = process.env.WIDGET_OUT ? path.resolve(process.env.WIDGET_OUT) : path.resolve(__dirname, "../server/public");
 const FONT_FILES = [
   "@fontsource/bitter/files/bitter-latin-700-normal.woff2",
   "@fontsource/work-sans/files/work-sans-latin-400-normal.woff2",

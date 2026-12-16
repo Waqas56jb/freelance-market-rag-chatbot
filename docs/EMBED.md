@@ -4,10 +4,13 @@ Two lines of code:
 
 | | Code | Where |
 |---|---|---|
-| **Line 1** | `<script src="https://freelance-market-api.vercel.app/widget.js" data-market="au" async></script>` | once, on every page (template, before `</body>`, or a Custom module on all pages) |
+| **Line 1** | `<script src="https://fmrc-api-821979363350.asia-northeast1.run.app/widget.js" data-market="au" async></script>` | once, on every page (template, before `</body>`, or a Custom module on all pages) |
 | **Line 2** | `<div class="afm-search"></div>` | in the **"Find a freelancer"** box, in place of the old "Enter search term" field |
 
-- **Line 1** adds the floating chat icon in the bottom corner of every page. On phones the chat opens full screen. The icon moves up when a cookie bar covers the bottom of the screen.
+The server runs on Google Cloud Run (https://fmrc-api-821979363350.asia-northeast1.run.app). The old Line 1 with `https://freelance-market-api.vercel.app/widget.js` keeps working too (that copy of `widget.js` talks to the same Cloud Run server), but use the new address for new installations.
+
+- **Line 1** adds the floating **"AI Assistant – How can I help you?"** button (a slim, slightly see-through dark-blue pill with a chat-bubble sign) in the bottom corner of every page. On phones it is only the round chat sign, and the chat opens full screen. The button moves up when a cookie bar covers the bottom of the screen. The chat closes with its × button, with Escape, or by clicking anywhere on the page outside it.
+- **Links in answers:** links to pages of the website the widget is on (e.g. a profile or an FAQ) open **in the same tab**, like every other link on the site; the conversation is kept, and it is there again when the visitor opens the assistant on the next page. Links to other websites (a sister site abroad) open in a new tab. On the test pages the client's site counts as another site, so links there open a new tab.
 - **Line 2** shows the **AI search field** ("Ask our AI assistant or search for a freelancer", with a "»" button). It looks like the site's own search field and fills the whole width of the box, from about 180 px up to full width, on desktops and phones. Below 260 px it shows the shorter text "Ask our AI assistant". Typing a question or just a skill ("copywriter", "IT programmer Sydney") and pressing Enter or "»" opens the chat and asks it. An empty field just opens the chat. The field and the floating icon share one conversation.
 
 Line 2 does nothing without Line 1. Line 2 can be used on as many pages and boxes as needed.
@@ -84,15 +87,17 @@ and Save. To bring the old field back, remove the rule. (Deleting the block is c
 If **System → Plugins → HTTP Headers** has *Content Security Policy* switched on, allow the chat server:
 
 ```
-script-src  'self' https://freelance-market-api.vercel.app
-connect-src 'self' https://freelance-market-api.vercel.app
-font-src    'self' https://freelance-market-api.vercel.app
+script-src  'self' https://fmrc-api-821979363350.asia-northeast1.run.app
+connect-src 'self' https://fmrc-api-821979363350.asia-northeast1.run.app
+font-src    'self' https://fmrc-api-821979363350.asia-northeast1.run.app
 img-src     'self' https://www.australiafreelancemarket.com.au data:
 style-src   'self' 'unsafe-inline'
 ```
 
+If the site still uses the old Line 1 (`freelance-market-api.vercel.app/widget.js`), add `https://freelance-market-api.vercel.app` to `script-src` and `font-src` as well: that file and its fonts come from Vercel, the answers from Cloud Run.
+
 ### Step 5: allow the site in the server settings
-The server answers only sites listed in `CORS_ORIGINS`. Make sure it contains the site's address(es), with and without `www.` if both are used:
+The server answers only sites listed in `CORS_ORIGINS` (Cloud Run: `deploy/cloudrun/env.yaml`, see DEPLOY.md; already set for the site). Make sure it contains the site's address(es), with and without `www.` if both are used:
 
 ```
 https://www.australiafreelancemarket.com.au,https://australiafreelancemarket.com.au

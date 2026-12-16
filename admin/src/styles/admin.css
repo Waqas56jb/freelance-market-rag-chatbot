@@ -61,8 +61,8 @@ p { margin: 0; }
 .login__card { width: 420px; max-width: 100%; background: #fff; border-radius: 28px; overflow: hidden; box-shadow: 0 30px 70px rgba(4, 20, 30, .5); }
 .login__cover { position: relative; overflow: hidden; text-align: center; padding: 26px 26px 44px; background: linear-gradient(170deg, #A9DCF8 0%, var(--afm-sky) 38%, #5FB2E6 100%); }
 .login__cover::before { content: ""; position: absolute; left: 50%; top: 92px; width: 240px; height: 240px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.45); transform: translate(-50%,-50%); }
-.portrait { position: relative; width: 104px; height: 104px; margin: 0 auto; border-radius: 50%; overflow: hidden; background: linear-gradient(180deg, #F2FAFE, #CBE8F9); border: 4px solid #fff; box-shadow: 0 12px 26px rgba(19, 78, 112, .3); }
-.portrait svg { display: block; width: 100%; height: 100%; }
+.portrait { position: relative; width: 104px; height: 104px; margin: 0 auto; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #fff; border: 4px solid #fff; box-shadow: 0 12px 26px rgba(19, 78, 112, .3); }
+.portrait svg { display: block; width: 64%; height: 64%; margin: 4% 0 0 -2%; }
 .login__cover h1 { position: relative; font-size: 23px; margin-top: 14px; }
 .login__cover p { position: relative; color: #173646; margin-top: 4px; }
 .login__form { position: relative; margin-top: -24px; background: #fff; border-radius: 26px 26px 0 0; padding: 26px 26px 28px; display: grid; gap: 16px; }

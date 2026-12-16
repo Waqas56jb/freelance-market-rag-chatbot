@@ -3,8 +3,7 @@
     "argv": [
       "C:\\Program Files\\nodejs\\node.exe",
       "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\node_modules\\@playwright\\test\\cli.js",
-      "test",
-      "e2e/search-field.spec.js"
+      "test"
     ],
     "configFile": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\playwright.config.js",
     "rootDir": "E:/Fiveer client/fiveer 01-12-2026/freelance-market-rag-chatbot/tests/e2e",
@@ -51,6 +50,22 @@
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "E:/Fiveer client/fiveer 01-12-2026/freelance-market-rag-chatbot/tests/reports/playwright-output",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "tablet",
+        "name": "tablet",
+        "testDir": "E:/Fiveer client/fiveer 01-12-2026/freelance-market-rag-chatbot/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/search-field\\.spec\\.js/"
         ],
         "timeout": 90000
       }
@@ -116,6 +131,38 @@
         "dependencies": [],
         "ignoreSnapshots": false,
         "__projectId": "phone"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "tablet",
+        "testDir": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e",
+        "snapshotDir": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 90000,
+        "use": {
+          "video": "on",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "browserName": "chromium",
+          "viewport": {
+            "width": 820,
+            "height": 1180
+          },
+          "isMobile": true,
+          "hasTouch": true,
+          "deviceScaleFactor": 2
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "tablet"
       }
     ],
     "quiet": false,
@@ -152,6 +199,841 @@
   },
   "suites": [
     {
+      "title": "admin.spec.js",
+      "file": "admin.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "sign-in",
+          "file": "admin.spec.js",
+          "line": 34,
+          "column": 6,
+          "specs": [
+            {
+              "title": "wrong password is rejected, the right one signs in, logout signs out",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11370,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T12:35:45.031Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\admin-sign-in-wrong-passwo-f23a6-e-signs-in-logout-signs-out-desktop\\video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "phone",
+                  "projectName": "phone",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8212,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T12:40:51.061Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\admin-sign-in-wrong-passwo-f23a6-e-signs-in-logout-signs-out-phone\\video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "73482573f1568b679d78-750191f7d64a9821f24e",
+              "file": "admin.spec.js",
+              "line": 35,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "every page loads real data",
+          "file": "admin.spec.js",
+          "line": 54,
+          "column": 6,
+          "specs": [
+            {
+              "title": "all nine pages",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16091,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T12:35:56.543Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\admin-every-page-loads-real-data-all-nine-pages-desktop\\video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "phone",
+                  "projectName": "phone",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 18172,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T12:40:59.384Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\admin-every-page-loads-real-data-all-nine-pages-phone\\video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "73482573f1568b679d78-b5cd5046ea7d5bd8ea3b",
+              "file": "admin.spec.js",
+              "line": 55,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "admin tasks",
+          "file": "admin.spec.js",
+          "line": 68,
+          "column": 6,
+          "specs": [
+            {
+              "title": "conversations: search, filters, drawer and CSV export",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13249,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T12:36:12.654Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\admin-admin-tasks-conversa-04164-lters-drawer-and-CSV-export-desktop\\video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Admin tasks run on desktop; the phone run checks sign-in and every page.",
+                      "location": {
+                        "file": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\admin.spec.js",
+                        "line": 69,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "phone",
+                  "projectName": "phone",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T12:41:17.566Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Admin tasks run on desktop; the phone run checks sign-in and every page.",
+                          "location": {
+                            "file": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\admin.spec.js",
+                            "line": 69,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "73482573f1568b679d78-f351bbe000dfcfd044fa",
+              "file": "admin.spec.js",
+              "line": 71,
+              "column": 3
+            },
+            {
+              "title": "feedback: mark a not-helpful answer as reviewed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9523,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T12:36:25.914Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\admin-admin-tasks-feedback-4d5c8--helpful-answer-as-reviewed-desktop\\video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Admin tasks run on desktop; the phone run checks sign-in and every page.",
+                      "location": {
+                        "file": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\admin.spec.js",
+                        "line": 69,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "phone",
+                  "projectName": "phone",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T12:41:17.574Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Admin tasks run on desktop; the phone run checks sign-in and every page.",
+                          "location": {
+                            "file": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\admin.spec.js",
+                            "line": 69,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "73482573f1568b679d78-d71c6a526a9591fe63dc",
+              "file": "admin.spec.js",
+              "line": 97,
+              "column": 3
+            },
+            {
+              "title": "knowledge base: add a page, re-sync, exclude and include",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 27186,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T12:36:35.447Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\admin-admin-tasks-knowledg-4b204-re-sync-exclude-and-include-desktop\\video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Admin tasks run on desktop; the phone run checks sign-in and every page.",
+                      "location": {
+                        "file": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\admin.spec.js",
+                        "line": 69,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "phone",
+                  "projectName": "phone",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T12:41:17.581Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Admin tasks run on desktop; the phone run checks sign-in and every page.",
+                          "location": {
+                            "file": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\admin.spec.js",
+                            "line": 69,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "73482573f1568b679d78-fe11e866da68f8b2ecfe",
+              "file": "admin.spec.js",
+              "line": 111,
+              "column": 3
+            },
+            {
+              "title": "crawl settings: change and save the schedule",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 18890,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T12:37:02.643Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\admin-admin-tasks-crawl-se-037af-hange-and-save-the-schedule-desktop\\video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Admin tasks run on desktop; the phone run checks sign-in and every page.",
+                      "location": {
+                        "file": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\admin.spec.js",
+                        "line": 69,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "phone",
+                  "projectName": "phone",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T12:41:17.587Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Admin tasks run on desktop; the phone run checks sign-in and every page.",
+                          "location": {
+                            "file": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\admin.spec.js",
+                            "line": 69,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "73482573f1568b679d78-52da9eaa0f4c0e659f65",
+              "file": "admin.spec.js",
+              "line": 136,
+              "column": 3
+            },
+            {
+              "title": "prompt: an edited text shows up in the next chat answer",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 15365,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T12:37:21.543Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\admin-admin-tasks-prompt-a-34488--up-in-the-next-chat-answer-desktop\\video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Admin tasks run on desktop; the phone run checks sign-in and every page.",
+                      "location": {
+                        "file": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\admin.spec.js",
+                        "line": 69,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "phone",
+                  "projectName": "phone",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T12:41:17.593Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Admin tasks run on desktop; the phone run checks sign-in and every page.",
+                          "location": {
+                            "file": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\admin.spec.js",
+                            "line": 69,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "73482573f1568b679d78-8a4cd78508c07ac452d9",
+              "file": "admin.spec.js",
+              "line": 155,
+              "column": 3
+            },
+            {
+              "title": "model settings: change and save",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11554,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T12:37:36.918Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\admin-admin-tasks-model-settings-change-and-save-desktop\\video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Admin tasks run on desktop; the phone run checks sign-in and every page.",
+                      "location": {
+                        "file": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\admin.spec.js",
+                        "line": 69,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "phone",
+                  "projectName": "phone",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T12:41:17.598Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Admin tasks run on desktop; the phone run checks sign-in and every page.",
+                          "location": {
+                            "file": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\admin.spec.js",
+                            "line": 69,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "73482573f1568b679d78-2828f4f7a619317ad9d4",
+              "file": "admin.spec.js",
+              "line": 182,
+              "column": 3
+            },
+            {
+              "title": "budget: a warning banner shows on every page from 80% of the budget",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9162,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T12:37:48.481Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\admin-admin-tasks-budget-a-29363--page-from-80-of-the-budget-desktop\\video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Admin tasks run on desktop; the phone run checks sign-in and every page.",
+                      "location": {
+                        "file": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\admin.spec.js",
+                        "line": 69,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "phone",
+                  "projectName": "phone",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T12:41:17.609Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Admin tasks run on desktop; the phone run checks sign-in and every page.",
+                          "location": {
+                            "file": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\admin.spec.js",
+                            "line": 69,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "73482573f1568b679d78-e7d0cf65bf55aa2eedfa",
+              "file": "admin.spec.js",
+              "line": 206,
+              "column": 3
+            },
+            {
+              "title": "widget settings: new text, colour and search field text show in the widget",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 14911,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T12:37:57.643Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\admin-admin-tasks-widget-s-a3232-eld-text-show-in-the-widget-desktop\\video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Admin tasks run on desktop; the phone run checks sign-in and every page.",
+                      "location": {
+                        "file": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\admin.spec.js",
+                        "line": 69,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "phone",
+                  "projectName": "phone",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T12:41:17.624Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Admin tasks run on desktop; the phone run checks sign-in and every page.",
+                          "location": {
+                            "file": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\admin.spec.js",
+                            "line": 69,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "73482573f1568b679d78-5c61f9666a74a54e2ac7",
+              "file": "admin.spec.js",
+              "line": 232,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
       "title": "search-field.spec.js",
       "file": "search-field.spec.js",
       "column": 0,
@@ -166,12 +1048,17 @@
           "specs": [
             {
               "title": "fits field widths 180, 220, 320, 768 and 1200 px: no overflow, placeholder readable, button visible",
-              "ok": false,
+              "ok": true,
               "tags": [],
               "tests": [
                 {
                   "timeout": 90000,
-                  "annotations": [],
+                  "annotations": [
+                    {
+                      "type": "widths",
+                      "description": "180: field 180 px, \"Ask our AI assistant\" (127 of 133 px), text 13px; 220: field 220 px, \"Ask our AI assistant\" (127 of 173 px), text 13px; 320: field 320 px, \"Ask our AI assistant\" (137 of 265 px), text 14px; 768: field 768 px, \"Ask our AI assistant or search for a freelancer\" (317 of 713 px), text 14px; 1200: field 1200 px, \"Ask our AI assistant or search for a freelancer\" (317 of 1145 px), text 14px; full: field 1200 px, \"Ask our AI assistant or search for a freelancer\" (317 of 1145 px), text 14px"
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "desktop",
                   "projectName": "desktop",
@@ -179,131 +1066,119 @@
                     {
                       "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 1611,
-                      "error": {
-                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m1\u001b[39m\nReceived:    \u001b[31m1020\u001b[39m",
-                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m1\u001b[39m\nReceived:    \u001b[31m1020\u001b[39m\n    at expectFits (E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\search-field.spec.js:46:41)\n    at E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\search-field.spec.js:71:7",
-                        "location": {
-                          "file": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\search-field.spec.js",
-                          "column": 41,
-                          "line": 46
-                        },
-                        "snippet": " \u001b[90m 44 |\u001b[39m\n \u001b[90m 45 |\u001b[39m \u001b[36mfunction\u001b[39m expectFits(m\u001b[33m,\u001b[39m width) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 46 |\u001b[39m   expect(\u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mabs(m\u001b[33m.\u001b[39mhostWidth \u001b[33m-\u001b[39m width))\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[90m/* 100% of the container */\u001b[39m\n \u001b[90m    |\u001b[39m                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 47 |\u001b[39m   expect(m\u001b[33m.\u001b[39mhostHeight)\u001b[33m.\u001b[39mtoBe(\u001b[35m26\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 48 |\u001b[39m   expect(m\u001b[33m.\u001b[39minputHeight)\u001b[33m.\u001b[39mtoBe(\u001b[35m26\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 49 |\u001b[39m   expect(m\u001b[33m.\u001b[39minputLeft)\u001b[33m.\u001b[39mtoBeGreaterThanOrEqual(m\u001b[33m.\u001b[39mhostLeft \u001b[33m-\u001b[39m \u001b[35m0.5\u001b[39m)\u001b[33m;\u001b[39m"
-                      },
-                      "errors": [
+                      "status": "passed",
+                      "duration": 10823,
+                      "errors": [],
+                      "stdout": [
                         {
-                          "location": {
-                            "file": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\search-field.spec.js",
-                            "column": 41,
-                            "line": 46
-                          },
-                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m1\u001b[39m\nReceived:    \u001b[31m1020\u001b[39m\n\n  44 |\n  45 | function expectFits(m, width) {\n> 46 |   expect(Math.abs(m.hostWidth - width)).toBeLessThanOrEqual(1); /* 100% of the container */\n     |                                         ^\n  47 |   expect(m.hostHeight).toBe(26);\n  48 |   expect(m.inputHeight).toBe(26);\n  49 |   expect(m.inputLeft).toBeGreaterThanOrEqual(m.hostLeft - 0.5);\n    at expectFits (E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\search-field.spec.js:46:41)\n    at E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\search-field.spec.js:71:7"
+                          "text": "[desktop] 180: field 180 px, \"Ask our AI assistant\" (127 of 133 px), text 13px | 220: field 220 px, \"Ask our AI assistant\" (127 of 173 px), text 13px | 320: field 320 px, \"Ask our AI assistant\" (137 of 265 px), text 14px | 768: field 768 px, \"Ask our AI assistant or search for a freelancer\" (317 of 713 px), text 14px | 1200: field 1200 px, \"Ask our AI assistant or search for a freelancer\" (317 of 1145 px), text 14px | full: field 1200 px, \"Ask our AI assistant or search for a freelancer\" (317 of 1145 px), text 14px\n"
                         }
                       ],
-                      "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T04:30:36.635Z",
-                      "annotations": [],
-                      "attachments": [
+                      "startTime": "2026-12-16T12:38:12.582Z",
+                      "annotations": [
                         {
-                          "name": "screenshot",
-                          "contentType": "image/png",
-                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\search-field-AI-search-fie-851dc-der-readable-button-visible-desktop\\test-failed-1.png"
-                        },
+                          "type": "widths",
+                          "description": "180: field 180 px, \"Ask our AI assistant\" (127 of 133 px), text 13px; 220: field 220 px, \"Ask our AI assistant\" (127 of 173 px), text 13px; 320: field 320 px, \"Ask our AI assistant\" (137 of 265 px), text 14px; 768: field 768 px, \"Ask our AI assistant or search for a freelancer\" (317 of 713 px), text 14px; 1200: field 1200 px, \"Ask our AI assistant or search for a freelancer\" (317 of 1145 px), text 14px; full: field 1200 px, \"Ask our AI assistant or search for a freelancer\" (317 of 1145 px), text 14px"
+                        }
+                      ],
+                      "attachments": [
                         {
                           "name": "video",
                           "contentType": "video/webm",
                           "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\search-field-AI-search-fie-851dc-der-readable-button-visible-desktop\\video.webm"
-                        },
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\search-field-AI-search-fie-851dc-der-readable-button-visible-desktop\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\search-field-AI-search-fie-851dc-der-readable-button-visible-desktop\\trace.zip"
                         }
-                      ],
-                      "errorLocation": {
-                        "file": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\search-field.spec.js",
-                        "column": 41,
-                        "line": 46
-                      }
+                      ]
                     }
                   ],
-                  "status": "unexpected"
+                  "status": "expected"
                 },
                 {
                   "timeout": 90000,
-                  "annotations": [],
+                  "annotations": [
+                    {
+                      "type": "widths",
+                      "description": "180: field 180 px, \"Ask our AI assistant\" (127 of 133 px), text 13px; 220: field 220 px, \"Ask our AI assistant\" (127 of 173 px), text 13px; 320: field 320 px, \"Ask our AI assistant\" (157 of 265 px), text 16px; full: field 360 px, \"Ask our AI assistant\" (157 of 305 px), text 16px"
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "phone",
                   "projectName": "phone",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 719,
-                      "error": {
-                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m1\u001b[39m\nReceived:    \u001b[31m180\u001b[39m",
-                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m1\u001b[39m\nReceived:    \u001b[31m180\u001b[39m\n    at expectFits (E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\search-field.spec.js:46:41)\n    at E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\search-field.spec.js:71:7",
-                        "location": {
-                          "file": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\search-field.spec.js",
-                          "column": 41,
-                          "line": 46
-                        },
-                        "snippet": " \u001b[90m 44 |\u001b[39m\n \u001b[90m 45 |\u001b[39m \u001b[36mfunction\u001b[39m expectFits(m\u001b[33m,\u001b[39m width) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 46 |\u001b[39m   expect(\u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mabs(m\u001b[33m.\u001b[39mhostWidth \u001b[33m-\u001b[39m width))\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[90m/* 100% of the container */\u001b[39m\n \u001b[90m    |\u001b[39m                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 47 |\u001b[39m   expect(m\u001b[33m.\u001b[39mhostHeight)\u001b[33m.\u001b[39mtoBe(\u001b[35m26\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 48 |\u001b[39m   expect(m\u001b[33m.\u001b[39minputHeight)\u001b[33m.\u001b[39mtoBe(\u001b[35m26\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 49 |\u001b[39m   expect(m\u001b[33m.\u001b[39minputLeft)\u001b[33m.\u001b[39mtoBeGreaterThanOrEqual(m\u001b[33m.\u001b[39mhostLeft \u001b[33m-\u001b[39m \u001b[35m0.5\u001b[39m)\u001b[33m;\u001b[39m"
-                      },
-                      "errors": [
+                      "status": "passed",
+                      "duration": 6937,
+                      "errors": [],
+                      "stdout": [
                         {
-                          "location": {
-                            "file": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\search-field.spec.js",
-                            "column": 41,
-                            "line": 46
-                          },
-                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m1\u001b[39m\nReceived:    \u001b[31m180\u001b[39m\n\n  44 |\n  45 | function expectFits(m, width) {\n> 46 |   expect(Math.abs(m.hostWidth - width)).toBeLessThanOrEqual(1); /* 100% of the container */\n     |                                         ^\n  47 |   expect(m.hostHeight).toBe(26);\n  48 |   expect(m.inputHeight).toBe(26);\n  49 |   expect(m.inputLeft).toBeGreaterThanOrEqual(m.hostLeft - 0.5);\n    at expectFits (E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\search-field.spec.js:46:41)\n    at E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\search-field.spec.js:71:7"
+                          "text": "[phone] 180: field 180 px, \"Ask our AI assistant\" (127 of 133 px), text 13px | 220: field 220 px, \"Ask our AI assistant\" (127 of 173 px), text 13px | 320: field 320 px, \"Ask our AI assistant\" (157 of 265 px), text 16px | full: field 360 px, \"Ask our AI assistant\" (157 of 305 px), text 16px\n"
                         }
                       ],
-                      "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T04:31:25.820Z",
-                      "annotations": [],
-                      "attachments": [
+                      "startTime": "2026-12-16T12:41:17.638Z",
+                      "annotations": [
                         {
-                          "name": "screenshot",
-                          "contentType": "image/png",
-                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\search-field-AI-search-fie-851dc-der-readable-button-visible-phone\\test-failed-1.png"
-                        },
+                          "type": "widths",
+                          "description": "180: field 180 px, \"Ask our AI assistant\" (127 of 133 px), text 13px; 220: field 220 px, \"Ask our AI assistant\" (127 of 173 px), text 13px; 320: field 320 px, \"Ask our AI assistant\" (157 of 265 px), text 16px; full: field 360 px, \"Ask our AI assistant\" (157 of 305 px), text 16px"
+                        }
+                      ],
+                      "attachments": [
                         {
                           "name": "video",
                           "contentType": "video/webm",
                           "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\search-field-AI-search-fie-851dc-der-readable-button-visible-phone\\video.webm"
-                        },
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\search-field-AI-search-fie-851dc-der-readable-button-visible-phone\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\search-field-AI-search-fie-851dc-der-readable-button-visible-phone\\trace.zip"
                         }
-                      ],
-                      "errorLocation": {
-                        "file": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\search-field.spec.js",
-                        "column": 41,
-                        "line": 46
-                      }
+                      ]
                     }
                   ],
-                  "status": "unexpected"
+                  "status": "expected"
+                },
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "widths",
+                      "description": "180: field 180 px, \"Ask our AI assistant\" (127 of 133 px), text 13px; 220: field 220 px, \"Ask our AI assistant\" (127 of 173 px), text 13px; 320: field 320 px, \"Ask our AI assistant\" (157 of 265 px), text 16px; 768: field 768 px, \"Ask our AI assistant or search for a freelancer\" (363 of 713 px), text 16px; full: field 790 px, \"Ask our AI assistant or search for a freelancer\" (363 of 735 px), text 16px"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet",
+                  "projectName": "tablet",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8427,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[tablet] 180: field 180 px, \"Ask our AI assistant\" (127 of 133 px), text 13px | 220: field 220 px, \"Ask our AI assistant\" (127 of 173 px), text 13px | 320: field 320 px, \"Ask our AI assistant\" (157 of 265 px), text 16px | 768: field 768 px, \"Ask our AI assistant or search for a freelancer\" (363 of 713 px), text 16px | full: field 790 px, \"Ask our AI assistant or search for a freelancer\" (363 of 735 px), text 16px\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T12:43:54.410Z",
+                      "annotations": [
+                        {
+                          "type": "widths",
+                          "description": "180: field 180 px, \"Ask our AI assistant\" (127 of 133 px), text 13px; 220: field 220 px, \"Ask our AI assistant\" (127 of 173 px), text 13px; 320: field 320 px, \"Ask our AI assistant\" (157 of 265 px), text 16px; 768: field 768 px, \"Ask our AI assistant or search for a freelancer\" (363 of 713 px), text 16px; full: field 790 px, \"Ask our AI assistant or search for a freelancer\" (363 of 735 px), text 16px"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\search-field-AI-search-fie-851dc-der-readable-button-visible-tablet\\video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
                 }
               ],
               "id": "708849b88ad4b82e0a81-60925c5c3928ed1720c6",
@@ -324,15 +1199,15 @@
                   "projectName": "desktop",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 840,
+                      "duration": 3395,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T04:30:39.167Z",
+                      "startTime": "2026-12-16T12:38:23.421Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -353,21 +1228,50 @@
                   "projectName": "phone",
                   "results": [
                     {
-                      "workerIndex": 3,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 696,
+                      "duration": 3713,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T04:31:27.217Z",
+                      "startTime": "2026-12-16T12:41:24.582Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "video",
                           "contentType": "video/webm",
                           "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\search-field-AI-search-fie-ebf58-ld-despite-hostile-site-CSS-phone\\video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet",
+                  "projectName": "tablet",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3467,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T12:44:02.967Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\search-field-AI-search-fie-ebf58-ld-despite-hostile-site-CSS-tablet\\video.webm"
                         }
                       ]
                     }
@@ -381,7 +1285,7 @@
               "column": 3
             },
             {
-              "title": "a question typed in the field opens the chat and gets an answer",
+              "title": "a question typed in the field opens the chat and gets an answer with a source",
               "ok": true,
               "tags": [],
               "tests": [
@@ -393,21 +1297,21 @@
                   "projectName": "desktop",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 13620,
+                      "duration": 9251,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T04:30:40.156Z",
+                      "startTime": "2026-12-16T12:38:26.825Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "video",
                           "contentType": "video/webm",
-                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\search-field-AI-search-fie-68e5b-the-chat-and-gets-an-answer-desktop\\video.webm"
+                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\search-field-AI-search-fie-0ac02-ets-an-answer-with-a-source-desktop\\video.webm"
                         }
                       ]
                     }
@@ -422,21 +1326,50 @@
                   "projectName": "phone",
                   "results": [
                     {
-                      "workerIndex": 3,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 8131,
+                      "duration": 8342,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T04:31:28.035Z",
+                      "startTime": "2026-12-16T12:41:28.301Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "video",
                           "contentType": "video/webm",
-                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\search-field-AI-search-fie-68e5b-the-chat-and-gets-an-answer-phone\\video.webm"
+                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\search-field-AI-search-fie-0ac02-ets-an-answer-with-a-source-phone\\video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet",
+                  "projectName": "tablet",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8348,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T12:44:06.441Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\search-field-AI-search-fie-0ac02-ets-an-answer-with-a-source-tablet\\video.webm"
                         }
                       ]
                     }
@@ -444,9 +1377,9 @@
                   "status": "expected"
                 }
               ],
-              "id": "708849b88ad4b82e0a81-18a7104683065a097513",
+              "id": "708849b88ad4b82e0a81-a3f7fa16d4e7b5cbe470",
               "file": "search-field.spec.js",
-              "line": 106,
+              "line": 109,
               "column": 3
             },
             {
@@ -462,15 +1395,15 @@
                   "projectName": "desktop",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 9486,
+                      "duration": 7259,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T04:30:53.792Z",
+                      "startTime": "2026-12-16T12:38:36.082Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -491,15 +1424,15 @@
                   "projectName": "phone",
                   "results": [
                     {
-                      "workerIndex": 3,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5803,
+                      "duration": 7494,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T04:31:36.178Z",
+                      "startTime": "2026-12-16T12:41:36.650Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -511,11 +1444,40 @@
                     }
                   ],
                   "status": "expected"
+                },
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet",
+                  "projectName": "tablet",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8662,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T12:44:14.796Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\search-field-AI-search-fie-ae5d1-iter-shows-freelancer-cards-tablet\\video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
                 }
               ],
               "id": "708849b88ad4b82e0a81-a67109357b5a7a63cb19",
               "file": "search-field.spec.js",
-              "line": 117,
+              "line": 122,
               "column": 3
             },
             {
@@ -531,15 +1493,15 @@
                   "projectName": "desktop",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1011,
+                      "duration": 3348,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T04:31:03.291Z",
+                      "startTime": "2026-12-16T12:38:43.349Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -560,15 +1522,15 @@
                   "projectName": "phone",
                   "results": [
                     {
-                      "workerIndex": 3,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 898,
+                      "duration": 3689,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T04:31:41.995Z",
+                      "startTime": "2026-12-16T12:41:44.151Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -580,11 +1542,40 @@
                     }
                   ],
                   "status": "expected"
+                },
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet",
+                  "projectName": "tablet",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3609,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T12:44:23.465Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\search-field-AI-search-fie-4a4e2--submit-just-opens-the-chat-tablet\\video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
                 }
               ],
               "id": "708849b88ad4b82e0a81-ed7217df0793c9f497a7",
               "file": "search-field.spec.js",
-              "line": 129,
+              "line": 134,
               "column": 3
             },
             {
@@ -600,15 +1591,15 @@
                   "projectName": "desktop",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 13032,
+                      "duration": 12920,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T04:31:04.314Z",
+                      "startTime": "2026-12-16T12:38:46.707Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -629,15 +1620,15 @@
                   "projectName": "phone",
                   "results": [
                     {
-                      "workerIndex": 3,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 11503,
+                      "duration": 13666,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T04:31:42.903Z",
+                      "startTime": "2026-12-16T12:41:47.847Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -649,11 +1640,40 @@
                     }
                   ],
                   "status": "expected"
+                },
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet",
+                  "projectName": "tablet",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13728,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T12:44:27.080Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\search-field-AI-search-fie-1d639-conversation-with-the-field-tablet\\video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
                 }
               ],
               "id": "708849b88ad4b82e0a81-eb79d554f6d8999f8919",
               "file": "search-field.spec.js",
-              "line": 143,
+              "line": 148,
               "column": 3
             },
             {
@@ -669,15 +1689,15 @@
                   "projectName": "desktop",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 7952,
+                      "duration": 9468,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T04:31:17.355Z",
+                      "startTime": "2026-12-16T12:38:59.640Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -698,15 +1718,15 @@
                   "projectName": "phone",
                   "results": [
                     {
-                      "workerIndex": 3,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 8932,
+                      "duration": 9522,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T04:31:54.419Z",
+                      "startTime": "2026-12-16T12:42:01.520Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -718,25 +1738,1058 @@
                     }
                   ],
                   "status": "expected"
+                },
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet",
+                  "projectName": "tablet",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9216,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T12:44:40.815Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\search-field-AI-search-fie-b086a-Tab-to-the-field-type-Enter-tablet\\video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
                 }
               ],
               "id": "708849b88ad4b82e0a81-c235cd4eef294daa9cdd",
               "file": "search-field.spec.js",
-              "line": 167,
+              "line": 172,
               "column": 3
             }
           ]
+        }
+      ]
+    },
+    {
+      "title": "widget.spec.js",
+      "file": "widget.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "floating icon opens the chat card and closes it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3861,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:39:09.141Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-floating-icon-opens-the-chat-card-and-closes-it-desktop\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3781,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:42:11.058Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-floating-icon-opens-the-chat-card-and-closes-it-phone\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3cb7b52522c770c9383f-9e102e5f3ff543444693",
+          "file": "widget.spec.js",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "the floating button is the AI sign, not a person: a slim pill on desktop, a round icon on phones, slightly see-through",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3644,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:39:13.013Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-the-floating-button-93a50-phones-slightly-see-through-desktop\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3313,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:42:14.846Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-the-floating-button-93a50-phones-slightly-see-through-phone\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3cb7b52522c770c9383f-43c68f905e2af6261aae",
+          "file": "widget.spec.js",
+          "line": 44,
+          "column": 1
+        },
+        {
+          "title": "the chat shows the AI sign, the new texts and no \"Online\" line",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3195,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:39:16.664Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-the-chat-shows-the--ca16b-ew-texts-and-no-Online-line-desktop\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3798,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:42:18.165Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-the-chat-shows-the--ca16b-ew-texts-and-no-Online-line-phone\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3cb7b52522c770c9383f-80e0a829496135c24ee1",
+          "file": "widget.spec.js",
+          "line": 64,
+          "column": 1
+        },
+        {
+          "title": "a click outside the chat card closes it; clicks inside do not",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3884,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:39:19.866Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-a-click-outside-the-f280c-ses-it-clicks-inside-do-not-desktop\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "on phones the card fills the whole screen, so there is no outside",
+                  "location": {
+                    "file": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\widget.spec.js",
+                    "line": 79,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 3220,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:42:21.969Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "on phones the card fills the whole screen, so there is no outside",
+                      "location": {
+                        "file": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\e2e\\widget.spec.js",
+                        "line": 79,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-a-click-outside-the-f280c-ses-it-clicks-inside-do-not-phone\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "3cb7b52522c770c9383f-359d5774d836856c16eb",
+          "file": "widget.spec.js",
+          "line": 78,
+          "column": 1
+        },
+        {
+          "title": "the site's own CSS does not reach the widget",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2978,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:39:23.762Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-the-site-s-own-CSS-does-not-reach-the-widget-desktop\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3315,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:42:25.199Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-the-site-s-own-CSS-does-not-reach-the-widget-phone\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3cb7b52522c770c9383f-1f170f4618cb53a090c6",
+          "file": "widget.spec.js",
+          "line": 91,
+          "column": 1
+        },
+        {
+          "title": "popular question works and shows freelancer cards with the right profile URL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10876,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:39:26.749Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-popular-question-wo-87d39--with-the-right-profile-URL-desktop\\video-1.webm"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-popular-question-wo-87d39--with-the-right-profile-URL-desktop\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11992,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:42:28.521Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-popular-question-wo-87d39--with-the-right-profile-URL-phone\\video-1.webm"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-popular-question-wo-87d39--with-the-right-profile-URL-phone\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3cb7b52522c770c9383f-2cc569697e4bff8429ed",
+          "file": "widget.spec.js",
+          "line": 98,
+          "column": 1
+        },
+        {
+          "title": "typed question gets an answer with a source link, and ratings are saved",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10001,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:39:37.632Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-typed-question-gets-cad06--link-and-ratings-are-saved-desktop\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11168,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:42:40.521Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-typed-question-gets-cad06--link-and-ratings-are-saved-phone\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3cb7b52522c770c9383f-4cf4f283488e65a5fb96",
+          "file": "widget.spec.js",
+          "line": 112,
+          "column": 1
+        },
+        {
+          "title": "inline search bar opens the chat with the question",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8480,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:39:47.643Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-inline-search-bar-opens-the-chat-with-the-question-desktop\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8280,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:42:51.696Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-inline-search-bar-opens-the-chat-with-the-question-phone\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3cb7b52522c770c9383f-0f8649825aca344bbb8c",
+          "file": "widget.spec.js",
+          "line": 132,
+          "column": 1
+        },
+        {
+          "title": "unknown question shows the fallback with the support contact",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5292,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:39:56.130Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-unknown-question-sh-605fb-ck-with-the-support-contact-desktop\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5674,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:42:59.983Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-unknown-question-sh-605fb-ck-with-the-support-contact-phone\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3cb7b52522c770c9383f-4e25fd2268cf23afad93",
+          "file": "widget.spec.js",
+          "line": 140,
+          "column": 1
+        },
+        {
+          "title": "script tags in a question are shown as text, never run",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9532,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:40:01.430Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-script-tags-in-a-question-are-shown-as-text-never-run-desktop\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8513,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:43:05.663Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-script-tags-in-a-question-are-shown-as-text-never-run-phone\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3cb7b52522c770c9383f-78c6db544f7c40f1d9ef",
+          "file": "widget.spec.js",
+          "line": 147,
+          "column": 1
+        },
+        {
+          "title": "typing dots appear within 300 ms of sending, and the answer streams in word by word",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8608,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:40:10.968Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-typing-dots-appear--3990a-wer-streams-in-word-by-word-desktop\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8570,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:43:14.183Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-typing-dots-appear--3990a-wer-streams-in-word-by-word-phone\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3cb7b52522c770c9383f-660af7bbadf535ffd099",
+          "file": "widget.spec.js",
+          "line": 170,
+          "column": 1
+        },
+        {
+          "title": "a page reload keeps the conversation, and New chat starts a fresh one",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11403,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:40:19.583Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-a-page-reload-keeps-3aec6-New-chat-starts-a-fresh-one-desktop\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11094,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:43:22.760Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-a-page-reload-keeps-3aec6-New-chat-starts-a-fresh-one-phone\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3cb7b52522c770c9383f-6db24ff43bf1afdc103e",
+          "file": "widget.spec.js",
+          "line": 197,
+          "column": 1
+        },
+        {
+          "title": "a greeting gets a friendly reply, not the fallback",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6015,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:40:30.994Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-a-greeting-gets-a-friendly-reply-not-the-fallback-desktop\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5491,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:43:33.861Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-a-greeting-gets-a-friendly-reply-not-the-fallback-phone\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3cb7b52522c770c9383f-37df0096b791c6042ae1",
+          "file": "widget.spec.js",
+          "line": 222,
+          "column": 1
+        },
+        {
+          "title": "an answer with a numbered and a bullet list streams in and ends exactly as the saved message",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13497,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:40:37.016Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-an-answer-with-a-nu-d29bc-xactly-as-the-saved-message-desktop\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14551,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T12:43:39.361Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\Fiveer client\\fiveer 01-12-2026\\freelance-market-rag-chatbot\\tests\\reports\\playwright-output\\widget-an-answer-with-a-nu-d29bc-xactly-as-the-saved-message-phone\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3cb7b52522c770c9383f-7dcda61132a8bf9e327b",
+          "file": "widget.spec.js",
+          "line": 231,
+          "column": 1
         }
       ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-11T04:30:34.264Z",
-    "duration": 91509.56000000001,
-    "expected": 12,
-    "skipped": 0,
-    "unexpected": 2,
+    "startTime": "2026-12-16T12:35:44.349Z",
+    "duration": 547345.282,
+    "expected": 60,
+    "skipped": 9,
+    "unexpected": 0,
     "flaky": 0
   }
 }

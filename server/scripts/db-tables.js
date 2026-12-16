@@ -2,7 +2,7 @@
    prove that only fmrc_ tables were added. Usage: node scripts/db-tables.js <label> */
 import fs from "node:fs";
 import path from "node:path";
-import { pool, query } from "../src/db.js";
+import { ownerPool as pool, ownerQuery as query } from "./owner-db.js"; /* owner: fmrc_app sees only fmrc_ tables */
 
 const label = process.argv[2] || "snapshot";
 const { rows } = await query(

@@ -1,6 +1,8 @@
-# Test report: Milestone 1 (pre-delivery fixes, and the client's change requests of 11 December)
+# Test report: Milestone 1 (pre-delivery fixes, the client's change requests of 11 December, the move to Google Cloud Run, and the move to OpenRouter)
 
-Date: 12 December 2026. The client's change requests (AI search field, embed code, OpenRouter) are in sections G and H; their last full runs were on 11 December, 19:40–20:45 UTC. The earlier fixes ran on 10 December, UTC. Everything below was run against the **real shared Supabase database**, the **real website** and the **real OpenAI API**, on the **live Vercel deployment** unless it says "local". Test data lives in its own markets (`test`, `test-crawl`) or is flagged `is_test`, and was removed after the runs. The database rule held: only `fmrc_` objects were created or changed (migration 007 changes two `fmrc_` check constraints).
+**Latest: 16 December 2026, the client's first feedback on the widget (AI sign instead of a person, texts, closing, links), see section K.** On 12 December the AI (chat and search vectors) moved to the client's OpenRouter account (section J). Before that, the server moved from Vercel to Google Cloud Run (section I). Every test was run again on the new address `https://fmrc-api-821979363350.asia-northeast1.run.app`, and the server now logs in to the database with its own limited role `fmrc_app`. Sections A–H describe the earlier rounds on Vercel.
+
+Date of the earlier rounds: 12 December 2026. The client's change requests (AI search field, embed code, OpenRouter) are in sections G and H; their last full runs were on 11 December, 19:40–20:45 UTC. The earlier fixes ran on 10 December, UTC. Everything below was run against the **real shared Supabase database**, the **real website** and the **real OpenAI API**, on the **live Vercel deployment** unless it says "local". Test data lives in its own markets (`test`, `test-crawl`) or is flagged `is_test`, and was removed after the runs. The database rule held: only `fmrc_` objects were created or changed (migration 007 changes two `fmrc_` check constraints).
 
 ## What was fixed in this round
 
@@ -23,6 +25,8 @@ Date: 12 December 2026. The client's change requests (AI search field, embed cod
 | D. Chat evaluation on production | `npm run eval` with `EVAL_API` | **100 / 100** (seed 13/13, real 87/87), run again after the search-field and OpenRouter changes were deployed; first word 2.02 s, full answer 2.60 s on average (real data, per answer); $0.00115 per conversation | [chat-eval-production.md](tests/reports/chat-eval-production.md) |
 | E. End-to-end with video on production | Playwright | **55 passed, 0 failed**, 8 skipped by design (desktop and phone; tablet for the search field) | [videos-production/](tests/reports/videos-production/) |
 | F. Crawl on production | admin "Run now", 5 runs | first run **839 pages in 16 min 29 s, 0 failed**; final runs: 822 pages, 0 failed, **no duplicates** | section F, [crawl-production-runs.json](tests/reports/crawl-production-runs.json) |
+| **I. Google Cloud Run (13 Dec)** | all of the above, again | server tests **171 / 171**; eval **100 / 100**; E2E **55 passed, 0 failed**, 8 skipped by design; crawl from the admin **823 pages, 0 failed, 15 min 35 s**; scheduled crawl started at the minute set in the admin; `fmrc_app` denied on **331 / 331** other tables | section I |
+| **J. OpenRouter (12 Dec, 22–23 UTC)** | all of the above, again | server tests **175 / 175** (4 new: credit used up); eval **99 / 100**, then **100 / 100** after one prompt sentence (J.6); E2E **55 passed, 0 failed**, 8 skipped by design; streaming, tool calls and cards on Cloud Run; embeddings identical (10 / 10 questions, same results); cost saved = OpenRouter's bill; tests used **$0.094** of the client's credit | section J |
 
 All 172 server tests (A + B + C) passed in one run after the last code change (local, 12 December). Machine-readable results: [vitest-results.json](tests/reports/vitest-results.json), [e2e-results.json](tests/reports/e2e-results.json), [chat-eval-production.json](tests/reports/chat-eval-production.json). Logs: [playwright-production.log](tests/reports/playwright-production.log), [chat-eval-production.log](tests/reports/chat-eval-production.log).
 
@@ -32,9 +36,9 @@ All 172 server tests (A + B + C) passed in one run after the last code change (l
 cd server && npm test            # A + B + C   (about 4 minutes)
 cd server && npm run eval        # D locally   (about 40 minutes, about $0.10)
 cd tests && npx playwright test  # E locally   (starts the server and admin if needed; build the admin first)
-# Against production:
-#   cd tests && E2E_API=https://freelance-market-api.vercel.app E2E_ADMIN=https://freelance-market-admin-lac.vercel.app npx playwright test
-#   cd server && EVAL_API=https://freelance-market-api.vercel.app EVAL_NAME=chat-eval-production node scripts/chat-eval.js
+# Against production (Google Cloud Run):
+#   cd tests && E2E_API=https://fmrc-api-821979363350.asia-northeast1.run.app E2E_ADMIN=https://fmrc-api-821979363350.asia-northeast1.run.app/admin npx playwright test
+#   cd server && EVAL_API=https://fmrc-api-821979363350.asia-northeast1.run.app EVAL_NAME=chat-eval-cloudrun node scripts/chat-eval.js
 cd server && npm run cleanup:test
 ```
 
@@ -210,9 +214,217 @@ Screenshots: [tests/reports/search-field-production/](tests/reports/search-field
 - **Real OpenRouter calls: skipped.** There is no `OPENROUTER_API_KEY` (or any OpenRouter key) in `server/.env`, so the 5 real questions were not run.
 - Production still runs on OpenAI (`LLM_MODEL=gpt-4o-mini`): the change keeps the same model id there, and the 100-question evaluation after the deploy passed (section D).
 
+## I. Move to Google Cloud Run (12–13 December 2026, UTC)
+
+The server moved from Vercel to **Google Cloud Run** in project `fm-chatbot-517502`, region `asia-northeast1` (Tokyo; the database is in the same city). One service, `fmrc-api`, serves the API, `widget.js`, the test pages, the admin at `/admin/` and the demo at `/demo/`. The crawl runs as a **Cloud Run Job** (`fmrc-crawl`) in one go; **Cloud Scheduler** (`fmrc-crawl-schedule`) starts it at the time and on the days saved in the admin. Setup and commands: [docs/DEPLOY.md](docs/DEPLOY.md).
+
+| Address | What |
+|---|---|
+| `https://fmrc-api-821979363350.asia-northeast1.run.app` | API, `/widget.js`, `/health` |
+| `…/admin/` | admin panel |
+| `…/demo/` | demo page |
+| `…/test-host.html`, `…/test-host-wide.html` | test pages with the AI search field |
+
+### I.1 The server's own database login `fmrc_app` (Phase 0)
+
+The server no longer uses the Supabase service-role key or the main database password. It logs in as **`fmrc_app`**, a role made for it (migration `008_app_role.sql`, script `server/scripts/app-role.js`), through the Supabase **pooler** (`aws-1-ap-northeast-1.pooler.supabase.com:6543`, IPv4, transaction mode). Migrations and admin scripts use the owner login, and only on the developer's machine.
+
+Proof, run as `fmrc_app` through the pooler ([tests/reports/db/fmrc-app-proof.txt](tests/reports/db/fmrc-app-proof.txt), Postgres 17.6):
+
+| Check | Result |
+|---|---|
+| `SELECT` on every table and view that does not start with `fmrc_` | **331 tried, 331 "permission denied"**, 0 allowed (e.g. `public.admin_knowledge`, `public.admin_settings`, `auth.audit_log_entries`, `extensions.pg_stat_statements`) |
+| `CREATE TABLE` (in `public`, also named `fmrc_…`, and in `extensions`), `CREATE SCHEMA`, `CREATE FUNCTION`, `CREATE ROLE`, `SET ROLE postgres` | **all refused** |
+| `ALTER` or `DROP` of our own tables | **refused** ("must be owner") |
+| Read and write our own `fmrc_` tables; vector search through `fmrc_search_chunks` | works (insert checked in a rolled-back transaction; search 5 rows) |
+| Grants to `fmrc_app` on anything not `fmrc_` | **0** |
+| Role attributes | no superuser, no create role/database, no bypass of row security, no inherit, 20 connections at most, member of no role |
+| Temporary tables | allowed: a Postgres default for every role; they vanish when the session ends |
+
+The vector type lives in the `extensions` schema, and `fmrc_app` gets no right on it. Search goes through two new `SECURITY DEFINER` functions, `fmrc_search_chunks` and `fmrc_profile_similarity`, that take the vector as text. Row security policies on every `fmrc_` table now name `fmrc_app` only.
+
+**The shared database was not changed outside `fmrc_`.** A snapshot of everything not starting with `fmrc_` was taken before and after Phase 0 and was identical: 1,425 tables, views and indexes, 281 functions, 142 policies, 13 schemas, 30 roles, 145 triggers (same checksum).
+
+With the owner login replaced by wrong values, all server tests passed (174 / 174 at that time), and the 100-question evaluation passed 100 / 100 ([chat-eval-fmrc-app.md](tests/reports/chat-eval-fmrc-app.md)).
+
+### I.2 Tests on Cloud Run
+
+| Test | Result |
+|---|---|
+| Server tests (unit 61, API 92, database and crawl 18), after all Cloud Run code changes, as `fmrc_app` | **171 / 171 passed** (the 3 tests of the old Vercel cron route were replaced by tests of the schedule; one test checks that the cron route is gone) |
+| 100-question evaluation through the Cloud Run streaming API (run `eval-mxkwr21r`) | **100 / 100** (seed 13/13, real 87/87). Real data: first word 1.67 s average (median 1.92 s, 90th percentile 2.37 s), full answer 2.09 s; **$0.00090 per conversation**. [chat-eval-cloudrun.md](tests/reports/chat-eval-cloudrun.md) |
+| Browser tests (Playwright, video on; desktop 1440×900, phone 390×844, tablet for the search field) on the Cloud Run widget, test pages and admin | **55 passed, 0 failed, 8 skipped by design** (5.2 min; 21 search-field tests on desktop, phone and tablet; streaming, typing dots within 300 ms, reload keeps the chat, New chat, list answers, admin sign-in, all nine pages and every editing task). [e2e-cloudrun.log](tests/reports/e2e-cloudrun.log), videos in [videos-production/](tests/reports/videos-production/) |
+| Streaming | token by token: 22–63 separate token events per answer, arriving over 13–37 different moments, 6–20 ms apart (`text/event-stream`, no buffering) |
+| `/health`, `/widget.js`, `/api/widget-config`, test pages, `/admin/`, `/admin/crawl` (deep link), `/demo/` | all 200; `/admin` redirects to `/admin/`; `/api/cron/crawl` 404 (removed) |
+
+**Full crawl from the admin** (button "Run crawl now" on `/admin/crawl`, 12 Dec 20:26:54 UTC): the job started 4 s later and ran **15 min 35 s**: **823 pages read**, 0 new, 0 updated, 0 removed, **0 failed** (run 36, trigger "manual"). One container, no slices. Screenshot and video: [tests/reports/cloudrun/](tests/reports/cloudrun/).
+
+**The schedule follows the admin:** the start time was set in the admin to **07:48 Sydney** (Daily) at 20:44:39 UTC. The admin saved it and Cloud Scheduler showed `48 7 * * *`, Australia/Sydney, ENABLED. The crawl job **started at 20:48:00 UTC = 07:48 Sydney**: run 37, trigger "schedule", 823 pages, 0 failed, 15 min 35 s. The time was then set back to **Daily 02:00** in the admin; Cloud Scheduler shows `0 2 * * *`, next run 02:00 Sydney. "Manual only" pauses the scheduler job, and saving Daily or Weekly again resumes it (both checked). The admin's time field now takes any minute.
+
+**Cold and warm start** (time to the first word of the answer, measured from the developer's machine):
+
+| Case | First word | Full answer |
+|---|---|---|
+| **Cold**: the service had scaled to zero; the log shows "Starting new instance" for this request (21:00:45 UTC) | **11.4 s** | 11.8 s |
+| Cold, first request after a new deploy | 10.6 s | – |
+| **Warm**: the next questions | **2.9–3.7 s** single checks; **1.67 s average** over the 100-question evaluation | 3.2–4.1 s; 2.09 s average |
+
+A cold start happens after about 15 minutes without visitors. About 7 s of it is the container starting and connecting.
+
+**Size:** **1 vCPU, 512 MiB** for the service and the job. 256 MiB was tried first and ran out of memory ("Memory limit of 256 MiB exceeded with 260 MiB used"). Service: 0 to 1 instances, 80 requests at a time per instance, 60-minute request timeout, CPU only while a request runs. Job: 1 task, no retry, 60-minute limit.
+
+**Old links:** `https://freelance-market-api.vercel.app` now serves `widget.js` (pointing at Cloud Run) and the test pages, and passes `/api/*` and `/health` to Cloud Run. The Vercel admin (`freelance-market-admin-lac.vercel.app`) and demo (`freelance-market-chat-widget.vercel.app`) were rebuilt to call Cloud Run. All checked: 200, and the files contain the Cloud Run address. Nothing was deleted on Vercel.
+
+**Google Cloud housekeeping:** one image left (v2, 72 MB). The unused first image and its revision were deleted, and a clean-up rule keeps the 2 newest images. 1 scheduler job. 3 secrets with 1 version each, readable only by the service account `fmrc-run`: database URL for `fmrc_app`, OpenAI key, JWT secret. No service-role key or database password is stored in Google Cloud. A 5 USD budget alert could not be created: the account has no rights on the billing account.
+
+**Clean-up after the Cloud Run tests:** the evaluation removed its 84 conversations and the `test` market. The browser tests marked their 33 conversations as tests, and the 8 streaming and timing check sessions (`cr-stream-check-…`) were marked too. `npm run cleanup:test` then deleted **41 test conversations**. Left: the **4 real conversations** listed under "Clean-up" above, the `au` market only, no running crawl. Prompt, model (budget $20), widget and crawl settings (Daily 02:00) are as before.
+
+### I.3 Monthly hosting cost
+
+Prices for `asia-northeast1` (Tier 1), CPU only during requests: CPU $0.000024 per vCPU-second, memory $0.0000025 per GiB-second, $0.40 per million requests. Free every month, per billing account: 180,000 vCPU-seconds, 360,000 GiB-seconds and 2 million requests. The crawl job is billed per second it runs: $0.000018 per vCPU-second and $0.000002 per GiB-second, with its own free 240,000 vCPU-seconds and 450,000 GiB-seconds.
+
+Assumptions: one conversation = about 3 questions and 10 requests, and **about 12.5 s of billed instance time**. That includes the 100 ms minimum per request and a share of cold starts. The crawl runs daily, about 935 s × 30 = 28,050 s.
+
+| | 1,000 conversations | 10,000 conversations |
+|---|---|---|
+| Service CPU: 12.5 s × 1 vCPU | 12,500 s × $0.000024 = $0.30 | 125,000 s = $3.00 |
+| Service memory: 12.5 s × 0.5 GiB | 6,250 GiB-s × $0.0000025 = $0.02 | 62,500 GiB-s = $0.16 |
+| Requests | 10,000 × $0.40/M = $0.004 | 100,000 = $0.04 |
+| Daily crawl job (same for both) | 28,050 vCPU-s × $0.000018 + 14,025 GiB-s × $0.000002 = $0.53 | $0.53 |
+| **Google Cloud, without free tier** | **≈ $0.85** | **≈ $3.73** |
+| **Google Cloud, with free tier** | **$0** (12,500 of 180,000 free vCPU-s) | **$0** (125,000 of 180,000 free vCPU-s) |
+| OpenAI (eval average $0.00090–0.00115 per conversation) | ≈ $0.90–1.15 | ≈ $9–11.50 |
+
+Also free at this size: Artifact Registry (72 MB of 0.5 GB free), Secret Manager (3 of 6 free versions), Cloud Scheduler (1 of 3 free jobs), Cloud Build (a few minutes per deploy), logs (well under 50 GiB). Not in the table: data sent out to visitors. `widget.js` is about 20 KB compressed and is loaded on site pages, and an answer is a few KB, so this is cents per month unless the site has hundreds of thousands of page views. The free tier is shared by every project on the same billing account: if other projects use it up, the "without free tier" column applies.
+
+## J. The AI moved to the client's OpenRouter account (12 December 2026, 22:00–23:30 UTC)
+
+The Cloud Run service and the crawl job now send **chat and search vectors to OpenRouter** with the client's key (secret `fmrc-openrouter-key`): `LLM_BASE_URL` and `EMBEDDING_BASE_URL` = `https://openrouter.ai/api/v1`, `LLM_MODEL` = `openai/gpt-4o-mini`, `EMBEDDING_MODEL` = `openai/text-embedding-3-small`. Image v4, revision `fmrc-api-00004-brn`. **No OpenAI key is used any more**: the secret `fmrc-openai-key` was deleted from Secret Manager (after checking that neither the service nor the job referred to it). OpenRouter served all checked calls through OpenAI itself (it may also use Azure for this model).
+
+### J.1 Search vectors: compatible, nothing re-indexed
+
+OpenRouter lists `openai/text-embedding-3-small`. Proof ([openrouter-embedding-compat.json](tests/reports/openrouter-embedding-compat.json)):
+
+| Check | Result |
+|---|---|
+| 10 questions (fees, introductions, IT programmer in Sydney, copywriter, accountants, star rating, Roman Urdu, German, refund, designer under $60) embedded by OpenAI and by OpenRouter | cosine similarity **1.000000** for all 10; 1,536 numbers each |
+| The real search (`fmrc_search_chunks`, 16 results, as the server calls it) with each vector | **10 / 10 the same 16 results in the same order** |
+| 5 stored chunks, their text re-embedded through OpenRouter | each finds **itself first, similarity 1.0** (0.999999) |
+| Production: one page re-synced in the Cloud Run admin (FAQ "How does the star rating…") | re-embedded through OpenRouter (new chunk); the question "How does the star rating work?" finds it first (0.60, next 0.23), as before |
+
+### J.2 Tests
+
+| Test | Result | Last run (OpenAI directly, section I) |
+|---|---|---|
+| Server tests, local, chat and embeddings on OpenRouter | **175 / 175** (61 unit, 96 API, 18 database and crawl) | 171 / 171 |
+| 100-question evaluation through Cloud Run ([chat-eval-openrouter.md](tests/reports/chat-eval-openrouter.md)) | **99 / 100**: seed 13/13, real 86/87 | 100 / 100 |
+| First word, real data (average / median / 90th percentile) | **2.48 s / 3.03 s / 3.64 s** | 1.67 s / 1.92 s / 2.37 s |
+| Full answer, real data (average / median) | **2.84 s / 3.39 s** | 2.09 s / 2.26 s |
+| Cost per conversation, real data | **$0.00059** (OpenRouter's bill) | $0.00090 (price-table estimate) |
+| Browser tests with video, Cloud Run (desktop, phone, tablet) | **55 passed, 0 failed, 8 skipped by design** (7.0 min; [e2e-openrouter.log](tests/reports/e2e-openrouter.log), [videos-production/](tests/reports/videos-production/)) | 55 passed, 0 failed, 8 skipped |
+| Crawl job with the new settings (admin "Run crawl now") | run 42: **823 pages, 0 failed, 15 min 57 s** (nothing changed on the site, so no new vectors were needed) | run 36: 823 pages, 15 min 35 s |
+
+**The failed question:** "Why are freelancers cheaper here than at an agency?" got the off-topic reply once ("I can only help with questions about Australia Freelance Market…"). Asked again: through Cloud Run 4 of 5 answered; locally 6 of 6 answered on OpenRouter and 6 of 6 on OpenAI directly. So it is an occasional wrong judgement of the model (2 of 18 tries on OpenRouter), not an OpenRouter error. It is listed under known problems.
+
+**Speed:** every reply has two model rounds (choose a search, then write the answer), and each goes through OpenRouter's servers before OpenAI's, so the first word comes about **0.8 s later** on average. Streaming is unchanged: token by token (59 token events over 35 moments for one answer).
+
+**Quality:** the same checks passed as before for every other answer (cards and links exist in the database, no private data, no prompt text, right language). On Cloud Run, "How does the star rating work?" ran the knowledge search (6 results) and "I need a copywriter in Melbourne" ran the freelancer search and showed **2 cards**.
+
+**Cost:** the earlier $0.00090 was computed from OpenAI's list prices and did not include OpenAI's own discount for repeated prompt text; OpenRouter's figure is the real bill, discount included. So part of the difference is measurement.
+
+### J.3 Tokens and cost come from OpenRouter's bill
+
+- Each saved message has the model `openai/gpt-4o-mini`, prompt and completion tokens (all rounds), and the cost = OpenRouter's `usage.cost` of every chat round **plus the search embeddings** (new: before, the embedding part came from the price table).
+- **Checked against OpenRouter's own counter:** two answers saved $0.000968 + $0.000507 = **$0.001475**; the key's usage went up by **$0.0014758**. The evaluation's report says $0.0549; the key's usage went up by **$0.0545** in the same time.
+- **Admin → Model and cost** shows "OpenRouter · Connected", "Sent to OpenRouter as openai/gpt-4o-mini", cost this month, per conversation, per day, and in "Use by model" a line `openai/gpt-4o-mini` next to the older `gpt-4o-mini` ([admin-model-and-cost.png](tests/reports/openrouter/admin-model-and-cost.png)).
+
+### J.4 When the key's daily limit or the credit is used up
+
+The client's key has a limit of **$1 per day** (resets 00:00 UTC). New: when OpenRouter refuses for money (402 credit used up, 403 key limit; also OpenAI's 429 `insufficient_quota`), the visitor gets **"The assistant is taking a short break. Please try again later, or contact our team by e-mail or phone."** (result Limited, cost 0, no error, the provider's text never shown), and **every admin page shows a red warning** until the next answer that works.
+
+| Test | Result |
+|---|---|
+| Mock server refuses the chat with **402** "Insufficient credits", through the streaming route the widget uses | no `error` event; `done` with the short-break text and outcome `limited`; saved with cost 0; the admin's `/me` (read by every admin page) returns `provider.level = "refused"` with the time and status 402 — passed |
+| The next answer that works | warning cleared (`level: "ok"`) — passed |
+| Mock refuses the **search embeddings** with **403** "Key limit exceeded (daily limit)" | same short-break message — passed |
+| A plain rate limit (429), a moderation 403, a server error, a network error | **not** treated as used-up credit — passed |
+| Browser, Cloud Run admin: refused status set in the database, then one real question | red banner on the dashboard and on Model and cost ("OpenRouter refused the last AI request: the key's daily spending limit or the account's credit is used up. Since 13 Dec, 09:32 am (Sydney time)…"); after one real answer the status was cleared and the banner was gone ([screenshots and video](tests/reports/openrouter/)) |
+
+A real refusal on production was not caused on purpose (it would mean spending the client's whole daily limit).
+
+### J.5 How much of the client's credit the tests used
+
+Usage of the client's key on 12 December (UTC), read from OpenRouter ([openrouter-credit.log](tests/reports/openrouter-credit.log)): **$0.094 in total**, out of the $1 daily limit. Of this: embedding check and first server-test run $0.005, smoke test $0.0015, final server tests $0.0045, evaluation $0.0545, browser tests together with the repeat checks of the failed question $0.028, the banner check and page re-sync a few hundredths of a cent. The account's total credit is $15; $3.50 had been used before this work (not by us).
+
+### J.6 One prompt sentence for comparisons (12 December, 23:25 UTC, approved)
+
+Added to the live prompt (**Prompt and tone**, saved through the admin), after "Facts only come from the website…": *"Questions that compare Australia Freelance Market with agencies or other platforms are on topic when the website content covers them."* Nothing else in the prompt changed.
+
+| Check, on Cloud Run | Result |
+|---|---|
+| "Why are freelancers cheaper here than at an agency?" asked **20 times** | **20 / 20 answered** (before: refused 2 of 18), each with the reason from the website (clients pay the freelancer directly, no agency fees of 10–40%); 4.7–8.1 s per full answer ([agency-question-20x.json](tests/reports/openrouter/agency-question-20x.json)) |
+| 100-question evaluation (run `eval-mxl1pxsc`) | **100 / 100** (seed 13/13, real 87/87); the 8 questions that must be refused (prompt injection, birth year, gender, phone, e-mail) were still refused. First word 2.70 s average (median 3.34 s), full answer 3.17 s; $0.00059 per conversation ([chat-eval-openrouter-prompt.md](tests/reports/chat-eval-openrouter-prompt.md)) |
+| Client credit used by these checks | **$0.068** (20 questions $0.013, evaluation $0.055); the key's total for 12 December (UTC) **$0.162** of the $1 limit |
+
+The 20 check conversations were marked as tests and deleted (`npm run cleanup:test`: 20); the evaluation removed its own 84 and the `test` market. 5 real conversations remain.
+
+### J.7 Clean-up
+
+The evaluation removed its 84 conversations and the `test` market; the browser tests marked their 33; the 8 manual check sessions (`cr-stream-check-…`, `or-repeat-check-…`, `or-banner-check-…`) were marked too; `npm run cleanup:test` deleted **41 test conversations**. Left: **5 real conversations**: the 4 from before and one started at 21:53 UTC on 12 December ("Can you recommand other Australian platforms for freelancers?", then WA project managers), when no test of ours was running: a person trying the new address, kept. The warning status is empty, no crawl is running, the `au` market only; prompt, model (budget $20), widget and crawl settings (Daily 02:00) as before. The `.env` backup made during the switch was deleted.
+
+## K. Client feedback on the widget (16 December 2026)
+
+Deployed on Cloud Run (image v5, revision `fmrc-api-00005-t24`; the crawl job uses v5 too). Screenshots: [tests/reports/client-feedback/](tests/reports/client-feedback/).
+
+| # | Feedback | Done |
+|---|---|---|
+| 1 | Floating icon: a person looks childish; something that shows an AI agent, not too big, maybe slightly transparent (the client liked the first example best) | A slim dark-blue pill **"AI Assistant / How can I help you?"** with a chat-bubble-and-sparkle sign, after the first example: 52 px high, about 215 px wide, 90% opaque at rest (solid on hover and while open). On phones only the round 52 px sign. Its colour follows the admin's button colour |
+| 2a | "AI assistant" instead of "Freelance Market assistant" | Assistant name "AI assistant" (live setting and defaults); the cover heading now reads "Hi, I'm your AI assistant" |
+| 2b | New greeting | "Hi, I'm your AI assistant from Australia Freelance Market! How can I help you today?" (live setting and defaults) |
+| 2c | No "Online now" | Removed, and the "Online" pill on the cover page too; the header says "Typing" only while an answer is being written |
+| 2d | New notice under the input | "Your questions are used to improve our agent. AI answers can be wrong. Check the linked pages." |
+| 2e | The person top left | Replaced by the same AI sign (chat header and cover page); the admin's sidebar, sign-in page and widget preview use it too. The person drawing was removed from the code |
+| 2f | Close by clicking outside | A click or tap anywhere outside the chat card closes it (× and Escape still work). Not on phones, where the card fills the screen |
+| 2g | Links open a new tab | Suggestion made and built: pages of the client's own site open **in the same tab**; the conversation is kept and is there again when the assistant is opened on the next page. Other sites (sister sites abroad) still open a new tab |
+
+**Tests:**
+
+| Test | Result |
+|---|---|
+| Unit tests (local) | **62 / 62** (new: on the client's site its own links have no new-tab target, with or without www; other sites and the test pages get a new tab; mailto links none) |
+| Browser tests with video on Cloud Run (desktop, phone, tablet for the search field) | **60 passed, 0 failed, 9 skipped by design** (9.1 min; [e2e-client-feedback.log](tests/reports/e2e-client-feedback.log)). New: the button is the AI sign, a pill on desktop (≤ 56 px high, ≤ 240 px wide, text "AI Assistant / How can I help you?"), round on phones (≤ 56 px), opacity between 0.85 and 1; the cover and header show the AI sign, the new name, greeting and notice, and no "Online" line; a click outside closes the card, a click inside does not (desktop; skipped on phones) |
+| Same tab on the client's domain (real browser, the real widget from Cloud Run on a page the browser treats as `www.australiafreelancemarket.com.au`) | the answer's source link (FAQ "How does the star rating…") had no new-tab target; the click opened it **in the same tab**; still 1 tab ([video and screenshot](tests/reports/client-feedback/)) |
+| Credit used on the client's OpenRouter key | **$0.024** |
+
+Clean-up: `npm run cleanup:test` deleted 34 test conversations (33 from the browser tests, 1 from the same-tab check). 15 real conversations remain (including 10 from 15–16 December, when the client tried the widget). The old widget texts were saved before the change.
+
 ## Known problems
 
-1. **Rotate the secrets.** The OpenAI key, Supabase service-role key, database password, JWT secret and admin password were shared in a chat during development. Rotate them, update `server/.env` and the Vercel variables (docs/DEPLOY.md), redeploy.
+**New with the client feedback:**
+
+- ~~The old Vercel addresses still showed the old widget design~~ **Fixed 16 Dec 2026:** after `vercel login` all three were redeployed (`freelance-market-api.vercel.app`, `freelance-market-chat-widget.vercel.app`, `freelance-market-admin-lac.vercel.app`). Checked: their code has the AI sign and no "Online now" or person drawing; a browser on `freelance-market-api.vercel.app/test-host.html` shows the "AI Assistant / How can I help you?" button and the new card (`tests/reports/client-feedback/vercel-api-open.png`).
+- **The button text "AI Assistant / How can I help you?" is fixed** in the widget (not an admin setting), like the notice under the input.
+
+**New with the move to OpenRouter:**
+
+- **The key's limit is $1 per day.** That covers about 1,500 conversations a day at today's $0.00059 each (fewer if visitors ask long questions). Above that, visitors get the short-break message until 00:00 UTC (10–11 am Sydney) and the admin shows the red warning. The client can raise the limit at openrouter.ai → Settings → API Keys. When the account's $15 credit runs out, the same happens until credit is added.
+- **About 0.8 s slower to the first word** than OpenAI directly (2.5 s instead of 1.7 s on average), because every model call goes through OpenRouter.
+- ~~An occasional off-topic reply to a fair question~~ ("Why are freelancers cheaper here than at an agency?": 2 of 18 tries). Fixed with one prompt sentence: 20 / 20 answered afterwards (J.6). The model can still occasionally misjudge other borderline questions; the evaluation is the check after any prompt change.
+- **The warning clears only with the next answer that works.** If no visitor writes after the limit resets, the banner stays until someone does (the time in the banner shows when it happened).
+- **Older revisions cannot be used for a rollback** (`fmrc-api-00003` and before read the deleted OpenAI secret).
+- **The OpenAI key is still in `server/.env`** on the developer's machine (as `OPENAI_API_KEY`, for comparisons only). The chatbot does not use it anywhere; it can be deleted in the OpenAI account.
+
+**New with the move to Cloud Run:**
+
+- **The old Vercel API project still holds the old secrets in its settings** (database URL with the main password, service-role key, OpenAI key, JWT secret). Its new deployment no longer uses them, but the values are still stored at Vercel, and old Vercel deployment addresses of the server still run the old code with them. Removing them was blocked by the assistant's safety checks and must be done by hand: in the Vercel dashboard (project `freelance-market-api`, Settings → Environment Variables), or with `vercel env rm <NAME> production` for each one. Then rotate the database password and the service-role key (item 1).
+- **Cold start:** after about 15 minutes without visitors, the first answer takes about 11 s to start, instead of 2–4 s. Keeping one instance always on (min 1) removes this, but costs money every hour.
+- **No budget alert:** the Google account has no rights on the billing account. The account owner can add one in Billing → Budgets & alerts.
+- **Database defaults:** like every Postgres role, `fmrc_app` can make temporary tables (session only) and call 10 functions that other projects in `public` granted to everyone (none of them `SECURITY DEFINER`). Changing that would mean changing other projects' objects, which is not allowed.
+- **The admin password is not in Google Secret Manager**, on purpose: the running server never reads it. The admin user is stored with a bcrypt hash in `fmrc_admin_users` (made by `npm run migrate` on the owner's machine), so a new password is set by running that again, not by changing a secret.
+
+**From before:**
+
+1. **Rotate the secrets.** The OpenAI key, Supabase service-role key, database password, JWT secret and admin password were shared in a chat during development. Rotate them: update `server/.env`, then the secrets in Google Secret Manager (docs/DEPLOY.md, "Change a secret"). The service-role key and the main database password are no longer used by the server at all.
 2. **Some newsletter links on the website open an empty page** (e.g. "Should I have Worker's Compensation Insurance?" in News 127). The website must fix them; nothing is stored for them.
 3. **The widget is not on the website yet**, so the field was tested on copies of the layout (test-host pages), not on the real Joomla page. The two embed lines are ready (docs/EMBED.md). The site has **two** "Find a freelancer" boxes (left column, and one shown only on phones): the old field must be replaced in both. Joomla's TinyMCE editor strips the empty `<div class="afm-search"></div>`, so use the code view or "Editor - None". In fields narrower than 260 px the text is 13 px, so iPhones may zoom in a little when the field is tapped; at 260 px and more phones get 16 px (no zoom).
 4. **The website contradicts itself on client fees** (one FAQ mentions "1.0% of the freelancer's total turnover"; others say free for clients). Fix the page, then re-sync it.
@@ -221,8 +433,8 @@ Screenshots: [tests/reports/search-field-production/](tests/reports/search-field
 7. **Two profiles that look like one person** (#8090 and #12672: David, Web Designer, Geraldton, $30/hr) can both appear as cards. They are two profiles on the website.
 8. **The "See all" label comes from the model**, with a fixed dictionary for six languages as the backup. In other languages an English label stays English if the model leaves it so.
 9. **Budget month is UTC.** The budget stop and the banner count the calendar month in UTC (the month starts at 10–11 am Sydney time on the 1st). No e-mail is sent; the banner is the warning.
-10. **Rate limits are per server instance** on Vercel, so they are approximate. Crawl locking and logouts work across instances.
-11. **Scheduled crawls run once a day at 15:00 UTC** (1–2 am Sydney) on the Vercel Hobby plan; the start time in the settings is not used there. A full crawl takes about 16 minutes in 5 slices.
+10. **Rate limits are kept in the server's memory.** On Cloud Run there is at most one instance, so they are exact, but they reset when the instance stops (after about 15 idle minutes or a deploy).
+11. ~~Scheduled crawls ran at a fixed time on Vercel.~~ Solved by the move: Cloud Scheduler uses the start time and the Daily / Weekly / Manual choice from the admin (section I). A full crawl takes about 16 minutes in one go.
 12. **Newsletter articles linked in several forms:** the crawl keeps the one it reads first. If the site changes the order of its links, a daily crawl may swap which address is stored (same text, one copy; a few cents of re-embedding at most).
 13. **Answers vary slightly** between runs (temperature 0.2). All automatic checks pass, but the wording changes.
 14. **The session id is kept in `localStorage`** so the chat survives a reload: a random id, no personal data, no cookie; cleared by "New chat", replaced after 24 hours without a message.

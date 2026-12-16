@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import config from "../config";
-import AssistantCharacter from "./AssistantCharacter";
+import AiIcon from "./AiIcon";
 import BotMessage from "./BotMessage";
 import Icon from "./Icon";
 import StarterChips from "./StarterChips";
@@ -32,13 +32,16 @@ export default function ChatScreen({ messages, typing, showStarters, onAsk, onRe
     <div className="afm-chat">
       <header className="afm-head">
         <div className="afm-face" aria-hidden="true">
-          <AssistantCharacter variant="face" />
+          <AiIcon tone="dark" />
         </div>
         <div className="afm-head__text">
           <p className="afm-head__name">{config.assistantName}</p>
-          <p className={typing ? "afm-head__status afm-head__status--typing" : "afm-head__status"} aria-live="polite">
-            {typing ? labels.statusTyping : labels.statusOnline}
-          </p>
+          {/* Only while an answer is being written; no "online" line (the client asked for none). */}
+          {typing && (
+            <p className="afm-head__status afm-head__status--typing" aria-live="polite">
+              {labels.statusTyping}
+            </p>
+          )}
         </div>
         <button type="button" className="afm-new" onClick={onNewChat} title={labels.newChatHint}>
           <Icon name="plus" />

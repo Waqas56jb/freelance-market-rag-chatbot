@@ -24,10 +24,10 @@ const config = {
   /* Logo image URL shown before the brand name. Empty means brand name only. */
   logo: "",
   brandName: "Australia Freelance Market",
-  assistantName: "Freelance Market assistant",
-  coverHeading: "Hi, I'm your Freelance Market assistant",
+  assistantName: "AI assistant",
+  coverHeading: "Hi, I'm your AI assistant",
   coverText: "Ask me about freelancers, fees or how introductions work.",
-  greeting: "Hi, welcome! I'm your Freelance Market assistant. How can I help you today?",
+  greeting: "Hi, I'm your AI assistant from Australia Freelance Market! How can I help you today?",
 
   /* icon: "search", "cost" or "people" (see components/Icon.jsx) */
   popularQuestions: [
@@ -60,22 +60,23 @@ const config = {
     `- Call **${supportPhone}**, ${supportHours}`,
 
   labels: {
-    widget: "Australia Freelance Market assistant",
-    online: "Online",
+    widget: "Australia Freelance Market AI assistant",
     popularQuestions: "Popular questions",
     startChatting: "Start chatting",
     coverFoot: "Free to use. No registration needed.",
-    statusOnline: "Online now",
     statusTyping: "Typing",
     inputPlaceholder: "Write your question",
     send: "Send",
-    legal: "AI answers can be wrong. Check the linked page.",
+    legal: "Your questions are used to improve our agent. AI answers can be wrong. Check the linked pages.",
     source: "Source:",
     viewProfile: "View profile",
     helpful: "Helpful",
     notHelpful: "Not helpful",
     close: "Close chat",
-    open: "Open chat with the Freelance Market assistant",
+    open: "Open the AI assistant",
+    /* The floating button */
+    launcherTitle: "AI Assistant",
+    launcherText: "How can I help you?",
     ask: "Ask",
     thanks: "Thanks for your feedback",
     newChat: "New chat",

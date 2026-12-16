@@ -1,0 +1,15 @@
+Creating temporary archive of 125 file(s) totalling 752.6 KiB before compression.
+Uploading tarball of [.] to [gs://fm-chatbot-517502_cloudbuild/source/1797105407.187398-fb42d56e23124a138692da5999fffafe.tgz]
+Created [https://cloudbuild.googleapis.com/v1/projects/fm-chatbot-517502/locations/asia-northeast1/builds/59acb566-8b95-40c7-af03-b4e90fb714a8].
+Logs are available at [ https://console.cloud.google.com/cloud-build/builds;region=asia-northeast1/59acb566-8b95-40c7-af03-b4e90fb714a8?project=821979363350 ].
+
+gcloud builds submit only displays logs from Cloud Storage. To view logs from Cloud Logging, run:
+gcloud beta builds submit
+
+Waiting for build to complete. Polling interval: 1 second(s).
+ID: 59acb566-8b95-40c7-af03-b4e90fb714a8
+CREATE_TIME: 2026-12-12T19:56:53+00:00
+DURATION: 39S
+SOURCE: gs://fm-chatbot-517502_cloudbuild/source/1797105407.187398-fb42d56e23124a138692da5999fffafe.tgz
+IMAGES: asia-northeast1-docker.pkg.dev/fm-chatbot-517502/fmrc/server:v2
+STATUS: SUCCESS

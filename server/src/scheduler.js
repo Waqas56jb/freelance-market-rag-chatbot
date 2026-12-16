@@ -33,21 +33,6 @@ export function nextRunLabel(settings, now = new Date()) {
   return `${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][(clock.weekday + days) % 7]}, ${time}`;
 }
 
-/* For a once-a-day trigger (Vercel Hobby cron): does today (Sydney) have a crawl? Daily: yes; Weekly: Mondays. */
-export function isDueToday(settings, now = new Date()) {
-  if (!cronFor(settings)) return false;
-  return settings.frequency === "Daily" || zonedClock(now, settings.timezone || TZ).weekday === WEEKLY_DAY;
-}
-
-/* For an hourly trigger (Vercel Cron on a paid plan): is a crawl due in this Sydney hour? Daily: at the start hour; Weekly: Mondays at that hour. */
-export function isDueNow(settings, now = new Date()) {
-  if (!cronFor(settings)) return false;
-  const hour = Number(String(settings.startTime || "02:00").split(":")[0]);
-  const clock = zonedClock(now, settings.timezone || TZ);
-  if (clock.hour !== hour) return false;
-  return settings.frequency === "Daily" || clock.weekday === WEEKLY_DAY;
-}
-
 /* (Re)reads the crawl settings and schedules the next crawls. Called at start-up and after the settings are saved. */
 export async function startScheduler(marketCode = "au") {
   if (task) {

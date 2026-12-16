@@ -4,7 +4,7 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   test: {
     include: ["tests/**/*.test.js"],
-    env: { NODE_ENV: "test", ENABLE_SCHEDULER: "false", CRON_SECRET: "test-only-cron-secret-0123456789" },
+    env: { NODE_ENV: "test", ENABLE_SCHEDULER: "false" },
     fileParallelism: false,
     testTimeout: 60_000,
     hookTimeout: 180_000,

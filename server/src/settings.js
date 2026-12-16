@@ -59,10 +59,10 @@ export const DEFAULT_SETTINGS = {
   widget: {
     brandName: "Australia Freelance Market",
     logo: "",
-    assistantName: "Freelance Market assistant",
-    coverHeading: "Hi, I'm your Freelance Market assistant",
+    assistantName: "AI assistant",
+    coverHeading: "Hi, I'm your AI assistant",
     coverText: "Ask me about freelancers, fees or how introductions work.",
-    greeting: "Hi, welcome! I'm your Freelance Market assistant. How can I help you today?",
+    greeting: "Hi, I'm your AI assistant from Australia Freelance Market! How can I help you today?",
     popularQuestions: ["Find an IT programmer in Sydney", "What does it cost?", "How does an introduction work?"],
     starterQuestions: ["Find an IT programmer in Sydney", "What does it cost?", "How does an introduction work?"],
     headerColor: "#8ECFF5",

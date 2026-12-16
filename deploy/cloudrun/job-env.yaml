@@ -1,0 +1,7 @@
+# Plain settings of the Cloud Run Job fmrc-crawl (secrets: FMRC_DB_URL, and LLM_API_KEY and EMBEDDING_API_KEY from fmrc-openrouter-key).
+LLM_BASE_URL: https://openrouter.ai/api/v1
+NODE_ENV: production
+CRAWL_DELAY_MS: "1100"
+EMBEDDING_BASE_URL: https://openrouter.ai/api/v1
+EMBEDDING_MODEL: openai/text-embedding-3-small
+LLM_MODEL: openai/gpt-4o-mini

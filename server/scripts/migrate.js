@@ -1,10 +1,12 @@
-/* Applies server/migrations/*.sql in order and records them in fmrc_migrations.
+/* Applies server/migrations/*.sql in order and records them in fmrc_migrations. Runs as the database OWNER
+   (SUPABASE_DB_URL), from the owner's machine only.
    Every file passes the fmrc_ safety check first. Then seeds the market, default settings and admin user. */
 import fs from "node:fs";
 import path from "node:path";
 import bcrypt from "bcryptjs";
 import { config } from "../src/config.js";
-import { pool, query } from "../src/db.js";
+import { pool as appPool } from "../src/db.js";
+import { ownerPool as pool, ownerQuery as query } from "./owner-db.js";
 import { checkMigrationSql } from "../src/lib/sqlGuard.js";
 import { DEFAULT_SETTINGS } from "../src/settings.js";
 
@@ -70,3 +72,4 @@ await query(
 );
 console.log("seeded market 'au', default settings and the admin user");
 await pool.end();
+await appPool.end();

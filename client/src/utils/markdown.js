@@ -2,13 +2,15 @@
    HTML is escaped FIRST, so only the tags made here can reach the page.
    Only its output may be passed to dangerouslySetInnerHTML. */
 
+import { linkAttrs } from "./links.js";
+
 function esc(s) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
 function inline(s) {
   s = esc(s);
-  s = s.replace(/\[([^\]]+)\]\(((?:https?:|mailto:)[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  s = s.replace(/\[([^\]]+)\]\(((?:https?:|mailto:)[^)\s]+)\)/g, (_, text, url) => `<a href="${url}"${linkAttrs(url)}>${text}</a>`);
   s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   return s.replace(/\*\*/g, "");
 }

@@ -4,12 +4,15 @@
    provider, tool calls work, and tokens and cost are saved. Embeddings also go to the mock, so no real AI call is made.
    Data lives in the seeded "test" market and is removed afterwards. */
 import http from "node:http";
+import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 const MOCK_KEY = "sk-or-v1-mock-0000000000000000000000000000000000000000000000000000";
 const MODEL = "openai/gpt-4o-mini";
 const calls = [];
 let sendCost = true;
+/* When set, the mock refuses like OpenRouter does when money runs out: { path: "chat" | "embeddings", status, message }. */
+let refuse = null;
 let server;
 let mod;
 
@@ -64,11 +67,15 @@ beforeAll(async () => {
     req.on("end", () => {
       const body = raw ? JSON.parse(raw) : {};
       calls.push({ path: req.url, auth: req.headers.authorization, body });
+      if (refuse && req.url === `/api/v1/${refuse.path === "chat" ? "chat/completions" : "embeddings"}`) {
+        res.writeHead(refuse.status, { "Content-Type": "application/json" });
+        return res.end(JSON.stringify({ error: { code: refuse.status, message: refuse.message } }));
+      }
       if (req.url === "/api/v1/chat/completions") return handleChat(body, res);
       if (req.url === "/api/v1/embeddings") {
         const input = [].concat(body.input);
         res.writeHead(200, { "Content-Type": "application/json" });
-        return res.end(JSON.stringify({ object: "list", data: input.map((t, index) => ({ object: "embedding", index, embedding: vector(t) })), model: body.model, usage: { prompt_tokens: 50, total_tokens: 50 } }));
+        return res.end(JSON.stringify({ object: "list", data: input.map((t, index) => ({ object: "embedding", index, embedding: vector(t) })), model: body.model, usage: { prompt_tokens: 50, total_tokens: 50, ...(sendCost ? { cost: 0.000005 } : {}) } }));
       }
       if (req.url === "/api/v1/models") {
         res.writeHead(200, { "Content-Type": "application/json" });
@@ -86,6 +93,8 @@ beforeAll(async () => {
     ...(await import("../../src/db.js")),
     ...(await import("../../src/llm.js")),
     config: (await import("../../src/config.js")).config,
+    ...(await import("../../src/routes/admin/shared.js")),
+    app: (await import("../../src/app.js")).createApp(),
     data: await import("../../scripts/test-data.js"),
   };
   await mod.data.seedTestData();
@@ -121,8 +130,8 @@ describe("OpenRouter: switched by LLM_BASE_URL, LLM_API_KEY and LLM_MODEL only",
     expect(row.model).toBe(MODEL);
     expect(row.prompt_tokens).toBe(2700); /* both rounds */
     expect(row.completion_tokens).toBe(80);
-    /* OpenRouter's usage.cost of both rounds (0.000190 + 0.000262) + the embedding (50 tokens at $0.02 per million). */
-    expect(row.cost).toBeCloseTo(0.000453, 6);
+    /* OpenRouter's own bill: usage.cost of both rounds (0.000190 + 0.000262) + of the search embedding (0.000005). */
+    expect(row.cost).toBeCloseTo(0.000457, 6);
   });
 
   it("without usage.cost from the provider, the cost comes from the price table", async () => {
@@ -131,7 +140,8 @@ describe("OpenRouter: switched by LLM_BASE_URL, LLM_API_KEY and LLM_MODEL only",
     const row = await savedMessage(reply.messageId);
     expect(row.prompt_tokens).toBe(2700);
     expect(row.completion_tokens).toBe(80);
-    /* gpt-4o-mini: $0.15 / $0.60 per million tokens: 2700 × 0.15 + 80 × 0.6 = 453 micro-dollars, + 1 for the embedding. */
+    /* gpt-4o-mini: $0.15 / $0.60 per million tokens: 2700 × 0.15 + 80 × 0.6 = 453 micro-dollars, + 1 for the embedding
+       (50 tokens at $0.02 per million, from the price table too). */
     expect(row.cost).toBeCloseTo(0.000454, 6);
   });
 
@@ -155,5 +165,82 @@ describe("OpenRouter: switched by LLM_BASE_URL, LLM_API_KEY and LLM_MODEL only",
     } finally {
       mod.config.LLM_MODEL = before;
     }
+  });
+});
+
+describe("OpenRouter refuses because the key's daily limit or the credit is used up", () => {
+  const SHORT_BREAK = "The assistant is taking a short break. Please try again later, or contact our team by e-mail or phone.";
+  let token;
+  const admin = async () => {
+    if (!token) token = (await request(mod.app).post("/api/admin/login").send({ email: mod.config.ADMIN_EMAIL, password: mod.config.ADMIN_PASSWORD })).body.token;
+    return (await request(mod.app).get("/api/admin/me?market=test").set("Authorization", `Bearer ${token}`)).body;
+  };
+  const marketId = async () => (await mod.query("select id from fmrc_markets where code = 'test'")).rows[0].id;
+
+  it("402 (credit used up) on the chat: the visitor gets the short-break message, never an error, and the admin shows a warning", async () => {
+    sendCost = true;
+    refuse = { path: "chat", status: 402, message: "Insufficient credits. Add more using https://openrouter.ai/settings/credits" };
+    try {
+      /* Through the streaming route, as the widget calls it. */
+      const res = await request(mod.app)
+        .post("/api/chat/stream")
+        .send({ market: "test", sessionId: `openrouter-refused-${Date.now()}`, message: "How does the star rating work?" })
+        .buffer(true)
+        .parse((r, cb) => {
+          let s = "";
+          r.on("data", (d) => (s += d));
+          r.on("end", () => cb(null, s));
+        });
+      expect(res.status).toBe(200);
+      expect(res.body).not.toContain("event: error");
+      const done = JSON.parse(res.body.split("event: done\ndata: ")[1].split("\n")[0]);
+      expect(done.outcome).toBe("limited");
+      expect(done.text).toBe(SHORT_BREAK);
+      expect(res.body).not.toMatch(/insufficient|credits|402/i); /* the provider's text never reaches the visitor */
+      const saved = (await mod.query("select outcome, content, cost_usd::float as cost from fmrc_messages where id = $1", [done.messageId])).rows[0];
+      expect(saved).toEqual({ outcome: "limited", content: SHORT_BREAK, cost: 0 });
+    } finally {
+      refuse = null;
+    }
+    const status = await mod.providerStatus(await marketId());
+    expect(status.level).toBe("refused");
+    expect(status.status).toBe(402);
+    expect(Date.now() - new Date(status.refusedAt).getTime()).toBeLessThan(60_000);
+    /* Every admin page reads /me: the warning is there. */
+    const me = await admin();
+    expect(me.provider).toMatchObject({ level: "refused", status: 402, provider: "The AI provider" }); /* "OpenRouter" on openrouter.ai */
+  });
+
+  it("the next answer that works clears the warning", async () => {
+    const reply = await mod.answerQuestion({ marketCode: "test", sessionId: `openrouter-ok-again-${Date.now()}`, message: "How does the star rating work?", isTest: true });
+    expect(reply.outcome).toBe("answered");
+    expect((await mod.providerStatus(await marketId())).level).toBe("ok");
+    expect((await admin()).provider).toEqual({ level: "ok" });
+  });
+
+  it("403 'Key limit exceeded' during the search (embeddings): the same short-break message", async () => {
+    refuse = { path: "embeddings", status: 403, message: "Key limit exceeded (daily limit). Manage it using https://openrouter.ai/settings/keys" };
+    try {
+      const reply = await mod.answerQuestion({ marketCode: "test", sessionId: `openrouter-keylimit-${Date.now()}`, message: "How does the star rating work?", isTest: true });
+      expect(reply.outcome).toBe("limited");
+      expect(reply.text).toBe(SHORT_BREAK);
+      expect(calls.at(-1).path).toBe("/api/v1/embeddings"); /* refused at the search, after the first model round */
+    } finally {
+      refuse = null;
+    }
+    expect((await mod.providerStatus(await marketId())).level).toBe("refused");
+    await mod.answerQuestion({ marketCode: "test", sessionId: `openrouter-ok-again2-${Date.now()}`, message: "How does the star rating work?", isTest: true });
+    expect((await mod.providerStatus(await marketId())).level).toBe("ok");
+  });
+
+  it("only money refusals count: a plain rate limit or a server error is not treated as used-up credit", () => {
+    const e = (status, message, code) => Object.assign(new Error(message), { status, code });
+    expect(mod.isProviderRefusal(e(402, "Insufficient credits"))).toBe(true);
+    expect(mod.isProviderRefusal(e(403, "Key limit exceeded (daily limit)"))).toBe(true);
+    expect(mod.isProviderRefusal(e(429, "You exceeded your current quota", "insufficient_quota"))).toBe(true); /* OpenAI */
+    expect(mod.isProviderRefusal(e(429, "Rate limit exceeded: free-models-per-min"))).toBe(false);
+    expect(mod.isProviderRefusal(e(403, "Your input was flagged by moderation"))).toBe(false);
+    expect(mod.isProviderRefusal(e(500, "Internal error"))).toBe(false);
+    expect(mod.isProviderRefusal(new Error("socket hang up"))).toBe(false);
   });
 });

@@ -3,7 +3,7 @@
    Optional: data-api (API address, default: where widget.js comes from), data-offset (extra px above the bottom edge). */
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import AssistantCharacter from "./components/AssistantCharacter";
+import AiIcon from "./components/AiIcon";
 import ChatWidget from "./components/ChatWidget";
 import config from "./config";
 import { loadWidgetConfig } from "./services/chatApi";
@@ -15,8 +15,10 @@ import widgetCss from "./styles/widget.css?inline";
 const script = document.currentScript;
 const scriptOrigin = new URL(script?.src || window.location.href).origin;
 const data = script?.dataset ?? {};
+/* VITE_WIDGET_API: set only when building a copy of widget.js that is hosted away from the API (the old Vercel address);
+   the normal build talks to the server it is loaded from. */
 window.AFM_WIDGET = {
-  apiUrl: data.api || scriptOrigin,
+  apiUrl: data.api || import.meta.env.VITE_WIDGET_API || scriptOrigin,
   market: data.market || "au",
   ...(window.AFM_WIDGET || {}),
 };
@@ -130,6 +132,17 @@ function Launcher({ host }) {
     };
   }, [open]);
 
+  /* A click or tap anywhere outside the card and the button closes it (the visitor went back to the page). Clicks inside
+     the Shadow DOM reach the page as clicks on the host, so the host decides. The AI search field opens it again. */
+  useEffect(() => {
+    if (!open) return;
+    const onOutside = (e) => {
+      if (!e.composedPath().includes(host)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", onOutside, true);
+    return () => document.removeEventListener("pointerdown", onOutside, true);
+  }, [open, host]);
+
   function close() {
     setOpen(false);
     launcherRef.current?.focus();
@@ -148,8 +161,14 @@ function Launcher({ host }) {
           aria-expanded={open}
           onClick={() => (open ? close() : bus.open())}
         >
-          <AssistantCharacter variant="face" />
-          <span className="afm-launcher__dot" aria-hidden="true" />
+          <span className="afm-launcher__icon">
+            <AiIcon tone="light" />
+          </span>
+          <span className="afm-launcher__line" aria-hidden="true" />
+          <span className="afm-launcher__text" aria-hidden="true">
+            <span className="afm-launcher__title">{config.labels.launcherTitle}</span>
+            <span className="afm-launcher__sub">{config.labels.launcherText}</span>
+          </span>
         </button>
       )}
       {mounted && (

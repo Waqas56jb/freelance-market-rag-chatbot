@@ -1,6 +1,6 @@
 # API reference
 
-Base URL: the server's address: `https://freelance-market-api.vercel.app` in production (`PUBLIC_URL`), `http://localhost:3001` in development.
+Base URL: the server's address: `https://fmrc-api-821979363350.asia-northeast1.run.app` in production (`PUBLIC_URL`; the old `https://freelance-market-api.vercel.app/api/*` is forwarded there), `http://localhost:3001` in development.
 All bodies are JSON (`Content-Type: application/json`, at most 16 kB). All answers are JSON, except the CSV export, the chat stream (Server-Sent Events) and the static files.
 
 ## Errors
@@ -137,9 +137,9 @@ Tokens are JWTs valid for 12 hours. The admin keeps them in `sessionStorage` (go
 | `POST /knowledge` | `{url}`: must be on the market's own site | `201 {page}`: the page is read, stored and embedded at once |
 | `POST /knowledge/:id/resync` | – | the page read again now; 409 if it is excluded |
 | `PATCH /knowledge/:id` | `{excluded: true \| false}` | excluded pages lose their chunks and are never used in answers; including one embeds it again |
-| `POST /knowledge/resync-all` | – | `202`: a full crawl starts in the background (in slices on Vercel); 409 if one is running |
+| `POST /knowledge/resync-all` | – | `202`: a full crawl starts (on Cloud Run: an execution of the job `fmrc-crawl`; locally: inside the server); 409 if one is running |
 | `GET /crawl-settings` | – | settings plus the list choices and the next planned run |
-| `PUT /crawl-settings` | `{frequency: "Daily"\|"Weekly"\|"Manual only", startTime: "HH:MM", startUrl, includePaths[], skipPaths[], leaveOutPersonalData}` | saved settings; the scheduler restarts (normal server only; on Vercel the daily cron reads the settings each day). `leaveOutPersonalData` is always stored as `true` |
+| `PUT /crawl-settings` | `{frequency: "Daily"\|"Weekly"\|"Manual only", startTime: "HH:MM", startUrl, includePaths[], skipPaths[], leaveOutPersonalData}` | saved settings, plus `schedule: {schedule, timeZone, state}` on Cloud Run: the Cloud Scheduler job now follows them ("Manual only" pauses it; `502` if it could not be updated). Locally with `ENABLE_SCHEDULER=true` node-cron restarts. `leaveOutPersonalData` is always stored as `true` |
 | `POST /crawl/run` | – | `202`, as resync-all |
 | `GET /crawl/history` | – | `{running, items:[…last runs]}` |
 
@@ -153,19 +153,15 @@ Tokens are JWTs valid for 12 hours. The admin keeps them in `sessionStorage` (go
 | `GET /model/usage` | – | `{stats, daily, usage, budget}` |
 | `GET /widget` / `PUT /widget` | `{brandName, logo, assistantName, coverHeading, coverText, greeting, popularQuestions[], headerColor "#rrggbb", buttonColor, position, floatingIcon, homepageSearch, searchPlaceholder, supportEmail, supportPhone}` | GET adds `embedCode`; new visitors get changes within about 20 s (60 s at most) |
 
-## Cron route
+## Scheduled crawl
 
-Called by Vercel Cron and by the crawler itself, never by people. It needs `Authorization: Bearer <CRON_SECRET>`; without it the answer is `401`.
-
-| Method and path | What |
-|---|---|
-| `GET /api/cron/crawl?mode=daily` | the daily scheduled crawl (Vercel Cron, 15:00 UTC). `202` and a crawl of `au` starts when the schedule is Daily, or Weekly on a Sydney Monday; `200 {started: false, reason}` for Manual only, the wrong day, or when a crawl is running |
-| `GET /api/cron/crawl` | the same, but also checks the start hour (for an hourly cron on a paid plan) |
-| `GET /api/cron/crawl?continue=<run id>` | continues a crawl that saved its state at the end of a slice; `202`. `400` for a bad id |
+There is no cron route any more (`/api/cron/crawl` answers `404`). On Cloud Run, Cloud Scheduler (`fmrc-crawl-schedule`) starts the Cloud Run job `fmrc-crawl` directly through Google's API, at the time set in the admin.
 
 ## Static files
 | Path | What |
 |---|---|
 | `/widget.js` | the embeddable widget (cached 5 minutes) |
 | `/widget-fonts/*.woff2` | its fonts |
+| `/admin/` | the admin panel (single-page app; any address below it serves its `index.html`) |
+| `/demo/` | the chat demo page |
 | `/test-host.html` | an imitation site page for trying the widget |

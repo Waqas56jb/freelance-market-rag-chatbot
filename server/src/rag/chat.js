@@ -2,10 +2,11 @@
    (greetings, small talk), ask a clarifying question, or call tools (knowledge search, freelancer search, categories).
    The final answer is streamed token by token; cards and the source link are added when the text is complete.
    Facts come only from tool results; links, cards and sources are checked against those results before they are sent. */
+import { config } from "../config.js";
 import { query } from "../db.js";
 import { costUsd } from "../lib/cost.js";
-import { chatClient, chatModelId } from "../llm.js";
-import { getMarket, getSetting } from "../settings.js";
+import { chatClient, chatModelId, isOpenRouter, isProviderRefusal } from "../llm.js";
+import { getMarket, getSetting, saveSetting } from "../settings.js";
 import { createAnswerStream, prepare, renderAnswer } from "./answerText.js";
 import { asksPrivateData, isInjection } from "./privacy.js";
 import { buildSystemPrompt, REPLY_FORMAT } from "./prompt.js";
@@ -30,6 +31,10 @@ export const MESSAGES = {
 
 /* clarify: the assistant asked the visitor a question back; counted on its own, not as "no answer". */
 const OUTCOMES = { answer: "answered", clarify: "clarifying", fallback: "no_answer", off_topic: "refused", refuse: "refused" };
+
+/* Name of the chat provider, for the admin warning. */
+const providerName = () =>
+  isOpenRouter() ? "OpenRouter" : new URL(config.LLM_BASE_URL).hostname === "api.openai.com" ? "OpenAI" : "The AI provider";
 
 export async function monthSpendUsd(marketId) {
   const { rows } = await query(
@@ -258,12 +263,13 @@ export async function answerQuestion({ marketCode = "au", sessionId, message, us
   const started = Date.now();
   let firstTokenMs = null;
   const market = await getMarket(marketCode);
-  const [promptSettings, modelSettings, prices, widget, categories] = await Promise.all([
+  const [promptSettings, modelSettings, prices, widget, categories, providerState] = await Promise.all([
     getSetting(market.id, "prompt"),
     getSetting(market.id, "model"),
     getSetting(market.id, "model_prices"),
     getSetting(market.id, "widget"),
     categoryList(market.id),
+    getSetting(market.id, "provider_status"),
   ]);
   const prompt = promptOverride ? { ...promptSettings, ...promptOverride } : promptSettings;
   const question = message.replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, "").trim();
@@ -308,6 +314,13 @@ export async function answerQuestion({ marketCode = "au", sessionId, message, us
   if (isInjection(question)) return fixed(MESSAGES.refuse, "refused");
   if (asksPrivateData(question)) return fixed(MESSAGES.privateData, "refused");
   if (!dryRun && (await monthSpendUsd(market.id)) >= Number(modelSettings.monthlyBudget)) return fixed(MESSAGES.budget, "limited");
+  /* The AI provider refused for money (OpenRouter key's daily limit or the account's credit used up): the visitor gets
+     the short-break message instead of an error, and the admin shows a warning until an answer works again. */
+  const refused = async (err) => {
+    if (!isProviderRefusal(err)) throw err;
+    await saveSetting(market.id, "provider_status", { refusedAt: new Date().toISOString(), status: err.status ?? null, provider: providerName() }).catch(() => {});
+    return fixed(MESSAGES.budget, "limited");
+  };
 
   const model = chatModelId(modelSettings.model, prices);
   const messages = [
@@ -333,7 +346,12 @@ export async function answerQuestion({ marketCode = "au", sessionId, message, us
      so the reply can name a real sister site (and never an invented one). */
   const place = (ABOUT_HIRING.test(question) || categoriesInMessage(question, categories.map((c) => c.name)).length) && abroadPlace(question);
   if (place) {
-    const evidence = await sisterSiteEvidence(place, ctx);
+    let evidence;
+    try {
+      evidence = await sisterSiteEvidence(place, ctx);
+    } catch (err) {
+      return refused(err);
+    }
     messages.push({
       role: "system",
       content:
@@ -397,53 +415,63 @@ export async function answerQuestion({ marketCode = "au", sessionId, message, us
     live.update(renderAnswer(fixedText ? englishFallback : answerSoFar(raw), textRules(cardsFor(kind, head.people)), fixedText));
   };
 
-  for (let round = 1; round <= MAX_ROUNDS; round++) {
-    const res = await streamRound({ model, messages, settings: modelSettings, allowTools: round < MAX_ROUNDS, onRaw });
-    promptTokens += res.usage.prompt_tokens ?? 0;
-    completionTokens += res.usage.completion_tokens ?? 0;
-    /* OpenRouter reports what it billed for the call (usage.cost, USD); that is used when every round has it. */
-    providerCost = typeof res.usage.cost === "number" && providerCost !== null ? providerCost + res.usage.cost : null;
-    if (!res.calls.length) {
-      full = res.full;
-      break;
+  try {
+    for (let round = 1; round <= MAX_ROUNDS; round++) {
+      const res = await streamRound({ model, messages, settings: modelSettings, allowTools: round < MAX_ROUNDS, onRaw });
+      promptTokens += res.usage.prompt_tokens ?? 0;
+      completionTokens += res.usage.completion_tokens ?? 0;
+      /* OpenRouter reports what it billed for the call (usage.cost, USD); that is used when every round has it. */
+      providerCost = typeof res.usage.cost === "number" && providerCost !== null ? providerCost + res.usage.cost : null;
+      if (!res.calls.length) {
+        full = res.full;
+        break;
+      }
+      /* Text written before a tool call is dropped; the answer comes after the results. */
+      live.clear();
+      emit("status", { state: "searching" });
+      messages.push({
+        role: "assistant",
+        content: res.full || null,
+        tool_calls: res.calls.map((c) => ({ id: c.id, type: "function", function: { name: c.name, arguments: c.args || "{}" } })),
+      });
+      const results = await Promise.all(
+        res.calls.map(async (c) => {
+          let args = {};
+          try {
+            args = JSON.parse(c.args || "{}");
+          } catch {
+            /* bad JSON from the model: run with no arguments */
+          }
+          const out = await runTool(c.name, args, ctx).catch((err) => {
+            if (isProviderRefusal(err)) throw err; /* no credit for the search either: the short-break message */
+            return { error: `tool failed: ${err.message}` };
+          });
+          toolCalls.push({ name: c.name, args, results: out.results?.length ?? out.freelancers?.length ?? out.categories?.length ?? 0, total: out.total });
+          return { role: "tool", tool_call_id: c.id, content: JSON.stringify(out) };
+        })
+      );
+      messages.push(...results);
+      /* Tool results are English; this keeps the reply in the visitor's language. */
+      messages.push({
+        role: "system",
+        content: isRomanUrdu(question)
+          ? `Reminder: the visitor writes Roman Urdu (Urdu in Latin letters): ${JSON.stringify(question.slice(0, 300))}. Write "answer" in Roman Urdu.`
+          : isEnglish(question)
+            ? `Reminder: the visitor writes English: ${JSON.stringify(question.slice(0, 300))}. Write "answer" in English.`
+            : `Reminder: the visitor's last message was ${JSON.stringify(question.slice(0, 300))}. Write "answer" in exactly the language and script of that message.`,
+      });
     }
-    /* Text written before a tool call is dropped; the answer comes after the results. */
+  } catch (err) {
     live.clear();
-    emit("status", { state: "searching" });
-    messages.push({
-      role: "assistant",
-      content: res.full || null,
-      tool_calls: res.calls.map((c) => ({ id: c.id, type: "function", function: { name: c.name, arguments: c.args || "{}" } })),
-    });
-    const results = await Promise.all(
-      res.calls.map(async (c) => {
-        let args = {};
-        try {
-          args = JSON.parse(c.args || "{}");
-        } catch {
-          /* bad JSON from the model: run with no arguments */
-        }
-        const out = await runTool(c.name, args, ctx).catch((err) => ({ error: `tool failed: ${err.message}` }));
-        toolCalls.push({ name: c.name, args, results: out.results?.length ?? out.freelancers?.length ?? out.categories?.length ?? 0, total: out.total });
-        return { role: "tool", tool_call_id: c.id, content: JSON.stringify(out) };
-      })
-    );
-    messages.push(...results);
-    /* Tool results are English; this keeps the reply in the visitor's language. */
-    messages.push({
-      role: "system",
-      content: isRomanUrdu(question)
-        ? `Reminder: the visitor writes Roman Urdu (Urdu in Latin letters): ${JSON.stringify(question.slice(0, 300))}. Write "answer" in Roman Urdu.`
-        : isEnglish(question)
-          ? `Reminder: the visitor writes English: ${JSON.stringify(question.slice(0, 300))}. Write "answer" in English.`
-          : `Reminder: the visitor's last message was ${JSON.stringify(question.slice(0, 300))}. Write "answer" in exactly the language and script of that message.`,
-    });
+    return refused(err);
   }
+  /* An answer worked: a warning about an earlier refusal is cleared. */
+  if (providerState.refusedAt) await saveSetting(market.id, "provider_status", {}).catch(() => {});
 
   /* The provider's own bill when it sends one (OpenRouter does, OpenAI does not), else the price table. */
   const chatCost = providerCost !== null ? Math.round(providerCost * 1_000_000) / 1_000_000 : costUsd(prices, model, promptTokens, completionTokens).usd;
-  const embedCost = costUsd(prices, "text-embedding-3-small", ctx.usage.embedTokens).usd;
-  const meta = { model, promptTokens, completionTokens, cost: chatCost + embedCost, toolCalls };
+  const embedCost = typeof ctx.usage.embedCost === "number" ? ctx.usage.embedCost : costUsd(prices, "text-embedding-3-small", ctx.usage.embedTokens).usd;
+  const meta = { model, promptTokens, completionTokens, cost: Math.round((chatCost + embedCost) * 1_000_000) / 1_000_000, toolCalls };
 
   const marker = parseReply(full) ?? { ...replyHead(full), answer: answerSoFar(full) };
   if (process.env.RAG_DEBUG) console.error(JSON.stringify({ question, full, marker, toolCalls }, null, 1));

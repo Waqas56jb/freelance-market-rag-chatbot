@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { z } from "zod";
-import { crawlStep, isCrawlRunning, syncOne } from "../../crawler/crawl.js";
+import { isCrawlRunning, runCrawl, syncOne } from "../../crawler/crawl.js";
+import { startCrawlJob, syncCrawlSchedule, usesCrawlJob } from "../../lib/gcp.js";
 import { embedDocument } from "../../crawler/store.js";
 import { query } from "../../db.js";
 import { fmtDuration, fmtRelative } from "../../lib/format.js";
@@ -9,7 +10,6 @@ import { HttpError, handle } from "../../middleware/errors.js";
 import { startScheduler } from "../../scheduler.js";
 import { getSetting, saveSetting } from "../../settings.js";
 import { config } from "../../config.js";
-import { waitUntil } from "@vercel/functions";
 import { STATUS_KEY, STATUS_LABEL, TYPE_KEY, TYPE_LABEL, intId, live, pageQuery, pathOnly } from "./shared.js";
 
 const PAGE_TYPES = Object.values(TYPE_LABEL);
@@ -57,11 +57,16 @@ async function getDoc(marketId, rawId) {
 
 const docById = async (id) => pageView((await query("select * from fmrc_documents where id = $1", [id])).rows[0]);
 
-/* Starts a full crawl in the background. 409 if one is running.
-   waitUntil keeps a serverless function alive until the crawl ends (up to its time limit); elsewhere it does nothing. */
+/* Starts a full crawl. 409 if one is running. On Cloud Run the crawl runs as its own job (full CPU, no time limit of a
+   web request, billed only while it runs); locally it runs inside this server. */
 async function startCrawlInBackground(market, trigger) {
   if (await isCrawlRunning(market.id)) throw new HttpError(409, "A crawl is already running.");
-  waitUntil(crawlStep({ marketCode: market.code, trigger }).catch((err) => console.error(`[crawl] ${trigger} crawl failed: ${err.message}`)));
+  if (usesCrawlJob()) {
+    if (market.code !== "au") throw new HttpError(400, "The crawl job is set up for the au market only.");
+    await startCrawlJob(trigger);
+    return;
+  }
+  runCrawl({ marketCode: market.code, trigger }).catch((err) => console.error(`[crawl] ${trigger} crawl failed: ${err.message}`));
 }
 
 export function knowledgeRoutes() {
@@ -183,13 +188,22 @@ export function knowledgeRoutes() {
       /* Personal data is always left out; the switch is shown but cannot turn it off. */
       leaveOutPersonalData: true,
     });
-    if (req.market.code === "au" && config.ENABLE_SCHEDULER === "true") await startScheduler(req.market.code).catch(() => {});
-    res.json({ ...saved, frequencies: FREQUENCIES, startTimes: START_TIMES });
+    let schedule = null;
+    if (req.market.code === "au") {
+      /* Cloud Run: the Cloud Scheduler job follows the new settings (a failure is reported, the settings stay saved). */
+      if (config.CRAWL_SCHEDULER_JOB) {
+        schedule = await syncCrawlSchedule(saved).catch((err) => {
+          console.error(`[crawl] schedule not updated: ${err.message}`);
+          throw new HttpError(502, "Saved, but the crawl schedule could not be updated. Please save again.");
+        });
+      } else if (config.ENABLE_SCHEDULER === "true") await startScheduler(req.market.code).catch(() => {});
+    }
+    res.json({ ...saved, frequencies: FREQUENCIES, startTimes: START_TIMES, ...(schedule ? { schedule } : {}) });
   }));
 
   r.post("/crawl/run", handle(async (req, res) => {
     await startCrawlInBackground(req.market, "manual");
-    res.status(202).json({ started: true, message: "Crawl started." });
+    res.status(202).json({ started: true, message: "Crawl started. It takes about 15 minutes." });
   }));
 
   r.get("/crawl/history", handle(async (req, res) => {

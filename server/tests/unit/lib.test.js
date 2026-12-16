@@ -7,7 +7,7 @@ import { checkMigrationSql } from "../../src/lib/sqlGuard.js";
 import { estimateTokens } from "../../src/lib/tokens.js";
 import { isOnHost, matchesPath, normalizeUrl } from "../../src/lib/urls.js";
 import fs from "node:fs";
-import { isDueNow, isDueToday } from "../../src/scheduler.js";
+import { schedulerCron } from "../../src/lib/gcp.js";
 
 const UA = "FreelanceMarketAssistantBot/1.0";
 
@@ -163,23 +163,11 @@ describe("migration safety check", () => {
   });
 });
 
-describe("scheduled crawl hour (Vercel Cron)", () => {
-  /* Monday 14 Dec 2026, 02:xx in Sydney (UTC+11) is Sunday 13 Dec, 15:xx UTC. */
-  it("Daily runs in the start hour, Sydney time", () => {
-    expect(isDueNow({ frequency: "Daily", startTime: "02:00" }, new Date("2026-12-13T15:30:00Z"))).toBe(true);
-    expect(isDueNow({ frequency: "Daily", startTime: "02:00" }, new Date("2026-12-13T16:30:00Z"))).toBe(false);
-  });
-  it("Weekly runs on Mondays only; Manual only never", () => {
-    expect(isDueNow({ frequency: "Weekly", startTime: "02:00" }, new Date("2026-12-13T15:10:00Z"))).toBe(true);
-    expect(isDueNow({ frequency: "Weekly", startTime: "02:00" }, new Date("2026-12-14T15:10:00Z"))).toBe(false);
-    expect(isDueNow({ frequency: "Manual only", startTime: "02:00" }, new Date("2026-12-13T15:10:00Z"))).toBe(false);
-  });
-  it("once-a-day trigger: Daily every day, Weekly on Sydney Mondays, Manual only never", () => {
-    const monday = new Date("2026-12-13T15:00:00Z"); // Monday 02:00 in Sydney
-    const tuesday = new Date("2026-12-14T15:00:00Z");
-    expect(isDueToday({ frequency: "Daily", startTime: "02:00" }, tuesday)).toBe(true);
-    expect(isDueToday({ frequency: "Weekly", startTime: "02:00" }, monday)).toBe(true);
-    expect(isDueToday({ frequency: "Weekly", startTime: "02:00" }, tuesday)).toBe(false);
-    expect(isDueToday({ frequency: "Manual only", startTime: "02:00" }, monday)).toBe(false);
+describe("Cloud Scheduler cron from the admin's crawl settings", () => {
+  it("Daily at any minute, Weekly on Mondays, Manual only: no schedule", () => {
+    expect(schedulerCron({ frequency: "Daily", startTime: "02:00" })).toBe("0 2 * * *");
+    expect(schedulerCron({ frequency: "Daily", startTime: "23:47" })).toBe("47 23 * * *");
+    expect(schedulerCron({ frequency: "Weekly", startTime: "03:15" })).toBe("15 3 * * 1");
+    expect(schedulerCron({ frequency: "Manual only", startTime: "02:00" })).toBe(null);
   });
 });

@@ -4,17 +4,17 @@ An AI assistant for [australiafreelancemarket.com.au](https://www.australiafreel
 
 It has three parts:
 
-- **Chat widget.** One `<script>` tag adds a floating chat icon to every page, and an optional search bar on the home page.
+- **Chat widget.** One `<script>` tag adds a floating "AI Assistant" button to every page, and an optional search bar on the home page.
 - **Admin panel.** Conversations, analytics, feedback, the knowledge base and crawl schedule, and the prompt, model, cost and widget settings.
-- **API server.** It reads the website politely (robots.txt, 1 s between requests), stores the text and vectors in Supabase (pgvector), and answers with OpenAI `gpt-4o-mini`.
+- **API server.** It reads the website politely (robots.txt, 1 s between requests), stores the text and vectors in Supabase (pgvector), and answers with `gpt-4o-mini` through the client's OpenRouter account (search vectors too).
 
 ## Live
 
 | | |
 |---|---|
-| API and `widget.js` | https://freelance-market-api.vercel.app (health: `/health`) |
-| Admin panel | https://freelance-market-admin-lac.vercel.app |
-| Demo page with the chat | https://freelance-market-chat-widget.vercel.app |
+| API and `widget.js` | https://fmrc-api-821979363350.asia-northeast1.run.app (health: `/health`); Google Cloud Run, project `fm-chatbot-517502`, Tokyo |
+| Admin panel | https://fmrc-api-821979363350.asia-northeast1.run.app/admin/ (old address, same data: https://freelance-market-admin-lac.vercel.app) |
+| Demo page with the chat | https://fmrc-api-821979363350.asia-northeast1.run.app/demo/ (old address: https://freelance-market-chat-widget.vercel.app) |
 
 Hosting, redeploys and settings: [docs/DEPLOY.md](docs/DEPLOY.md). Adding the widget to the Joomla site: [docs/EMBED.md](docs/EMBED.md).
 
@@ -34,7 +34,7 @@ Also see [DECISIONS.md](DECISIONS.md) for why things are the way they are, and [
 ## Requirements
 
 - Node.js 20 or newer (developed on Node 24)
-- Access to the Supabase project (the pooler connection string), and an OpenAI API key
+- Access to the Supabase project (the pooler connection string), and an OpenRouter API key (or an OpenAI key: any OpenAI-compatible provider works)
 
 ## Start (local development)
 
@@ -83,7 +83,7 @@ For local development, `CORS_ORIGINS` in `server/.env` must include `http://loca
 ## Embedding on the website
 
 ```html
-<script src="https://freelance-market-api.vercel.app/widget.js" data-market="au" async></script>
+<script src="https://fmrc-api-821979363350.asia-northeast1.run.app/widget.js" data-market="au" async></script>
 <div id="afm-search"></div>   <!-- optional: the search bar, where it should appear -->
 ```
 Step by step for Joomla 4: [docs/EMBED.md](docs/EMBED.md).

@@ -114,8 +114,10 @@ export async function runTool(name, args, ctx) {
 }
 
 async function embedOne(text, ctx) {
-  const { vectors, tokens } = await embedTexts([String(text).slice(0, 2000)]);
+  const { vectors, tokens, cost } = await embedTexts([String(text).slice(0, 2000)]);
   ctx.usage.embedTokens += tokens;
+  /* The provider's bill (OpenRouter) while every call has one; null switches to the price table. */
+  ctx.usage.embedCost = typeof cost === "number" && ctx.usage.embedCost !== null ? (ctx.usage.embedCost ?? 0) + cost : null;
   return vectors[0];
 }
 
@@ -124,7 +126,7 @@ async function searchKnowledge(args, ctx) {
   if (!q) return { error: "query is empty" };
   const types = Array.isArray(args.types) ? args.types.filter((t) => PAGE_TYPES.includes(t)) : [];
   const vec = await embedOne(q, ctx);
-  const { rows } = await query("select * from fmrc_hybrid_search($1::extensions.vector, $2, $3, $4, $5)", [
+  const { rows } = await query("select * from fmrc_search_chunks($1, $2, $3, $4, $5)", [
     toVector(vec), textQuery(q), ctx.marketId, 16, types.length ? types : null,
   ]);
   /* One entry per page, best chunks first. */
@@ -331,13 +333,15 @@ async function findFreelancers(marketId, vec, keywords, { categories, places, ma
   const vecParam = `$${params.length - 1}`;
   const tsParam = `$${params.length}`;
   const { rows } = await query(
-    `with matches as (
+    `with sims as (select * from fmrc_profile_similarity(${vecParam}, $1)),
+     matches as (
        select p.*, d.url,
-              coalesce(max(1 - (c.embedding <=> ${vecParam}::extensions.vector)), 0) as similarity,
+              coalesce(max(s.similarity), 0) as similarity,
               coalesce(max(ts_rank_cd(c.fts, case when ${tsParam} = '' then null else to_tsquery('english', ${tsParam}) end)), 0) as text_rank
        from fmrc_profiles p
        join fmrc_documents d on d.id = p.document_id and d.status in ('synced', 'changed')
        left join fmrc_chunks c on c.document_id = d.id
+       left join sims s on s.document_id = p.document_id
        where ${where.join(" and ")}
        group by p.document_id, d.url
      )

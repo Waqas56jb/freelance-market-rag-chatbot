@@ -40,7 +40,7 @@ export default function CrawlSettings() {
   async function runNow() {
     try {
       await api.startCrawl();
-      showToast("Crawl started. This takes about 10 minutes.");
+      showToast("Crawl started. This takes about 15 minutes.");
     } catch {
       /* already reported */
     }
@@ -53,10 +53,18 @@ export default function CrawlSettings() {
           <CardTitle title="Schedule" hint="How often the website is read again for new and changed pages." />
           <RadioGroup label="Frequency" name="freq" options={settings.frequencies} value={settings.frequency} onChange={(frequency) => change({ frequency })} />
           <label className="field">
-            <span>Start time <span className="hint">Sydney time</span></span>
-            <select className="select" value={settings.startTime} onChange={(e) => change({ startTime: e.target.value })}>
-              {settings.startTimes.map((t) => <option key={t}>{t}</option>)}
-            </select>
+            <span>Start time <span className="hint">Sydney time, any minute; quiet night hours are best</span></span>
+            <input
+              className="input"
+              type="time"
+              step="60"
+              list="crawl-start-times"
+              value={settings.startTime}
+              onChange={(e) => e.target.value && change({ startTime: e.target.value })}
+            />
+            <datalist id="crawl-start-times">
+              {settings.startTimes.map((t) => <option key={t} value={t} />)}
+            </datalist>
           </label>
           <div className="row">
             <button type="button" className="btn" onClick={save}>Save schedule</button>

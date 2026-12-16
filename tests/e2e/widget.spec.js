@@ -41,6 +41,53 @@ test("floating icon opens the chat card and closes it", async ({ page, isMobile 
   await expect.poll(async () => (await widget(page).locator(".afm-launcher").boundingBox()).y).toBeGreaterThan(icon.y);
 });
 
+test("the floating button is the AI sign, not a person: a slim pill on desktop, a round icon on phones, slightly see-through", async ({ page, isMobile }) => {
+  const button = widget(page).locator(".afm-launcher");
+  await expect(button.locator("svg.afm-ai-icon")).toBeVisible();
+  expect(await widget(page).locator(".afm-mascot").count()).toBe(0);
+  const box = await button.boundingBox();
+  const opacity = Number(await button.evaluate((el) => getComputedStyle(el).opacity));
+  expect(opacity).toBeGreaterThanOrEqual(0.85);
+  expect(opacity).toBeLessThan(1);
+  if (isMobile) {
+    await expect(button.locator(".afm-launcher__text")).toBeHidden();
+    expect(Math.round(box.width)).toBe(Math.round(box.height));
+    expect(box.width).toBeLessThanOrEqual(56);
+  } else {
+    await expect(button.locator(".afm-launcher__title")).toHaveText("AI Assistant");
+    await expect(button.locator(".afm-launcher__sub")).toHaveText("How can I help you?");
+    expect(box.height).toBeLessThanOrEqual(56);
+    expect(box.width).toBeLessThanOrEqual(240);
+  }
+});
+
+test("the chat shows the AI sign, the new texts and no \"Online\" line", async ({ page }) => {
+  await widget(page).locator(".afm-launcher").click();
+  await expect(widget(page).locator(".afm-portrait svg.afm-ai-icon")).toBeVisible();
+  await expect(widget(page).locator(".afm-cover__title")).toHaveText("Hi, I'm your AI assistant");
+  expect(await widget(page).locator(".afm-live").count()).toBe(0);
+  await widget(page).locator(".afm-primary").click();
+  await expect(widget(page).locator(".afm-face svg.afm-ai-icon")).toBeVisible();
+  await expect(widget(page).locator(".afm-head__name")).toHaveText("AI assistant");
+  await expect(widget(page).locator(".afm-msg--bot").first()).toContainText("Hi, I'm your AI assistant from Australia Freelance Market! How can I help you today?");
+  expect(await widget(page).locator(".afm-head__status").count()).toBe(0);
+  await expect(widget(page).locator(".afm-legal")).toHaveText("Your questions are used to improve our agent. AI answers can be wrong. Check the linked pages.");
+  expect(await widget(page).locator(".afm-mascot").count()).toBe(0);
+});
+
+test("a click outside the chat card closes it; clicks inside do not", async ({ page, isMobile }) => {
+  test.skip(isMobile, "on phones the card fills the whole screen, so there is no outside");
+  await widget(page).locator(".afm-launcher").click();
+  const card = widget(page).locator(".afm-panel");
+  await expect(card.locator(".afm-cover__title")).toBeVisible();
+  await card.locator(".afm-cover__title").click();
+  await expect(card).toBeVisible();
+  await page.locator("h1").first().click(); /* the page heading, outside the card */
+  await expect(card).toBeHidden();
+  await widget(page).locator(".afm-launcher").click();
+  await expect(card).toBeVisible();
+});
+
 test("the site's own CSS does not reach the widget", async ({ page }) => {
   const border = await widget(page).locator(".afm-launcher").evaluate((el) => getComputedStyle(el).borderStyle);
   expect(border).not.toBe("dashed");
@@ -139,7 +186,7 @@ test("typing dots appear within 300 ms of sending, and the answer streams in wor
   await input.press("Enter");
   await expect(widget(page).locator(".afm-head__status")).toHaveText("Typing");
   await waitForAnswer(page);
-  await expect(widget(page).locator(".afm-head__status")).toHaveText("Online now");
+  await expect(widget(page).locator(".afm-head__status")).toHaveCount(0); /* no "Online now" line once the answer is there */
   const probe = await page.evaluate(() => window.__afmProbe);
   expect(probe.dots, "typing dots shown").toBeGreaterThan(0);
   expect(probe.dots - probe.sent, "ms from Enter to the typing dots").toBeLessThan(300);

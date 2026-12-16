@@ -4,18 +4,23 @@ For the developer who takes this over. Read the [README](../README.md) first, th
 
 ## What runs where
 
-Live since 10 December 2026 (all on Vercel; details in [DEPLOY.md](DEPLOY.md)):
+Since 13 December 2026 everything runs on **Google Cloud Run** in the client's project `fm-chatbot-517502`, Tokyo (details in [DEPLOY.md](DEPLOY.md)):
 
-| Part | URL | Vercel project |
-|---|---|---|
-| API, `widget.js`, fonts | https://freelance-market-api.vercel.app | `freelance-market-api` (folder `server/`, region Tokyo `hnd1`, next to the database) |
-| Admin panel | https://freelance-market-admin-lac.vercel.app | `freelance-market-admin` (folder `admin/`) |
-| Demo page | https://freelance-market-chat-widget.vercel.app | `freelance-market-chat-widget` (folder `client/`) |
+| Part | URL |
+|---|---|
+| API, `widget.js`, fonts, test pages | https://fmrc-api-821979363350.asia-northeast1.run.app |
+| Admin panel | https://fmrc-api-821979363350.asia-northeast1.run.app/admin/ |
+| Demo page | https://fmrc-api-821979363350.asia-northeast1.run.app/demo/ |
+| Crawl | Cloud Run job `fmrc-crawl`, started by Cloud Scheduler `fmrc-crawl-schedule` (time from the admin) or by "Run crawl now" |
+
+The old Vercel addresses still work and show the same data: https://freelance-market-api.vercel.app (now static: `widget.js` talking to Cloud Run, test pages, `/api/*` forwarded), https://freelance-market-admin-lac.vercel.app and https://freelance-market-chat-widget.vercel.app (both built against the Cloud Run API).
+
+The server logs in to the shared database as **`fmrc_app`**, a role that can use `fmrc_` objects only; the owner password and the Supabase service-role key are not used at run time and are not in Google Cloud.
 
 ```
  visitor's browser                                      admin's browser
  ┌───────────────────────────────┐                     ┌──────────────────────┐
- │ australiafreelancemarket…     │                     │ admin/ (React, Vercel)│
+ │ australiafreelancemarket…     │                     │ admin/ (React, /admin)│
  │  <script src=…/widget.js>     │                     └──────────┬───────────┘
  │  Shadow DOM: icon, chat,      │                                │ /api/admin/* (JWT)
  │  search bar                   │                                │
@@ -23,11 +28,11 @@ Live since 10 December 2026 (all on Vercel; details in [DEPLOY.md](DEPLOY.md)):
                 │ /api/chat, /api/feedback, /api/widget-config    │
                 ▼                                                 ▼
           ┌──────────────────────── server/ (Node, Express) ─────────────────┐
-          │ routes → rag/chat.js ──► OpenAI (gpt-4o-mini, embeddings)         │
-          │ cron route → crawler/ ──► www.australiafreelancemarket.com.au     │
+          │ routes → rag/chat.js ──► OpenRouter (gpt-4o-mini, embeddings)     │
+          │ job fmrc-crawl → crawler/ ──► www.australiafreelancemarket.com.au │
           └───────────────────────────────┬──────────────────────────────────┘
                                           ▼
-                       Supabase Postgres (SHARED) – only fmrc_* objects
+             Supabase Postgres (SHARED) – login fmrc_app, only fmrc_* objects
 ```
 
 ## Repository map
@@ -35,13 +40,17 @@ Live since 10 December 2026 (all on Vercel; details in [DEPLOY.md](DEPLOY.md)):
 | Path | What |
 |---|---|
 | `server/src/index.js` | start-up when run as a normal Node server: marks interrupted crawls as failed, listens, starts the in-process scheduler if `ENABLE_SCHEDULER=true` |
-| `server/api/index.js`, `server/vercel.json` | the Vercel entry (the same Express app as one serverless function), headers, the daily cron |
-| `server/src/routes/cron.js` | `/api/cron/crawl`: the daily scheduled crawl and the hand-over between crawl slices (needs `CRON_SECRET`) |
-| `server/src/scheduler.js` | crawl schedule rules (`isDueToday`, `isDueNow`) and the node-cron scheduler for a normal server |
+| `Dockerfile`, `cloudbuild.yaml`, `.gcloudignore` | the Cloud Run image (server + admin at `/admin` + demo at `/demo`), built by Cloud Build as `fmrc-build`; no secrets uploaded |
+| `deploy/cloudrun/env.yaml`, `job-env.yaml` | plain settings of the service and the crawl job (secrets are in Secret Manager) |
+| `deploy/vercel-api/` | the old Vercel API address as static files (`build.sh` builds a `widget.js` that talks to Cloud Run) |
+| `server/scripts/crawl-job.js` | entry of the Cloud Run job: one full crawl, then exit |
+| `server/src/lib/gcp.js` | starts the crawl job, and keeps the Cloud Scheduler job in step with the admin's crawl settings (metadata-server credentials) |
+| `server/scripts/app-role.js`, `server/scripts/owner-db.js` | create the `fmrc_app` login; the owner connection, for migrations only (owner's machine) |
+| `server/src/scheduler.js` | "next run" label and the node-cron scheduler for a local server (`ENABLE_SCHEDULER=true`) |
 | `server/src/app.js` | Express app: helmet, CORS, body limit, static files, routes, errors |
 | `server/src/config.js` | reads and checks `server/.env` (zod); the only place env vars are read |
 | `server/src/db.js` | pg pool (pooler URL), `query()` |
-| `server/src/llm.js` | OpenAI clients for chat (`LLM_*`) and embeddings (`EMBEDDING_*`) |
+| `server/src/llm.js` | OpenAI-compatible clients for chat (`LLM_*`) and embeddings (`EMBEDDING_*`), both on OpenRouter; `isProviderRefusal` |
 | `server/src/settings.js` | default settings, `getSetting`/`saveSetting`, markets |
 | `server/src/routes/public.js` | `/health`, `/api/widget-config`, `/api/chat`, `/api/chat/stream` (SSE), `/api/chat/history`, `/api/feedback` |
 | `server/src/routes/admin/*` | sign-in, reports, knowledge and crawl, prompt, model and widget |
@@ -115,9 +124,9 @@ To debug, set `RAG_DEBUG=1`: the raw model output and the tool calls are printed
 - `runCrawl()`: reads robots.txt, then works through a queue of links starting from the home page and the start URL, staying on the host, following the include/skip rules, waiting `CRAWL_DELAY_MS` (≥1 s) between requests.
 - Pages with an unchanged hash are skipped; changed ones are re-chunked and re-embedded. Pages no longer found, or no longer allowed, become `removed` and lose their chunks.
 - One crawl at a time per market, enforced by the database (a unique index on running runs), so it holds across server instances. A run with no heartbeat for 10 minutes is marked failed.
-- **Slices.** On Vercel a function may run 300 s at most. `crawlStep()` crawls for about 220 s (`SLICE_MS`), saves the queue in `fmrc_crawl_runs.state`, and calls `/api/cron/crawl?continue=<run id>` with `CRON_SECRET`, which continues in a fresh function. On a normal server `SLICE_MS` is unlimited and a crawl runs in one go.
-- **Schedule.** Vercel Cron calls `/api/cron/crawl?mode=daily` at 15:00 UTC; the route checks the admin's Daily / Weekly / Manual only setting. On a normal server with `ENABLE_SCHEDULER=true`, node-cron checks every hour and uses the start time too.
-- The crawl now also reads news, testimonial, document and info pages, so a full crawl reads about 820 pages: about 16 minutes in 5 slices on Vercel (measured on production, December 2026), and costs about $0.004 when everything changes and nothing when nothing changed. Duplicate texts under another URL are skipped.
+- **In one go.** On Cloud Run a crawl is the job `fmrc-crawl` (`scripts/crawl-job.js`): full CPU, up to 1 hour, billed only while it runs. The 5-minute Vercel slices are gone (`runCrawl` can still pause and resume with `timeBudgetMs`/`resumeRunId`, used by a test only).
+- **Schedule.** Cloud Scheduler job `fmrc-crawl-schedule` starts the crawl job. Saving **Crawl settings** in the admin updates it (`syncCrawlSchedule` in `lib/gcp.js`): Daily → `MM HH * * *`, Weekly → Mondays, in the admin's time zone (Australia/Sydney); "Manual only" pauses it. Any minute can be chosen. Locally, with `ENABLE_SCHEDULER=true`, node-cron does the same.
+- The crawl now also reads news, testimonial, document and info pages, so a full crawl reads about 820–850 pages (about 15–17 minutes with the 1.1 s gap), and costs about $0.004 when everything changes and nothing when nothing changed. Duplicate texts under another URL are skipped.
 - **One address per page.** `normalizeUrl` gives the same result when applied again (`&` is always `%26`; `%2C` becomes `,`; no `%2526`). Newsletter articles are linked by the site in two forms, `/nl/166→Title` and `/nl/166&Title:`; both are stored as the `→` form. At the end of a crawl, an older copy under another spelling of a page it read (also a newsletter title cut at `&`) is removed, and so are pages with no text of their own.
 - **Newsletter footer lines** ("If you have suggestions or want to subscribe…", "This article was published in … News NN") are not stored. Sub-pages that contain only the footer are therefore empty and are not stored; the "About Australia Freelance Market" footer page is stored once.
 - `tests/db/crawl.test.js` runs the crawler in slices against a small local site with these cases, then a second time (which must change nothing).
@@ -135,29 +144,44 @@ To debug, set `RAG_DEBUG=1`: the raw model output and the tool calls are printed
 | Add a market (Phase 2) | insert a row in `fmrc_markets` with its code and base URL (settings fall back to the defaults until saved in the admin). `runCrawl` and `startScheduler` take a market code, but `index.js` and `scripts/crawl.js` call them for `au` only: add calls for the new code. Then embed the widget with `data-market="xx"` |
 | Check answer quality after changes | `cd server && npm run eval` → `tests/reports/chat-eval.md` |
 
-## Switching the AI to OpenRouter (pay per use on the client's own account)
+## The AI runs on the client's OpenRouter account
 
-The chat connects to any OpenAI-compatible provider. The switch is **three settings, no code change**: `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`. An automated test (`server/tests/api/openrouter.test.js`) runs the chat against a mock server in OpenRouter's format (`…/api/v1`, an `sk-or-v1-…` key, the model `openai/gpt-4o-mini`) and checks that the model id and key reach the provider, the search tool runs, and tokens and cost are saved.
+Since 12 December 2026 (UTC), the chat model **and** the search vectors go through the client's **OpenRouter** account (pay per use). No OpenAI key is used any more, and none is stored in Google Cloud.
 
-1. **OpenRouter account.** Sign up at https://openrouter.ai, add credits (pay as you go, no subscription), then **Keys → Create key**. Optional: give the key a credit limit.
-2. **Set the three values** in Vercel: project **freelance-market-api → Settings → Environment Variables** (Production). Replace:
+| Setting (Cloud Run service and crawl job) | Value | Where |
+|---|---|---|
+| `LLM_BASE_URL`, `EMBEDDING_BASE_URL` | `https://openrouter.ai/api/v1` | `deploy/cloudrun/env.yaml`, `job-env.yaml` |
+| `LLM_MODEL` | `openai/gpt-4o-mini` | same |
+| `EMBEDDING_MODEL` | `openai/text-embedding-3-small` | same |
+| `LLM_API_KEY`, `EMBEDDING_API_KEY` | the OpenRouter key | secret `fmrc-openrouter-key` (both names read the same secret) |
 
-   | Name | Value |
-   |---|---|
-   | `LLM_BASE_URL` | `https://openrouter.ai/api/v1` |
-   | `LLM_API_KEY` | the OpenRouter key (`sk-or-v1-…`), marked *Sensitive* |
-   | `LLM_MODEL` | `openai/gpt-4o-mini` |
+For local runs, the same lines are in `server/.env` (the key is also kept there as `OPENROUTER_API_KEY`).
 
-   For local runs, the same three lines in `server/.env`.
-3. **Keep `OPENAI_API_KEY`.** It is still used for the search vectors (`text-embedding-3-small`): every stored page was turned into vectors with that model, and questions must use the same one. This costs a few cents a month. (Moving the vectors to OpenRouter too would mean `EMBEDDING_BASE_URL`, `EMBEDDING_API_KEY` and `EMBEDDING_MODEL=openai/text-embedding-3-small`; this was **not tested**.)
-4. **Redeploy** so the new values are used: `cd server && npx vercel deploy --prod --yes` (or *Redeploy* in the Vercel dashboard).
-5. **Check.** Admin → **Model & cost**: the card says *OpenRouter* and *Connected*, the key shows as `sk-…` with its last 4 characters. Ask a question in the widget; in **Conversations** the reply shows the model `openai/gpt-4o-mini`. In OpenRouter's **Activity** page the same call appears. Optionally run `EVAL_API=https://freelance-market-api.vercel.app node scripts/chat-eval.js` (about 100 questions, a few cents).
-6. **Back to OpenAI:** `LLM_BASE_URL=https://api.openai.com/v1`, `LLM_API_KEY=` the OpenAI key, `LLM_MODEL=gpt-4o-mini`, redeploy.
+**The search vectors did not have to be rebuilt.** OpenRouter's `openai/text-embedding-3-small` is OpenAI's model: for 10 test questions the vectors from OpenAI and from OpenRouter were identical (cosine similarity 1.000000), and the search gave the same 16 results in the same order. 5 stored chunks re-embedded through OpenRouter found themselves first with similarity 1.0 (`tests/reports/openrouter-embedding-compat.json`). **Never change the embedding model** without re-embedding every page: the stored vectors only match `text-embedding-3-small`.
 
-How it behaves on OpenRouter:
-- **Model choice.** The model picked in the admin (**Model & cost → Answer model**, e.g. `gpt-4.1-mini`) is sent as `openai/gpt-4.1-mini`; the page shows "Sent to OpenRouter as …". If `LLM_MODEL` names a model that is not in the admin's price list (e.g. `anthropic/claude-3.5-haiku`), that model is used as written and the admin choice is ignored. The chat needs **tool calls and JSON-schema replies**: OpenAI models support both; test any other model with the evaluation before using it live.
-- **Cost.** OpenRouter returns what it billed for each call (`usage.cost`); that amount is saved per message and counts against the monthly budget in the admin. Providers that do not send it (OpenAI) are priced from the `model_prices` table.
-- **Tokens** are saved per message as before (prompt and completion, all rounds of a reply added up).
+**The key's spending limit.** The client's key has a limit of **$1 per day** (it resets at 00:00 UTC, 10–11 am in Sydney). On real traffic that is roughly 1,000 conversations a day. When the limit or the account's credit is used up, OpenRouter refuses the calls (402 or 403). Then:
+- the visitor sees the short-break message ("The assistant is taking a short break. Please try again later, or contact our team by e-mail or phone."), never an error, and the message is saved with the result **Limited**;
+- every admin page shows a red banner: "OpenRouter refused the last AI request: the key's daily spending limit or the account's credit is used up", with the time. It goes away by itself after the next answer that works;
+- to fix it: raise the key's limit (openrouter.ai → Settings → API Keys) or add credit (Credits). A short rate limit (429) or a server error is not treated as used-up credit.
+
+Code: `isProviderRefusal` in `server/src/llm.js`, the `refused` step in `server/src/rag/chat.js`, the `provider_status` setting (`providerStatus` in `server/src/routes/admin/shared.js`), the banner in `admin/src/layout/BudgetBanner.jsx`. Test: `server/tests/api/openrouter.test.js` (a mock server refuses with 402 and 403).
+
+**Cost per message** is OpenRouter's own bill: `usage.cost` of every chat round **and** of the search embeddings, added up. It includes OpenRouter's discount for repeated prompt text, so it is a little below the list price. It counts against the monthly budget and shows in **Model & cost** (cost this month, per conversation, per day, and "Use by model": `openai/gpt-4o-mini`). Messages from before the switch show as `gpt-4o-mini`. If a provider does not send its bill, the `model_prices` table is used. Tokens are saved per message as before.
+
+**Model choice.** The model picked in the admin (**Model & cost → Answer model**, e.g. `gpt-4.1-mini`) is sent as `openai/gpt-4.1-mini`; the page shows "Sent to OpenRouter as …". If `LLM_MODEL` names a model that is not in the admin's price list (e.g. `anthropic/claude-3.5-haiku`), that model is used as written and the admin choice is ignored. The chat needs **tool calls and JSON-schema replies**: OpenAI models support both; run the evaluation before using any other model live.
+
+**A new OpenRouter key:**
+
+```bash
+printf '%s' "sk-or-v1-…" | gcloud secrets versions add fmrc-openrouter-key --data-file=-
+gcloud run services update fmrc-api --region asia-northeast1 --update-secrets LLM_API_KEY=fmrc-openrouter-key:latest,EMBEDDING_API_KEY=fmrc-openrouter-key:latest
+gcloud run jobs update fmrc-crawl --region asia-northeast1 --update-secrets LLM_API_KEY=fmrc-openrouter-key:latest,EMBEDDING_API_KEY=fmrc-openrouter-key:latest
+gcloud secrets versions list fmrc-openrouter-key   # then: gcloud secrets versions destroy <old number> --secret fmrc-openrouter-key
+```
+
+**Back to OpenAI directly** (not expected): create a secret with an OpenAI key, set `LLM_BASE_URL`/`EMBEDDING_BASE_URL` to `https://api.openai.com/v1`, `LLM_MODEL=gpt-4o-mini`, `EMBEDDING_MODEL=text-embedding-3-small` in both env files, point `LLM_API_KEY` and `EMBEDDING_API_KEY` at the new secret, and update the service and the job. The stored vectors stay valid.
+
+**Rolling back to a revision from before the switch** (`fmrc-api-00003` or older) no longer works: those revisions read the deleted secret `fmrc-openai-key`.
 
 ## Tests
 
@@ -165,15 +189,16 @@ How it behaves on OpenRouter:
 |---|---|---|
 | Unit, DB and API | `cd server && npm test` | uses the real database; API tests seed the `test` market and remove it |
 | Chat evaluation | `cd server && npm run eval` | about 100 questions, about 40 minutes in-process (the conversation cases wait between messages), well under $0.10. `EVAL_API=https://…` sends every question through the deployed streaming API and measures time to first token; `EVAL_NAME=…` sets the report name |
-| E2E with video | `cd tests && npx playwright test` | starts the server and the admin preview if they are not running; needs `cd admin && npm run build` first. Against production: set `E2E_API` and `E2E_ADMIN` (videos go to `tests/reports/videos-production/`) |
+| E2E with video | `cd tests && npx playwright test` | starts the server and the admin preview if they are not running; needs `cd admin && npm run build` first. Against production: `E2E_API=https://fmrc-api-821979363350.asia-northeast1.run.app E2E_ADMIN=https://fmrc-api-821979363350.asia-northeast1.run.app/admin` (videos go to `tests/reports/videos-production/`) |
 | Performance | `cd tests && npm run perf` | `API_URL=…` to measure another server |
 | Leftover test data | `cd server && npm run cleanup:test` | removes the `test` market and every `is_test` row |
 
 ## Secrets
 
-- All secrets are only in `server/.env` (git-ignored) or in the host's settings. The frontends contain none.
-- Vercel holds the server's variables (marked sensitive). The admin e-mail and password and the service-role key are **not** on Vercel; they are used only by `npm run migrate` on your machine.
-- The keys first given during development were pasted into a chat. **Rotate them**: the OpenAI key, the Supabase service-role key, the database password, the JWT secret and the admin password. Then update `server/.env`, the Vercel variables (DEPLOY.md), redeploy, and run `npm run migrate` for the new admin password.
+- All secrets are only in `server/.env` (git-ignored) and, for the running server, in Google Secret Manager: `fmrc-db-url` (the `fmrc_app` login), `fmrc-openrouter-key` (the client's OpenRouter key, for chat and search vectors), `fmrc-jwt-secret`. Nothing else. The frontends and the image contain none.
+- **Never in Google Cloud:** the database owner password (`SUPABASE_DB_URL`), the Supabase service-role key and the admin login. The client owns the project and can read its secrets; the database is shared with other projects. Migrations and `scripts/app-role.js` use the owner connection from your machine only.
+- The old Vercel API project no longer runs server code, but its settings may still hold the old variables (including `SUPABASE_DB_URL`) until they are removed: `cd deploy/vercel-api && npx vercel env rm SUPABASE_DB_URL production` (and `OPENAI_API_KEY`, `LLM_API_KEY`, `JWT_SECRET`, `CRON_SECRET`).
+- The keys first given during development were pasted into a chat. **Rotate them**: the OpenAI key (no longer used by the chatbot: it can simply be deleted in the OpenAI account), the Supabase service-role key, the database password, the JWT secret and the admin password. Then update `server/.env`, the secrets in Secret Manager (DEPLOY.md, "A secret"), and run `npm run migrate` for the new admin password.
 
 ## Known issues and ideas
 

@@ -1,0 +1,23 @@
+# Files NOT uploaded to Cloud Build (and not in the image). Secrets never leave this machine.
+.gcloudignore
+.git
+.gitignore
+.env
+.env.*
+*.pem
+*.key
+node_modules/
+dist/
+.vercel/
+tests/
+docs/
+deploy/
+server/data/
+server/static/
+server/tests/
+server/migrations/
+server/scripts/*
+!server/scripts/crawl-job.js
+*.md
+*.webm
+*.png

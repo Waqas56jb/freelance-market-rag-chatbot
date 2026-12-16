@@ -1,0 +1,73 @@
+
+Running 63 tests using 1 worker
+
+  ok  1 [desktop] › e2e\admin.spec.js:35:3 › sign-in › wrong password is rejected, the right one signs in, logout signs out (20.4s)
+  ok  2 [desktop] › e2e\admin.spec.js:55:3 › every page loads real data › all nine pages (11.5s)
+  ok  3 [desktop] › e2e\admin.spec.js:71:3 › admin tasks › conversations: search, filters, drawer and CSV export (9.3s)
+  ok  4 [desktop] › e2e\admin.spec.js:97:3 › admin tasks › feedback: mark a not-helpful answer as reviewed (8.5s)
+  ok  5 [desktop] › e2e\admin.spec.js:111:3 › admin tasks › knowledge base: add a page, re-sync, exclude and include (22.1s)
+  ok  6 [desktop] › e2e\admin.spec.js:136:3 › admin tasks › crawl settings: change and save the schedule (16.6s)
+  ok  7 [desktop] › e2e\admin.spec.js:155:3 › admin tasks › prompt: an edited text shows up in the next chat answer (11.7s)
+  ok  8 [desktop] › e2e\admin.spec.js:182:3 › admin tasks › model settings: change and save (6.7s)
+  ok  9 [desktop] › e2e\admin.spec.js:206:3 › admin tasks › budget: a warning banner shows on every page from 80% of the budget (6.0s)
+  ok 10 [desktop] › e2e\admin.spec.js:232:3 › admin tasks › widget settings: new text, colour and search field text show in the widget (9.2s)
+[desktop] 180: field 180 px, "Ask our AI assistant" (127 of 133 px), text 13px | 220: field 220 px, "Ask our AI assistant" (127 of 173 px), text 13px | 320: field 320 px, "Ask our AI assistant" (137 of 265 px), text 14px | 768: field 768 px, "Ask our AI assistant or search for a freelancer" (317 of 713 px), text 14px | 1200: field 1200 px, "Ask our AI assistant or search for a freelancer" (317 of 1145 px), text 14px | full: field 1200 px, "Ask our AI assistant or search for a freelancer" (317 of 1145 px), text 14px
+  ok 11 [desktop] › e2e\search-field.spec.js:61:3 › AI search field › fits field widths 180, 220, 320, 768 and 1200 px: no overflow, placeholder readable, button visible (6.3s)
+  ok 12 [desktop] › e2e\search-field.spec.js:81:3 › AI search field › replaces the search field in the 'Find a freelancer' box and looks like the site's field, despite hostile site CSS (1.9s)
+  ok 13 [desktop] › e2e\search-field.spec.js:109:3 › AI search field › a question typed in the field opens the chat and gets an answer with a source (7.5s)
+  ok 14 [desktop] › e2e\search-field.spec.js:122:3 › AI search field › a skill only ('copywriter') shows freelancer cards (5.5s)
+  ok 15 [desktop] › e2e\search-field.spec.js:134:3 › AI search field › an empty submit just opens the chat (2.6s)
+  ok 16 [desktop] › e2e\search-field.spec.js:148:3 › AI search field › the floating icon still works and shares the conversation with the field (10.7s)
+  ok 17 [desktop] › e2e\search-field.spec.js:172:3 › AI search field › keyboard only: Tab to the field, type, Enter (7.4s)
+  ok 18 [desktop] › e2e\widget.spec.js:17:1 › floating icon opens the chat card and closes it (2.7s)
+  ok 19 [desktop] › e2e\widget.spec.js:44:1 › the site's own CSS does not reach the widget (1.8s)
+  ok 20 [desktop] › e2e\widget.spec.js:51:1 › popular question works and shows freelancer cards with the right profile URL (8.5s)
+  ok 21 [desktop] › e2e\widget.spec.js:65:1 › typed question gets an answer with a source link, and ratings are saved (8.9s)
+  ok 22 [desktop] › e2e\widget.spec.js:85:1 › inline search bar opens the chat with the question (7.3s)
+  ok 23 [desktop] › e2e\widget.spec.js:93:1 › unknown question shows the fallback with the support contact (4.0s)
+  ok 24 [desktop] › e2e\widget.spec.js:100:1 › script tags in a question are shown as text, never run (6.7s)
+  ok 25 [desktop] › e2e\widget.spec.js:123:1 › typing dots appear within 300 ms of sending, and the answer streams in word by word (6.8s)
+  ok 26 [desktop] › e2e\widget.spec.js:150:1 › a page reload keeps the conversation, and New chat starts a fresh one (8.2s)
+  ok 27 [desktop] › e2e\widget.spec.js:175:1 › a greeting gets a friendly reply, not the fallback (8.2s)
+  ok 28 [desktop] › e2e\widget.spec.js:184:1 › an answer with a numbered and a bullet list streams in and ends exactly as the saved message (10.2s)
+  ok 29 [phone] › e2e\admin.spec.js:35:3 › sign-in › wrong password is rejected, the right one signs in, logout signs out (5.5s)
+  ok 30 [phone] › e2e\admin.spec.js:55:3 › every page loads real data › all nine pages (14.3s)
+  -  31 [phone] › e2e\admin.spec.js:71:3 › admin tasks › conversations: search, filters, drawer and CSV export
+  -  32 [phone] › e2e\admin.spec.js:97:3 › admin tasks › feedback: mark a not-helpful answer as reviewed
+  -  33 [phone] › e2e\admin.spec.js:111:3 › admin tasks › knowledge base: add a page, re-sync, exclude and include
+  -  34 [phone] › e2e\admin.spec.js:136:3 › admin tasks › crawl settings: change and save the schedule
+  -  35 [phone] › e2e\admin.spec.js:155:3 › admin tasks › prompt: an edited text shows up in the next chat answer
+  -  36 [phone] › e2e\admin.spec.js:182:3 › admin tasks › model settings: change and save
+  -  37 [phone] › e2e\admin.spec.js:206:3 › admin tasks › budget: a warning banner shows on every page from 80% of the budget
+  -  38 [phone] › e2e\admin.spec.js:232:3 › admin tasks › widget settings: new text, colour and search field text show in the widget
+[phone] 180: field 180 px, "Ask our AI assistant" (127 of 133 px), text 13px | 220: field 220 px, "Ask our AI assistant" (127 of 173 px), text 13px | 320: field 320 px, "Ask our AI assistant" (157 of 265 px), text 16px | full: field 360 px, "Ask our AI assistant" (157 of 305 px), text 16px
+  ok 39 [phone] › e2e\search-field.spec.js:61:3 › AI search field › fits field widths 180, 220, 320, 768 and 1200 px: no overflow, placeholder readable, button visible (4.6s)
+  ok 40 [phone] › e2e\search-field.spec.js:81:3 › AI search field › replaces the search field in the 'Find a freelancer' box and looks like the site's field, despite hostile site CSS (2.5s)
+  ok 41 [phone] › e2e\search-field.spec.js:109:3 › AI search field › a question typed in the field opens the chat and gets an answer with a source (6.9s)
+  ok 42 [phone] › e2e\search-field.spec.js:122:3 › AI search field › a skill only ('copywriter') shows freelancer cards (6.2s)
+  ok 43 [phone] › e2e\search-field.spec.js:134:3 › AI search field › an empty submit just opens the chat (2.5s)
+  ok 44 [phone] › e2e\search-field.spec.js:148:3 › AI search field › the floating icon still works and shares the conversation with the field (10.9s)
+  ok 45 [phone] › e2e\search-field.spec.js:172:3 › AI search field › keyboard only: Tab to the field, type, Enter (7.2s)
+  ok 46 [phone] › e2e\widget.spec.js:17:1 › floating icon opens the chat card and closes it (3.1s)
+  ok 47 [phone] › e2e\widget.spec.js:44:1 › the site's own CSS does not reach the widget (1.9s)
+  ok 48 [phone] › e2e\widget.spec.js:51:1 › popular question works and shows freelancer cards with the right profile URL (8.5s)
+  ok 49 [phone] › e2e\widget.spec.js:65:1 › typed question gets an answer with a source link, and ratings are saved (8.3s)
+  ok 50 [phone] › e2e\widget.spec.js:85:1 › inline search bar opens the chat with the question (6.5s)
+  ok 51 [phone] › e2e\widget.spec.js:93:1 › unknown question shows the fallback with the support contact (3.7s)
+  ok 52 [phone] › e2e\widget.spec.js:100:1 › script tags in a question are shown as text, never run (6.8s)
+  ok 53 [phone] › e2e\widget.spec.js:123:1 › typing dots appear within 300 ms of sending, and the answer streams in word by word (7.5s)
+  ok 54 [phone] › e2e\widget.spec.js:150:1 › a page reload keeps the conversation, and New chat starts a fresh one (8.4s)
+  ok 55 [phone] › e2e\widget.spec.js:175:1 › a greeting gets a friendly reply, not the fallback (4.6s)
+  ok 56 [phone] › e2e\widget.spec.js:184:1 › an answer with a numbered and a bullet list streams in and ends exactly as the saved message (10.5s)
+[tablet] 180: field 180 px, "Ask our AI assistant" (127 of 133 px), text 13px | 220: field 220 px, "Ask our AI assistant" (127 of 173 px), text 13px | 320: field 320 px, "Ask our AI assistant" (157 of 265 px), text 16px | 768: field 768 px, "Ask our AI assistant or search for a freelancer" (363 of 713 px), text 16px | full: field 790 px, "Ask our AI assistant or search for a freelancer" (363 of 735 px), text 16px
+  ok 57 [tablet] › e2e\search-field.spec.js:61:3 › AI search field › fits field widths 180, 220, 320, 768 and 1200 px: no overflow, placeholder readable, button visible (5.6s)
+  ok 58 [tablet] › e2e\search-field.spec.js:81:3 › AI search field › replaces the search field in the 'Find a freelancer' box and looks like the site's field, despite hostile site CSS (2.5s)
+  ok 59 [tablet] › e2e\search-field.spec.js:109:3 › AI search field › a question typed in the field opens the chat and gets an answer with a source (6.4s)
+  ok 60 [tablet] › e2e\search-field.spec.js:122:3 › AI search field › a skill only ('copywriter') shows freelancer cards (5.8s)
+  ok 61 [tablet] › e2e\search-field.spec.js:134:3 › AI search field › an empty submit just opens the chat (2.4s)
+  ok 62 [tablet] › e2e\search-field.spec.js:148:3 › AI search field › the floating icon still works and shares the conversation with the field (11.3s)
+  ok 63 [tablet] › e2e\search-field.spec.js:172:3 › AI search field › keyboard only: Tab to the field, type, Enter (7.5s)
+E2E teardown: 33 conversations marked as test data
+
+  8 skipped
+  55 passed (7.0m)

@@ -1,32 +1,17 @@
-/* Round portrait of the assistant: the same character as the chat widget, head and shoulders. */
+/* Round sign of the assistant: the same chat bubble with a sparkle as the chat widget (client/src/components/AiIcon.jsx).
+   Used in the sidebar, on the sign-in page and in the widget preview. */
 export default function AssistantPortrait() {
   return (
     <div className="portrait" aria-hidden="true">
-      <svg viewBox="44 34 112 112" xmlns="http://www.w3.org/2000/svg">
-        <path d="M22 204 C22 164 56 148 100 148 C144 148 178 164 178 204 Z" fill="#1B6A96" />
-        <path d="M82 146 L100 178 L118 146 Z" fill="#fff" />
-        <path d="M47 92 C44 36 156 36 153 92 L156 138 C152 152 134 152 132 138 L132 96 L68 96 L68 138 C66 152 48 152 44 138 Z" fill="#2F2420" />
-        <path d="M86 118 h28 v26 c0 12 -28 12 -28 0 Z" fill="#E0A27C" />
-        <ellipse cx="61" cy="94" rx="6" ry="9" fill="#EBB08A" />
-        <ellipse cx="139" cy="94" rx="6" ry="9" fill="#EBB08A" />
-        <path d="M60 86 C60 56 78 44 100 44 C122 44 140 56 140 86 C140 116 122 136 100 136 C78 136 60 116 60 86 Z" fill="#F1BC98" />
-        <path d="M58 88 C52 52 78 36 102 38 C130 38 148 56 142 90 C136 72 124 60 104 58 C90 72 72 76 58 88 Z" fill="#2F2420" />
-        <path d="M71 80 Q80 75 89 79M111 79 Q120 75 129 80" fill="none" stroke="#2F2420" strokeWidth="2.8" strokeLinecap="round" />
-        <ellipse cx="80" cy="92" rx="7.5" ry="6.5" fill="#fff" />
-        <ellipse cx="120" cy="92" rx="7.5" ry="6.5" fill="#fff" />
-        <circle cx="80.5" cy="92.5" r="4.4" fill="#3A2A22" />
-        <circle cx="120.5" cy="92.5" r="4.4" fill="#3A2A22" />
-        <circle cx="82" cy="90.8" r="1.5" fill="#fff" />
-        <circle cx="122" cy="90.8" r="1.5" fill="#fff" />
-        <circle cx="71" cy="106" r="7" fill="#F08F8F" opacity=".32" />
-        <circle cx="129" cy="106" r="7" fill="#F08F8F" opacity=".32" />
-        <path d="M100 95 Q96.5 106 101 108" fill="none" stroke="#D9956E" strokeWidth="2.2" strokeLinecap="round" />
-        <path d="M88 117 Q100 127 112 117" fill="none" stroke="#B4505C" strokeWidth="3.2" strokeLinecap="round" />
-        <path d="M55 92 C50 28 150 28 145 92" fill="none" stroke="#22313A" strokeWidth="5.5" strokeLinecap="round" />
-        <rect x="47" y="82" width="14" height="27" rx="7" fill="#22313A" />
-        <rect x="139" y="82" width="14" height="27" rx="7" fill="#22313A" />
-        <path d="M54 108 Q55 130 80 131" fill="none" stroke="#22313A" strokeWidth="3.4" strokeLinecap="round" />
-        <rect x="78" y="126.5" width="13" height="9" rx="4.5" fill="#22313A" />
+      <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M21 9.5c9.4 0 17 6.2 17 14S30.4 37.5 21 37.5c-2 0-3.9-.3-5.6-.8L7.5 40.5l2.1-6.6C6.1 31.3 4 27.6 4 23.5c0-7.8 7.6-14 17-14Z"
+          fill="var(--pv-main, #1B6A96)"
+        />
+        <circle cx="13.6" cy="23.6" r="2.7" fill="#fff" />
+        <circle cx="21" cy="23.6" r="2.7" fill="#fff" />
+        <circle cx="28.4" cy="23.6" r="2.7" fill="#fff" />
+        <path d="M38.5 1.5c.7 4.2 2.8 6.3 7 7-4.2.7-6.3 2.8-7 7-.7-4.2-2.8-6.3-7-7 4.2-.7 6.3-2.8 7-7Z" fill="#4CC3FF" />
       </svg>
     </div>
   );

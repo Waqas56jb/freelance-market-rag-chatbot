@@ -1,0 +1,26 @@
+
+Running 20 tests using 1 worker
+
+[1/20] [desktop] › e2e\admin.spec.js:35:3 › sign-in › wrong password is rejected, the right one signs in, logout signs out
+[2/20] [desktop] › e2e\admin.spec.js:55:3 › every page loads real data › all nine pages
+[3/20] [desktop] › e2e\admin.spec.js:71:3 › admin tasks › conversations: search, filters, drawer and CSV export
+[4/20] [desktop] › e2e\admin.spec.js:97:3 › admin tasks › feedback: mark a not-helpful answer as reviewed
+[5/20] [desktop] › e2e\admin.spec.js:111:3 › admin tasks › knowledge base: add a page, re-sync, exclude and include
+[6/20] [desktop] › e2e\admin.spec.js:136:3 › admin tasks › crawl settings: change and save the schedule
+[7/20] [desktop] › e2e\admin.spec.js:155:3 › admin tasks › prompt: an edited text shows up in the next chat answer
+[8/20] [desktop] › e2e\admin.spec.js:182:3 › admin tasks › model settings: change and save
+[9/20] [desktop] › e2e\admin.spec.js:206:3 › admin tasks › budget: a warning banner shows on every page from 80% of the budget
+[10/20] [desktop] › e2e\admin.spec.js:232:3 › admin tasks › widget settings: new text, colour and search field text show in the widget
+[11/20] [phone] › e2e\admin.spec.js:35:3 › sign-in › wrong password is rejected, the right one signs in, logout signs out
+[12/20] [phone] › e2e\admin.spec.js:55:3 › every page loads real data › all nine pages
+[13/20] [phone] › e2e\admin.spec.js:71:3 › admin tasks › conversations: search, filters, drawer and CSV export
+[14/20] [phone] › e2e\admin.spec.js:97:3 › admin tasks › feedback: mark a not-helpful answer as reviewed
+[15/20] [phone] › e2e\admin.spec.js:111:3 › admin tasks › knowledge base: add a page, re-sync, exclude and include
+[16/20] [phone] › e2e\admin.spec.js:136:3 › admin tasks › crawl settings: change and save the schedule
+[17/20] [phone] › e2e\admin.spec.js:155:3 › admin tasks › prompt: an edited text shows up in the next chat answer
+[18/20] [phone] › e2e\admin.spec.js:182:3 › admin tasks › model settings: change and save
+[19/20] [phone] › e2e\admin.spec.js:206:3 › admin tasks › budget: a warning banner shows on every page from 80% of the budget
+[20/20] [phone] › e2e\admin.spec.js:232:3 › admin tasks › widget settings: new text, colour and search field text show in the widget
+E2E teardown: 3 conversations marked as test data
+  8 skipped
+  12 passed (1.8m)

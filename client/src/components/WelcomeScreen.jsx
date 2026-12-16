@@ -1,5 +1,5 @@
 import config from "../config";
-import AssistantCharacter from "./AssistantCharacter";
+import AiIcon from "./AiIcon";
 import Icon from "./Icon";
 
 /* Cover page. onStart(question?) opens the chat; a tapped question is asked after the greeting. */
@@ -14,10 +14,9 @@ export default function WelcomeScreen({ onStart }) {
             {config.logo && <img className="afm-brand__logo" src={config.logo} alt="" />}
             {config.brandName}
           </span>
-          <span className="afm-live">{labels.online}</span>
         </div>
         <div className="afm-portrait" aria-hidden="true">
-          <AssistantCharacter variant="portrait" />
+          <AiIcon tone="dark" />
         </div>
         <h1 className="afm-cover__title">{config.coverHeading}</h1>
         <p className="afm-cover__text">{config.coverText}</p>

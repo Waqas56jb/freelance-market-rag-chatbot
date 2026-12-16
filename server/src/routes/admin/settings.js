@@ -9,7 +9,7 @@ import { HttpError, handle } from "../../middleware/errors.js";
 import { MAX_MESSAGE } from "../public.js";
 import { answerQuestion, monthSpendUsd } from "../../rag/chat.js";
 import { DEFAULT_SETTINGS, getSetting, saveSetting } from "../../settings.js";
-import { budgetStatus, live } from "./shared.js";
+import { budgetStatus, live, providerStatus } from "./shared.js";
 import { providerName } from "./reports.js";
 
 const TONES = ["Friendly and plain", "Professional", "Short and direct"];
@@ -180,6 +180,7 @@ export function settingsRoutes() {
       daily: { labels: days.map((x) => x.label), values: days.map((x) => Number((byDay[x.key] ?? 0).toFixed(4))) },
       usage: byModel.rows.map((u) => ({ model: u.model, conversations: u.conversations, tokens: fmtTokens(u.tokens), cost: fmtUsd(u.usd) })),
       budget: await budgetStatus(id),
+      provider: await providerStatus(id),
     });
   }));
 

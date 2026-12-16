@@ -1,49 +1,14 @@
 <claude-code-hint v="1" type="plugin" value="vercel@claude-plugins-official" />
 Vercel CLI 58.11.0 (Node.js 24.19.0)
 Deploying freelance-market-chat-widget
-Uploading [--------------------] (0.0B/78KB)
-Uploading [========------------] (31.9KB/78KB)
-Uploading [=============-------] (51.0KB/78KB)
-Uploading [===============-----] (58.8KB/78KB)
-Uploading [====================] (78.0KB/78KB)
-  Inspect         https://vercel.com/us-4e8d/freelance-market-chat-widget/CmvXqGUGtAkRZ7p2MvedCtyjQv7d
-  Production      https://freelance-market-chat-widget-csym425e7-us-4e8d.vercel.app
-Building…
-Building…
-Running build in Washington, D.C., USA (East) – iad1
-Build machine configuration: 2 cores, 8 GB
-Retrieving list of deployment files...
-Downloading 28 deployment files...
-Restored build cache from previous deployment (6F9vMEyyA78cKxVpHFZzy3FSLrXE)
-Running "vercel build"
-Vercel CLI 68.9.0
-Installing dependencies...
-[2K[1A[2K[G  Production      https://freelance-market-chat-widget-csym425e7-us-4e8d.vercel.app
-Completing…
-▲ Aliased         https://freelance-market-chat-widget.vercel.app
 {
-  "status": "ok",
-  "deployment": {
-    "id": "dpl_CmvXqGUGtAkRZ7p2MvedCtyjQv7d",
-    "url": "https://freelance-market-chat-widget-csym425e7-us-4e8d.vercel.app",
-    "inspectorUrl": "https://vercel.com/us-4e8d/freelance-market-chat-widget/CmvXqGUGtAkRZ7p2MvedCtyjQv7d",
-    "readyState": "READY",
-    "target": "production",
-    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_CmvXqGUGtAkRZ7p2MvedCtyjQv7d"
-  },
-  "message": "Deployment freelance-market-chat-widget-csym425e7-us-4e8d.vercel.app ready.",
+  "status": "error",
+  "reason": "deploy_failed",
+  "message": "Not authorized",
   "next": [
     {
-      "command": "vercel curl https://freelance-market-chat-widget-csym425e7-us-4e8d.vercel.app",
-      "when": "Verify deployment, including when Deployment Protection is enabled"
-    },
-    {
-      "command": "vercel inspect freelance-market-chat-widget-csym425e7-us-4e8d.vercel.app --scope us-4e8d",
-      "when": "Inspect deployment"
-    },
-    {
-      "command": "vercel deploy --prod --scope us-4e8d",
-      "when": "Promote to production"
+      "command": "vercel deploy",
+      "when": "retry deploy"
     }
   ]
 }

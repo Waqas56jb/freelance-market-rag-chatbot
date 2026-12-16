@@ -274,15 +274,9 @@ describe("admin sign-in", () => {
   });
 });
 
-describe("scheduled crawl route (Vercel Cron)", () => {
-  it("refuses requests without the cron secret", async () => {
-    expect((await request(app).get("/api/cron/crawl")).status).toBe(401);
-    expect((await request(app).get("/api/cron/crawl").set("Authorization", "Bearer wrong-secret-wrong-secret-xx")).status).toBe(401);
-    expect((await request(app).get("/api/cron/crawl?continue=1")).status).toBe(401);
-  });
-  it("validates the run id of a continuation", async () => {
-    const auth = { Authorization: `Bearer ${config.CRON_SECRET}` };
-    expect((await request(app).get("/api/cron/crawl?continue=abc").set(auth)).status).toBe(400);
+describe("no Vercel cron route any more (Cloud Scheduler starts the crawl job)", () => {
+  it("/api/cron/crawl is gone", async () => {
+    expect((await request(app).get("/api/cron/crawl")).status).toBe(404);
   });
 });
 
