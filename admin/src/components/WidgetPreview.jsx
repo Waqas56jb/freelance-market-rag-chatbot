@@ -1,22 +1,23 @@
 import AssistantPortrait from "./AssistantPortrait";
 
-/* Small copy of the widget's cover page. Updates as the settings change. */
+/* Small copy of what a visitor sees when the chat opens (it opens straight in the chat, no cover page):
+   the header, the greeting and the popular questions as buttons. Updates as the settings change. */
 export default function WidgetPreview({ settings }) {
   const colors = { "--pv-head": settings.headerColor, "--pv-main": settings.buttonColor };
 
   return (
     <div className="preview" style={colors}>
-      <div className="preview__cover">
+      <div className="preview__head">
         <AssistantPortrait />
-        <h3>{settings.coverHeading}</h3>
-        <p>{settings.coverText}</p>
+        <strong>{settings.assistantName}</strong>
       </div>
-      <div className="preview__sheet">
+      <div className="preview__log">
+        <div className="preview__msg">{settings.greeting}</div>
         {settings.popularQuestions.map((q, i) => (
-          <div className="preview__q" key={i}>{q}</div>
+          <div className="preview__chip" key={i}>{q}</div>
         ))}
-        <div className="preview__btn">Start chatting</div>
       </div>
+      <div className="preview__input">Write your question</div>
     </div>
   );
 }

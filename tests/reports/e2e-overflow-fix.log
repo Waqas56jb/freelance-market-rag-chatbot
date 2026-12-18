@@ -1,0 +1,73 @@
+
+Running 28 tests using 1 worker
+
+  ok  1 [desktop] › e2e\widget.spec.js:17:1 › floating icon opens the chat card and closes it (5.6s)
+  ok  2 [desktop] › e2e\widget.spec.js:48:1 › the floating button is the AI sign, not a person: a slim pill on desktop, a round icon on phones, see-through (5.6s)
+  ok  3 [desktop] › e2e\widget.spec.js:68:1 › the chat shows the AI sign, the new texts and no "Online" line (4.8s)
+  ok  4 [desktop] › e2e\widget.spec.js:81:1 › a click or tap outside the chat card closes it, on computers and phones; clicks inside do not (6.3s)
+  ok  5 [desktop] › e2e\widget.spec.js:100:1 › the site's own CSS does not reach the widget (4.1s)
+  ok  6 [desktop] › e2e\widget.spec.js:107:1 › popular question works and shows freelancer cards with the right profile URL (13.0s)
+  ok  7 [desktop] › e2e\widget.spec.js:121:1 › typed question gets an answer with a source link, and ratings are saved (12.4s)
+  ok  8 [desktop] › e2e\widget.spec.js:138:1 › inline search bar opens the chat with the question (9.0s)
+  ok  9 [desktop] › e2e\widget.spec.js:146:1 › unknown question shows the fallback with the support contact (7.8s)
+  ok 10 [desktop] › e2e\widget.spec.js:153:1 › script tags in a question are shown as text, never run (7.5s)
+  x  11 [desktop] › e2e\widget.spec.js:175:1 › typing dots appear within 300 ms of sending, and the answer streams in word by word (10.9s)
+  ok 12 [desktop] › e2e\widget.spec.js:202:1 › a page reload keeps the conversation, and New chat starts a fresh one (14.1s)
+  ok 13 [desktop] › e2e\widget.spec.js:227:1 › a greeting gets a friendly reply, not the fallback (7.3s)
+  ok 14 [desktop] › e2e\widget.spec.js:236:1 › an answer with a numbered and a bullet list streams in and ends exactly as the saved message (18.5s)
+  ok 15 [phone] › e2e\widget.spec.js:17:1 › floating icon opens the chat card and closes it (5.9s)
+  ok 16 [phone] › e2e\widget.spec.js:48:1 › the floating button is the AI sign, not a person: a slim pill on desktop, a round icon on phones, see-through (4.3s)
+  ok 17 [phone] › e2e\widget.spec.js:68:1 › the chat shows the AI sign, the new texts and no "Online" line (3.8s)
+  ok 18 [phone] › e2e\widget.spec.js:81:1 › a click or tap outside the chat card closes it, on computers and phones; clicks inside do not (4.6s)
+  ok 19 [phone] › e2e\widget.spec.js:100:1 › the site's own CSS does not reach the widget (3.3s)
+  ok 20 [phone] › e2e\widget.spec.js:107:1 › popular question works and shows freelancer cards with the right profile URL (13.4s)
+  ok 21 [phone] › e2e\widget.spec.js:121:1 › typed question gets an answer with a source link, and ratings are saved (9.9s)
+  ok 22 [phone] › e2e\widget.spec.js:138:1 › inline search bar opens the chat with the question (9.4s)
+  ok 23 [phone] › e2e\widget.spec.js:146:1 › unknown question shows the fallback with the support contact (6.3s)
+  ok 24 [phone] › e2e\widget.spec.js:153:1 › script tags in a question are shown as text, never run (6.3s)
+  ok 25 [phone] › e2e\widget.spec.js:175:1 › typing dots appear within 300 ms of sending, and the answer streams in word by word (9.8s)
+  ok 26 [phone] › e2e\widget.spec.js:202:1 › a page reload keeps the conversation, and New chat starts a fresh one (12.2s)
+  ok 27 [phone] › e2e\widget.spec.js:227:1 › a greeting gets a friendly reply, not the fallback (7.2s)
+  ok 28 [phone] › e2e\widget.spec.js:236:1 › an answer with a numbered and a bullet list streams in and ends exactly as the saved message (15.4s)
+E2E teardown: 18 conversations marked as test data
+
+
+  1) [desktop] › e2e\widget.spec.js:175:1 › typing dots appear within 300 ms of sending, and the answer streams in word by word 
+
+    Error: text lengths seen while streaming: 88, 297
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 3
+    Received:    2
+
+      196 |   expect(probe.dots, "typing dots shown").toBeGreaterThan(0);
+      197 |   expect(probe.dots - probe.sent, "ms from Enter to the typing dots").toBeLessThan(300);
+    > 198 |   expect(probe.lengths.length, `text lengths seen while streaming: ${probe.lengths.join(", ")}`).toBeGreaterThanOrEqual(3);
+          |                                                                                                  ^
+      199 |   expect(probe.lengths.every((n, i) => i === 0 || n >= probe.lengths[i - 1] * 0.5)).toBe(true);
+      200 | });
+      201 |
+        at E:\Fiveer client\fiveer 01-12-2026\freelance-market-rag-chatbot\tests\e2e\widget.spec.js:198:98
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\playwright-output\widget-typing-dots-appear--3990a-wer-streams-in-word-by-word-desktop\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    reports\playwright-output\widget-typing-dots-appear--3990a-wer-streams-in-word-by-word-desktop\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\playwright-output\widget-typing-dots-appear--3990a-wer-streams-in-word-by-word-desktop\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    reports\playwright-output\widget-typing-dots-appear--3990a-wer-streams-in-word-by-word-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace reports\playwright-output\widget-typing-dots-appear--3990a-wer-streams-in-word-by-word-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop] › e2e\widget.spec.js:175:1 › typing dots appear within 300 ms of sending, and the answer streams in word by word 
+  27 passed (4.1m)

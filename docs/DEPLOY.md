@@ -59,11 +59,11 @@ All commands from the repository root, with the gcloud CLI signed in and the pro
 **Code change (server, widget, admin or demo):**
 ```bash
 cd client && npm run build:widget && cd ..          # only if the widget changed (writes server/public/widget.js)
-gcloud builds submit . --config cloudbuild.yaml --substitutions=_TAG=v6 --region asia-northeast1
-gcloud run deploy fmrc-api --image asia-northeast1-docker.pkg.dev/fm-chatbot-517502/fmrc/server:v6 --region asia-northeast1
-gcloud run jobs update fmrc-crawl --image asia-northeast1-docker.pkg.dev/fm-chatbot-517502/fmrc/server:v6 --region asia-northeast1
+gcloud builds submit . --config cloudbuild.yaml --substitutions=_TAG=v8 --region asia-northeast1
+gcloud run deploy fmrc-api --image asia-northeast1-docker.pkg.dev/fm-chatbot-517502/fmrc/server:v8 --region asia-northeast1
+gcloud run jobs update fmrc-crawl --image asia-northeast1-docker.pkg.dev/fm-chatbot-517502/fmrc/server:v8 --region asia-northeast1
 ```
-Use a new tag each time (the running image is v5, so the next one is v6). The Dockerfile builds the admin (`/admin`) and the demo (`/demo`) inside the image; nothing secret is uploaded (`.gcloudignore` leaves out every `.env`, tests, docs and scripts other than `crawl-job.js`).
+Use a new tag each time (the running image is v7, so the next one is v8). The Dockerfile builds the admin (`/admin`) and the demo (`/demo`) inside the image; nothing secret is uploaded (`.gcloudignore` leaves out every `.env`, tests, docs and scripts other than `crawl-job.js`).
 
 **Database change:** a new file in `server/migrations/`, then `cd server && npm run migrate` from the owner's machine. Never from the cloud.
 

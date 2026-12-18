@@ -10,7 +10,8 @@ function esc(s) {
 
 function inline(s) {
   s = esc(s);
-  s = s.replace(/\[([^\]]+)\]\(((?:https?:|mailto:)[^)\s]+)\)/g, (_, text, url) => `<a href="${url}"${linkAttrs(url)}>${text}</a>`);
+  /* The link text may hold one level of square brackets ("Consultant-[Other]"). */
+  s = s.replace(/\[((?:[^[\]\n]|\[[^[\]\n]*\])+)\]\(((?:https?:|mailto:)[^)\s]+)\)/g, (_, text, url) => `<a href="${url}"${linkAttrs(url)}>${text}</a>`);
   s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   return s.replace(/\*\*/g, "");
 }

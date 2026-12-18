@@ -135,7 +135,7 @@ test.describe("AI search field", () => {
     await page.goto(HOST);
     await searchButton(page).click();
     await expect(widget(page).locator(".afm-panel")).toBeVisible();
-    await expect(widget(page).locator(".afm-cover__title")).toBeVisible();
+    await expect(widget(page).locator(".afm-compose input")).toBeVisible();
     await expect(userMessages(page)).toHaveCount(0);
     /* Enter in the empty field does the same. */
     await widget(page).locator(".afm-close").click();

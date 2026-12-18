@@ -1,0 +1,116 @@
+
+Running 69 tests using 1 worker
+
+  ok  1 [desktop] › e2e\admin.spec.js:35:3 › sign-in › wrong password is rejected, the right one signs in, logout signs out (12.8s)
+  ok  2 [desktop] › e2e\admin.spec.js:55:3 › every page loads real data › all nine pages (16.9s)
+  ok  3 [desktop] › e2e\admin.spec.js:71:3 › admin tasks › conversations: search, filters, drawer and CSV export (14.8s)
+  ok  4 [desktop] › e2e\admin.spec.js:97:3 › admin tasks › feedback: mark a not-helpful answer as reviewed (10.5s)
+  ok  5 [desktop] › e2e\admin.spec.js:111:3 › admin tasks › knowledge base: add a page, re-sync, exclude and include (34.0s)
+  ok  6 [desktop] › e2e\admin.spec.js:136:3 › admin tasks › crawl settings: change and save the schedule (22.4s)
+  ok  7 [desktop] › e2e\admin.spec.js:155:3 › admin tasks › prompt: an edited text shows up in the next chat answer (17.1s)
+  ok  8 [desktop] › e2e\admin.spec.js:182:3 › admin tasks › model settings: change and save (12.1s)
+  ok  9 [desktop] › e2e\admin.spec.js:206:3 › admin tasks › budget: a warning banner shows on every page from 80% of the budget (10.5s)
+  ok 10 [desktop] › e2e\admin.spec.js:232:3 › admin tasks › widget settings: new text, colour and search field text show in the widget (15.0s)
+[desktop] 180: field 180 px, "Ask our AI assistant" (127 of 133 px), text 13px | 220: field 220 px, "Ask our AI assistant" (127 of 173 px), text 13px | 320: field 320 px, "Ask our AI assistant" (137 of 265 px), text 14px | 768: field 768 px, "Ask our AI assistant or search for a freelancer" (317 of 713 px), text 14px | 1200: field 1200 px, "Ask our AI assistant or search for a freelancer" (317 of 1145 px), text 14px | full: field 1200 px, "Ask our AI assistant or search for a freelancer" (317 of 1145 px), text 14px
+  ok 11 [desktop] › e2e\search-field.spec.js:61:3 › AI search field › fits field widths 180, 220, 320, 768 and 1200 px: no overflow, placeholder readable, button visible (11.0s)
+  ok 12 [desktop] › e2e\search-field.spec.js:81:3 › AI search field › replaces the search field in the 'Find a freelancer' box and looks like the site's field, despite hostile site CSS (3.7s)
+  ok 13 [desktop] › e2e\search-field.spec.js:109:3 › AI search field › a question typed in the field opens the chat and gets an answer with a source (10.6s)
+  ok 14 [desktop] › e2e\search-field.spec.js:122:3 › AI search field › a skill only ('copywriter') shows freelancer cards (9.1s)
+  ok 15 [desktop] › e2e\search-field.spec.js:134:3 › AI search field › an empty submit just opens the chat (3.9s)
+  ok 16 [desktop] › e2e\search-field.spec.js:148:3 › AI search field › the floating icon still works and shares the conversation with the field (13.9s)
+  ok 17 [desktop] › e2e\search-field.spec.js:172:3 › AI search field › keyboard only: Tab to the field, type, Enter (10.5s)
+  ok 18 [desktop] › e2e\widget.spec.js:17:1 › floating icon opens the chat card and closes it (4.0s)
+  ok 19 [desktop] › e2e\widget.spec.js:48:1 › the floating button is the AI sign, not a person: a slim pill on desktop, a round icon on phones, see-through (3.8s)
+  ok 20 [desktop] › e2e\widget.spec.js:68:1 › the chat shows the AI sign, the new texts and no "Online" line (3.8s)
+  x  21 [desktop] › e2e\widget.spec.js:81:1 › a click or tap outside the chat card closes it, on computers and phones; clicks inside do not (4.6s)
+  ok 22 [desktop] › e2e\widget.spec.js:97:1 › the site's own CSS does not reach the widget (2.6s)
+  ok 23 [desktop] › e2e\widget.spec.js:104:1 › popular question works and shows freelancer cards with the right profile URL (11.4s)
+  ok 24 [desktop] › e2e\widget.spec.js:118:1 › typed question gets an answer with a source link, and ratings are saved (9.9s)
+  ok 25 [desktop] › e2e\widget.spec.js:135:1 › inline search bar opens the chat with the question (9.7s)
+  ok 26 [desktop] › e2e\widget.spec.js:143:1 › unknown question shows the fallback with the support contact (7.1s)
+  ok 27 [desktop] › e2e\widget.spec.js:150:1 › script tags in a question are shown as text, never run (9.7s)
+  ok 28 [desktop] › e2e\widget.spec.js:172:1 › typing dots appear within 300 ms of sending, and the answer streams in word by word (9.3s)
+  ok 29 [desktop] › e2e\widget.spec.js:199:1 › a page reload keeps the conversation, and New chat starts a fresh one (12.1s)
+  ok 30 [desktop] › e2e\widget.spec.js:224:1 › a greeting gets a friendly reply, not the fallback (6.8s)
+  ok 31 [desktop] › e2e\widget.spec.js:233:1 › an answer with a numbered and a bullet list streams in and ends exactly as the saved message (16.8s)
+  ok 32 [phone] › e2e\admin.spec.js:35:3 › sign-in › wrong password is rejected, the right one signs in, logout signs out (10.0s)
+  ok 33 [phone] › e2e\admin.spec.js:55:3 › every page loads real data › all nine pages (19.2s)
+  -  34 [phone] › e2e\admin.spec.js:71:3 › admin tasks › conversations: search, filters, drawer and CSV export
+  -  35 [phone] › e2e\admin.spec.js:97:3 › admin tasks › feedback: mark a not-helpful answer as reviewed
+  -  36 [phone] › e2e\admin.spec.js:111:3 › admin tasks › knowledge base: add a page, re-sync, exclude and include
+  -  37 [phone] › e2e\admin.spec.js:136:3 › admin tasks › crawl settings: change and save the schedule
+  -  38 [phone] › e2e\admin.spec.js:155:3 › admin tasks › prompt: an edited text shows up in the next chat answer
+  -  39 [phone] › e2e\admin.spec.js:182:3 › admin tasks › model settings: change and save
+  -  40 [phone] › e2e\admin.spec.js:206:3 › admin tasks › budget: a warning banner shows on every page from 80% of the budget
+  -  41 [phone] › e2e\admin.spec.js:232:3 › admin tasks › widget settings: new text, colour and search field text show in the widget
+[phone] 180: field 180 px, "Ask our AI assistant" (127 of 133 px), text 13px | 220: field 220 px, "Ask our AI assistant" (127 of 173 px), text 13px | 320: field 320 px, "Ask our AI assistant" (157 of 265 px), text 16px | full: field 360 px, "Ask our AI assistant" (157 of 305 px), text 16px
+  ok 42 [phone] › e2e\search-field.spec.js:61:3 › AI search field › fits field widths 180, 220, 320, 768 and 1200 px: no overflow, placeholder readable, button visible (8.6s)
+  ok 43 [phone] › e2e\search-field.spec.js:81:3 › AI search field › replaces the search field in the 'Find a freelancer' box and looks like the site's field, despite hostile site CSS (3.7s)
+  ok 44 [phone] › e2e\search-field.spec.js:109:3 › AI search field › a question typed in the field opens the chat and gets an answer with a source (9.2s)
+  ok 45 [phone] › e2e\search-field.spec.js:122:3 › AI search field › a skill only ('copywriter') shows freelancer cards (8.8s)
+  ok 46 [phone] › e2e\search-field.spec.js:134:3 › AI search field › an empty submit just opens the chat (3.9s)
+  ok 47 [phone] › e2e\search-field.spec.js:148:3 › AI search field › the floating icon still works and shares the conversation with the field (14.5s)
+  ok 48 [phone] › e2e\search-field.spec.js:172:3 › AI search field › keyboard only: Tab to the field, type, Enter (9.9s)
+  ok 49 [phone] › e2e\widget.spec.js:17:1 › floating icon opens the chat card and closes it (4.9s)
+  ok 50 [phone] › e2e\widget.spec.js:48:1 › the floating button is the AI sign, not a person: a slim pill on desktop, a round icon on phones, see-through (4.4s)
+  ok 51 [phone] › e2e\widget.spec.js:68:1 › the chat shows the AI sign, the new texts and no "Online" line (3.9s)
+  ok 52 [phone] › e2e\widget.spec.js:81:1 › a click or tap outside the chat card closes it, on computers and phones; clicks inside do not (5.0s)
+  ok 53 [phone] › e2e\widget.spec.js:97:1 › the site's own CSS does not reach the widget (3.6s)
+  ok 54 [phone] › e2e\widget.spec.js:104:1 › popular question works and shows freelancer cards with the right profile URL (10.9s)
+  ok 55 [phone] › e2e\widget.spec.js:118:1 › typed question gets an answer with a source link, and ratings are saved (10.6s)
+  ok 56 [phone] › e2e\widget.spec.js:135:1 › inline search bar opens the chat with the question (9.8s)
+  ok 57 [phone] › e2e\widget.spec.js:143:1 › unknown question shows the fallback with the support contact (6.7s)
+  ok 58 [phone] › e2e\widget.spec.js:150:1 › script tags in a question are shown as text, never run (7.2s)
+  ok 59 [phone] › e2e\widget.spec.js:172:1 › typing dots appear within 300 ms of sending, and the answer streams in word by word (12.6s)
+  ok 60 [phone] › e2e\widget.spec.js:199:1 › a page reload keeps the conversation, and New chat starts a fresh one (14.8s)
+  ok 61 [phone] › e2e\widget.spec.js:224:1 › a greeting gets a friendly reply, not the fallback (6.2s)
+  ok 62 [phone] › e2e\widget.spec.js:233:1 › an answer with a numbered and a bullet list streams in and ends exactly as the saved message (22.3s)
+[tablet] 180: field 180 px, "Ask our AI assistant" (127 of 133 px), text 13px | 220: field 220 px, "Ask our AI assistant" (127 of 173 px), text 13px | 320: field 320 px, "Ask our AI assistant" (157 of 265 px), text 16px | 768: field 768 px, "Ask our AI assistant or search for a freelancer" (363 of 713 px), text 16px | full: field 790 px, "Ask our AI assistant or search for a freelancer" (363 of 735 px), text 16px
+  ok 63 [tablet] › e2e\search-field.spec.js:61:3 › AI search field › fits field widths 180, 220, 320, 768 and 1200 px: no overflow, placeholder readable, button visible (12.3s)
+  ok 64 [tablet] › e2e\search-field.spec.js:81:3 › AI search field › replaces the search field in the 'Find a freelancer' box and looks like the site's field, despite hostile site CSS (5.6s)
+  ok 65 [tablet] › e2e\search-field.spec.js:109:3 › AI search field › a question typed in the field opens the chat and gets an answer with a source (11.2s)
+  ok 66 [tablet] › e2e\search-field.spec.js:122:3 › AI search field › a skill only ('copywriter') shows freelancer cards (9.3s)
+  ok 67 [tablet] › e2e\search-field.spec.js:134:3 › AI search field › an empty submit just opens the chat (5.3s)
+  ok 68 [tablet] › e2e\search-field.spec.js:148:3 › AI search field › the floating icon still works and shares the conversation with the field (20.6s)
+  ok 69 [tablet] › e2e\search-field.spec.js:172:3 › AI search field › keyboard only: Tab to the field, type, Enter (11.5s)
+E2E teardown: 33 conversations marked as test data
+
+
+  1) [desktop] › e2e\widget.spec.js:81:1 › a click or tap outside the chat card closes it, on computers and phones; clicks inside do not 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 40
+    Received:    26
+
+      88 |   /* The page above the card (the site header): there is room there also on phones. */
+      89 |   const box = await card.boundingBox();
+    > 90 |   expect(box.y).toBeGreaterThanOrEqual(40);
+         |                 ^
+      91 |   await page.mouse.click(box.x + 10, box.y / 2);
+      92 |   await expect(card).toBeHidden();
+      93 |   await widget(page).locator(".afm-launcher").click();
+        at E:\Fiveer client\fiveer 01-12-2026\freelance-market-rag-chatbot\tests\e2e\widget.spec.js:90:17
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\playwright-output\widget-a-click-or-tap-outs-b58e4-phones-clicks-inside-do-not-desktop\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    reports\playwright-output\widget-a-click-or-tap-outs-b58e4-phones-clicks-inside-do-not-desktop\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\playwright-output\widget-a-click-or-tap-outs-b58e4-phones-clicks-inside-do-not-desktop\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    reports\playwright-output\widget-a-click-or-tap-outs-b58e4-phones-clicks-inside-do-not-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace reports\playwright-output\widget-a-click-or-tap-outs-b58e4-phones-clicks-inside-do-not-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop] › e2e\widget.spec.js:81:1 › a click or tap outside the chat card closes it, on computers and phones; clicks inside do not 
+  8 skipped
+  60 passed (10.7m)

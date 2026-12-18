@@ -158,9 +158,6 @@ function shade(hex, amount) {
   return "#" + [n >> 16, (n >> 8) & 255, n & 255].map((c) => mix(c).toString(16).padStart(2, "0")).join("");
 }
 
-/* Icons for the cover page questions, in order. */
-const QUESTION_ICONS = ["search", "cost", "people"];
-
 /* Loads the admin's widget settings into config before the widget is drawn. Keeps the built-in values on any error. */
 export async function loadWidgetConfig() {
   try {
@@ -172,8 +169,6 @@ export async function loadWidgetConfig() {
       brandName: text("brandName"),
       logo: typeof w.logo === "string" ? w.logo : config.logo,
       assistantName: text("assistantName"),
-      coverHeading: text("coverHeading"),
-      coverText: text("coverText"),
       greeting: text("greeting"),
       searchPlaceholder: text("searchPlaceholder"),
       searchPlaceholderShort: text("searchPlaceholderShort"),
@@ -181,9 +176,6 @@ export async function loadWidgetConfig() {
       floatingIcon: w.floatingIcon !== false,
       homepageSearch: w.homepageSearch !== false,
     });
-    if (Array.isArray(w.popularQuestions) && w.popularQuestions.length) {
-      config.popularQuestions = w.popularQuestions.map((q, i) => ({ icon: QUESTION_ICONS[i % QUESTION_ICONS.length], text: q }));
-    }
     if (Array.isArray(w.starterQuestions) && w.starterQuestions.length) config.starterQuestions = w.starterQuestions;
     if (/^#[0-9a-f]{6}$/i.test(w.headerColor ?? "") && w.headerColor.toLowerCase() !== config.colors.sky.toLowerCase()) {
       Object.assign(config.colors, { sky: w.headerColor, skyDeep: shade(w.headerColor, -0.12), skySoft: shade(w.headerColor, 0.82) });

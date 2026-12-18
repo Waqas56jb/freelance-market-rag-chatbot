@@ -11,7 +11,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 /* Floating button: a slim pill "AI Assistant / How can I help you?" with the chat icon (the client's first choice).
-   Slightly see-through at rest so the page shows through; solid on hover, focus and while the chat is open. */
+   See-through at rest (75%, the client asked for more than the first 90%) so the page shows through; solid on hover,
+   focus and while the chat is open. */
 .afm-launcher {
   position: fixed; z-index: 2147483000;
   bottom: calc(var(--afm-gap) + var(--afm-offset)); right: var(--afm-gap);
@@ -21,7 +22,7 @@
   font-family: var(--afm-body); color: #fff;
   background: linear-gradient(135deg, var(--afm-blue) 0%, var(--afm-blue-dark) 100%);
   box-shadow: 0 8px 22px rgba(4, 20, 30, .28);
-  opacity: .9;
+  opacity: .75;
   transition: opacity .18s ease, transform .18s ease, bottom .25s ease;
 }
 .afm-launcher:hover, .afm-launcher:focus-visible, .afm-open .afm-launcher { opacity: 1; }
@@ -56,15 +57,21 @@
   .afm-panel { bottom: var(--afm-gap); height: calc(100dvh - 2 * var(--afm-gap)); }
 }
 
-/* Phones: the card fills the screen, the icon hides while it is open. */
+/* Phones: a smaller card above the round icon, not the whole screen, so the page stays visible above and beside it and
+   a tap there closes the chat (the client asked for this). At most 74% of the screen height and 600 px; the icon stays
+   and closes it too. */
 @media (max-width: 600px) {
-  .afm-panel, .afm-no-launcher .afm-panel {
-    inset: 0; width: 100%; height: 100%; bottom: 0;
+  :host { --afm-gap: 16px; --afm-launch: 52px; }
+  .afm-panel, .afm-no-launcher .afm-panel, .afm-left .afm-panel {
+    left: 12px; right: 12px; width: auto;
+    bottom: calc(var(--afm-gap) + var(--afm-launch) + 10px + var(--afm-offset));
+    height: min(600px, 74vh, calc(100vh - var(--afm-launch) - var(--afm-gap) - 10px - var(--afm-offset) - 64px));
+    height: min(600px, 74dvh, calc(100dvh - var(--afm-launch) - var(--afm-gap) - 10px - var(--afm-offset) - 64px));
+    transform-origin: bottom center;
     animation: afm-slide .22s ease both;
   }
-  .afm-panel .afm-widget { border-radius: 0; box-shadow: none; }
-  .afm-open .afm-launcher { display: none; }
-  :host { --afm-gap: 16px; --afm-launch: 52px; }
+  .afm-no-launcher .afm-panel { bottom: calc(var(--afm-gap) + var(--afm-offset)); }
+  .afm-panel .afm-widget { border-radius: 22px; box-shadow: 0 2px 6px rgba(4, 20, 30, .2), 0 18px 48px rgba(4, 20, 30, .45); }
   /* Phones: only the round chat icon, so the button covers as little of the page as possible. */
   .afm-launcher { width: var(--afm-launch); padding: 0; justify-content: center; }
   .afm-launcher__line, .afm-launcher__text { display: none; }

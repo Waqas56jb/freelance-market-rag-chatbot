@@ -112,6 +112,22 @@ describe("privacy and prompt-injection guards", () => {
     expect(out).toContain("+61-2-5592 7526");
   });
 
+  it("a category with square brackets (\"Consultant-[Other]\") becomes one clean link, also in the widget", () => {
+    const url = "https://www.australiafreelancemarket.com.au/c/%5BOther%5D";
+    const line = categoryLinksLine(new Map([[url, { category: "Consultant-[Other]", found: 2 }]]));
+    expect(line).toBe(`See all on the website: [Consultant-(Other)](${url})`);
+    /* The same text written by the model, with the brackets, is repaired before it is shown. */
+    const md = keepKnownLinks(`See [Consultant-[Other]](${url}) and [x-[y]](https://evil.test)`, [url]);
+    expect(md).toBe(`See [Consultant-(Other)](${url}) and x-(y)`);
+    const html = renderMarkdown(`See all on the website: [Consultant-[Other]](${url})`);
+    expect(html).toContain(`href="${url}"`);
+    expect(html).not.toContain("](");
+    /* Streaming: nothing of an unfinished link shows, the finished one shows whole. */
+    const rules = prepare({ allowedUrls: [url], supportEmail: "", supportPhone: "", cards: null, sitesText: null });
+    expect(renderAnswer(`Hello there [Consultant-[Other]](${url.slice(0, 30)}`, rules, false)).toBe("Hello there");
+    expect(renderAnswer(`Hello there [Consultant-[Other]](${url}) more`, rules, false)).toBe(`Hello there [Consultant-(Other)](${url})`);
+  });
+
   it("keeps only links to known pages and strips HTML", () => {
     const md = keepKnownLinks("See [FAQ](https://x.test/faq) and [evil](https://evil.test) <script>alert(1)</script>", ["https://x.test/faq"]);
     expect(md).toContain("[FAQ](https://x.test/faq)");

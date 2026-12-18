@@ -103,7 +103,7 @@ All website pages the assistant answers from. Each page has a type, and the assi
 - The API key is shown masked and can only be changed on the server (see DEPLOY.md).
 
 ### Widget settings
-- **Texts**: assistant name, cover heading and text, greeting, and the popular questions shown as buttons.
+- **Texts**: assistant name, greeting, and the popular questions shown as buttons under the greeting. The chat opens straight in the conversation (there is no cover page any more, the client asked for none), so the preview shows the chat as a visitor first sees it.
 - **Colours**: header and buttons.
 - **Chat icon position**: bottom right or bottom left.
 - **Floating chat icon** and **AI search field on the site** switches. The floating button reads "AI Assistant – How can I help you?" (fixed text; its colour follows **Button color**). The **Assistant name** (default "AI assistant") is shown at the top of the chat, the **Greeting in the chat** is its first message. The notice under the input ("Your questions are used to improve our agent. AI answers can be wrong. Check the linked pages.") is fixed in the widget.

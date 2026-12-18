@@ -23,9 +23,6 @@ html, body { margin: 0; }
   background: var(--afm-paper);
   border-radius: 30px;
   box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 2px 6px rgba(4, 20, 30, .2), 0 30px 70px rgba(4, 20, 30, .5);
-  --afm-p: 148px;       /* largest portrait size */
-  --afm-rest: 600px;    /* height the cover page needs besides the portrait */
-  --afm-ring: 56px;     /* ring centre = this + half the portrait */
   display: flex; flex-direction: column; overflow: hidden;
   font-family: var(--afm-body);
   color: var(--afm-ink);
@@ -36,70 +33,7 @@ html, body { margin: 0; }
 /* ---------- The assistant's sign: a chat bubble with a sparkle (components/AiIcon.jsx), no person ---------- */
 .afm-ai-icon { display: block; width: 100%; height: 100%; }
 
-/* ---------- Screen A: cover page ---------- */
-/* The cover page fits the card without scrolling: the portrait takes whatever height is left,
-   between 64px and --afm-p. Scrolling stays only as a last resort on very short screens. */
-.afm-welcome { --afm-size: var(--afm-p); flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; background: #fff; }
-@supports (height: 1cqh) {
-  .afm-widget { container-type: size; }
-  .afm-welcome { --afm-size: clamp(64px, calc(100cqh - var(--afm-rest)), var(--afm-p)); }
-}
-
-.afm-cover {
-  position: relative; flex: none; overflow: hidden; text-align: center;
-  padding: 16px 26px 54px;
-  background: linear-gradient(170deg, #A9DCF8 0%, var(--afm-sky) 38%, #5FB2E6 100%);
-}
-.afm-cover::before, .afm-cover::after {      /* soft rings behind the portrait */
-  content: ""; position: absolute; left: 50%; top: calc(var(--afm-ring) + var(--afm-size) / 2); border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, .45); transform: translate(-50%, -50%); pointer-events: none;
-}
-.afm-cover::before { width: 250px; height: 250px; }
-.afm-cover::after { width: 360px; height: 360px; border-color: rgba(255, 255, 255, .25); }
-.afm-cover__bar { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; }
-.afm-brand { display: inline-flex; align-items: center; gap: 8px; font-family: var(--afm-head); font-weight: 700; font-size: 14px; color: var(--afm-blue-dark); }
-.afm-brand__logo { display: block; height: 24px; width: auto; }
-.afm-portrait {             /* the round sign on the cover page */
-  position: relative; z-index: 1; width: var(--afm-size); height: var(--afm-size); margin: 22px auto 0;
-  border-radius: 50%; overflow: hidden; display: grid; place-items: center;
-  background: #fff;
-  border: 5px solid #fff; box-shadow: 0 14px 30px rgba(19, 78, 112, .3);
-}
-.afm-portrait .afm-ai-icon { width: 62%; height: 62%; margin: 4% 0 0 -2%; }
-.afm-cover__title { position: relative; z-index: 1; font-family: var(--afm-head); font-weight: 700; font-size: 25px; line-height: 1.2; margin: 18px 0 6px; }
-.afm-cover__text { position: relative; z-index: 1; font-size: 15.5px; color: #173646; margin: 0 auto; max-width: 30ch; }
-
-.afm-sheet {
-  position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column;
-  margin-top: -30px; padding: 22px 22px 16px;
-  background: #fff; border-radius: 28px 28px 0 0;
-  box-shadow: 0 -8px 24px rgba(19, 78, 112, .12);
-}
-.afm-sheet__label { font-size: 14px; font-weight: 600; color: var(--afm-muted); margin: 0 0 10px 2px; }
-.afm-qs { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
-.afm-q {
-  width: 100%; display: grid; grid-template-columns: 40px 1fr 18px; gap: 12px; align-items: center;
-  text-align: left; font-size: 15.5px; font-weight: 500;
-  background: var(--afm-room); border: 1px solid var(--afm-line); border-radius: 14px; padding: 9px 12px 9px 9px;
-  transition: border-color .12s, background .12s, transform .12s;
-}
-.afm-q:hover { background: #fff; border-color: var(--afm-blue); transform: translateY(-1px); }
-.afm-q__icon { width: 40px; height: 40px; border-radius: 11px; background: var(--afm-sky-soft); color: var(--afm-blue); display: grid; place-items: center; }
-.afm-q__icon svg { width: 20px; height: 20px; }
-.afm-q > svg { width: 18px; height: 18px; color: var(--afm-muted); }
-.afm-primary {
-  width: 100%; height: 54px; border: 0; border-radius: 14px; margin-top: auto;
-  background: var(--afm-blue); color: #fff; font-weight: 600; font-size: 17px;
-  display: flex; align-items: center; justify-content: center; gap: 10px;
-  box-shadow: 0 5px 0 var(--afm-blue-dark);
-  transition: transform .08s, box-shadow .08s;
-}
-.afm-primary svg { width: 20px; height: 20px; }
-.afm-primary:hover { background: #1F76A6; }
-.afm-primary:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--afm-blue-dark); }
-.afm-welcome__foot { font-size: 13px; color: var(--afm-muted); text-align: center; margin: 14px 0 0; }
-
-/* ---------- Screen B: chat ---------- */
+/* ---------- Chat ---------- */
 .afm-chat { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--afm-room); }
 .afm-head {
   background: linear-gradient(180deg, var(--afm-sky) 0%, var(--afm-sky-deep) 100%);
@@ -144,7 +78,7 @@ html, body { margin: 0; }
 .afm-retry:hover { background: var(--afm-sky-soft); }
 
 .afm-log { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 16px 10px; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth; }
-.afm-msg { max-width: 90%; font-size: 15px; line-height: 1.55; animation: afm-in .22s ease both; }
+.afm-msg { max-width: 90%; min-width: 0; font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; animation: afm-in .22s ease both; } /* a long word or web address wraps instead of running out of the card */
 @keyframes afm-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .afm-msg--bot {
   align-self: flex-start; background: #fff; border: 1px solid var(--afm-line);
@@ -215,32 +149,15 @@ html, body { margin: 0; }
 .afm-send svg { width: 20px; height: 20px; }
 .afm-legal { font-size: 12px; color: var(--afm-muted); text-align: center; margin: 8px 0 6px; }
 
-/* Responsive: phones go full screen, short or narrow spaces scale the cover page down */
+/* Responsive: on the demo page phones go full screen */
 @media (max-width: 480px) {
   .afm-stage { padding: 0; }
   .afm-widget { width: 100%; height: 100vh; height: 100dvh; border-radius: 0; box-shadow: none; }
-  .afm-cover { padding-left: 18px; padding-right: 18px; }
-  .afm-sheet { padding-left: 16px; padding-right: 16px; }
 }
 /* Phones held sideways and other very short windows: use the full height */
 @media (max-height: 500px) {
   .afm-stage { padding: 0; }
   .afm-widget { height: 100vh; height: 100dvh; border-radius: 0; }
-}
-@media (max-height: 780px) {
-  .afm-widget { --afm-p: 108px; --afm-rest: 520px; --afm-ring: 46px; }
-  .afm-cover { padding-bottom: 46px; }
-  .afm-portrait { margin-top: 12px; border-width: 4px; }
-  .afm-cover__title { font-size: 21px; margin-top: 12px; }
-  .afm-cover__text { font-size: 14.5px; }
-  .afm-sheet { padding-top: 16px; }
-  .afm-q { padding: 6px 10px 6px 6px; font-size: 15px; }
-  .afm-q__icon { width: 34px; height: 34px; }
-  .afm-primary { height: 50px; }
-}
-@media (max-height: 600px) {
-  .afm-cover__text { display: none; }
-  .afm-widget { --afm-p: 88px; --afm-rest: 476px; }
 }
 @media (max-width: 360px) {
   .afm-head__name { font-size: 16px; }
@@ -248,19 +165,8 @@ html, body { margin: 0; }
   .afm-fl li { grid-template-columns: 44px 1fr; }
   .afm-fl__photo { width: 44px; height: 44px; }
 }
-/* Narrow phones: keep each popular question on one line */
-@media (max-width: 400px) {
-  .afm-q { gap: 10px; font-size: 14.5px; }
-}
-/* Phones held sideways: cover and questions side by side, so the cover page still fits */
-@media (max-height: 500px) and (min-width: 640px) {
-  .afm-widget { width: 100%; max-width: 860px; --afm-p: 108px; --afm-rest: 150px; }
-  .afm-welcome { flex-direction: row; }
-  .afm-cover { flex: 1; padding-bottom: 16px; }
-  .afm-sheet { flex: 1; margin-top: 0; border-radius: 0; box-shadow: none; padding-top: 16px; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .afm-q, .afm-msg, .afm-fl li, .afm-starters, .afm-head__status--typing::before { animation: none; }
+  .afm-msg, .afm-fl li, .afm-starters, .afm-head__status--typing::before { animation: none; }
   .afm-typing span { animation-duration: 2.4s; }
   .afm-log { scroll-behavior: auto; }
 }
@@ -275,5 +181,4 @@ html, body { margin: 0; }
 }
 .afm-close:hover { background: #fff; }
 .afm-close svg { width: 18px; height: 18px; }
-.afm-widget--closable .afm-cover__bar { padding-right: 44px; }
 .afm-widget--closable .afm-head { padding-right: 56px; }

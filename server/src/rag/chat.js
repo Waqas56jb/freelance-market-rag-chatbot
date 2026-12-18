@@ -8,7 +8,7 @@ import { costUsd } from "../lib/cost.js";
 import { chatClient, chatModelId, isOpenRouter, isProviderRefusal } from "../llm.js";
 import { getMarket, getSetting, saveSetting } from "../settings.js";
 import { createAnswerStream, prepare, renderAnswer } from "./answerText.js";
-import { asksPrivateData, isInjection } from "./privacy.js";
+import { asksPrivateData, isInjection, linkLabel } from "./privacy.js";
 import { buildSystemPrompt, REPLY_FORMAT } from "./prompt.js";
 import { abroadPlace, categoriesInMessage } from "./intent.js";
 
@@ -203,7 +203,7 @@ export function categoryLinksLine(categoryPages, label = "See all on the website
   const links = [...categoryPages.entries()]
     .sort((a, b) => b[1].found - a[1].found)
     .slice(0, 4)
-    .map(([url, c]) => `[${c.category}](${url})`);
+    .map(([url, c]) => `[${linkLabel(c.category)}](${url})`);
   return `${label} ${links.join(" · ")}`;
 }
 

@@ -5,7 +5,7 @@
    that can no longer change is shown: whole words, closed links and tags, numbers that are complete, an even number of
    "**"; list lines when cards are shown (a line repeating a card is dropped); whole sentences for answers about other
    countries (a sentence naming an unknown web site is dropped). */
-import { keepKnownLinks, scrubPrivate } from "./privacy.js";
+import { keepKnownLinks, LINK, scrubPrivate } from "./privacy.js";
 
 const LIST_LINE = /^\s*([-*•]|\d+[.)])\s+/;
 /* Only a list marker so far ("1", "1.", "- "): shown it would be a paragraph that turns into a list item. */
@@ -67,7 +67,7 @@ function settledPart(line, o) {
   }
   /* An open link, image or tag waits until it is closed. */
   let closed = 0;
-  for (const m of s.matchAll(/\[[^\]\n]*\]\([^)\s]*\)/g)) closed = m.index + m[0].length;
+  for (const m of s.matchAll(LINK)) closed = m.index + m[0].length;
   const open = s.indexOf("[", closed);
   if (open >= 0) s = s.slice(0, open);
   const tag = s.lastIndexOf("<");

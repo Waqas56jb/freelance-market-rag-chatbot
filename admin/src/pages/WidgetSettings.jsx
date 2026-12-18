@@ -8,8 +8,6 @@ import * as api from "../services/adminApi";
 
 const TEXT_FIELDS = [
   { key: "assistantName", label: "Assistant name" },
-  { key: "coverHeading", label: "Cover heading" },
-  { key: "coverText", label: "Cover text" },
   { key: "greeting", label: "Greeting in the chat" },
 ];
 
@@ -61,7 +59,7 @@ export default function WidgetSettings() {
               </label>
             ))}
             <div className="field">
-              <span>Popular questions</span>
+              <span>Popular questions (buttons under the greeting)</span>
               {settings.popularQuestions.map((q, i) => (
                 <input key={i} className="input" value={q} aria-label={`Popular question ${i + 1}`} onChange={(e) => changeQuestion(i, e.target.value)} />
               ))}

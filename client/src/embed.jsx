@@ -132,15 +132,16 @@ function Launcher({ host }) {
     };
   }, [open]);
 
-  /* A click or tap anywhere outside the card and the button closes it (the visitor went back to the page). Clicks inside
-     the Shadow DOM reach the page as clicks on the host, so the host decides. The AI search field opens it again. */
+  /* A click or tap anywhere outside the card and the button closes it (the visitor went back to the page), on computers
+     and phones. "click", not "pointerdown": a finger that scrolls the page does not close it. Clicks inside the Shadow
+     DOM reach the page as clicks on the host, so the host decides. The AI search field opens it again. */
   useEffect(() => {
     if (!open) return;
     const onOutside = (e) => {
       if (!e.composedPath().includes(host)) setOpen(false);
     };
-    document.addEventListener("pointerdown", onOutside, true);
-    return () => document.removeEventListener("pointerdown", onOutside, true);
+    document.addEventListener("click", onOutside, true);
+    return () => document.removeEventListener("click", onOutside, true);
   }, [open, host]);
 
   function close() {

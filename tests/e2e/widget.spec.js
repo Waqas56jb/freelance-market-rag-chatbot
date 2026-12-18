@@ -26,12 +26,16 @@ test("floating icon opens the chat card and closes it", async ({ page, isMobile 
 
   await widget(page).locator(".afm-launcher").click();
   const card = widget(page).locator(".afm-panel");
-  await expect(card.locator(".afm-cover__title")).toBeVisible();
+  await expect(card.locator(".afm-compose input")).toBeVisible(); /* straight into the chat, no cover page */
+  expect(await card.locator(".afm-cover, .afm-primary").count()).toBe(0);
   if (isMobile) {
+    /* Phones: a smaller card, not the whole screen; page visible above and beside it, the icon still there. */
     const box = await card.boundingBox();
-    expect(Math.round(box.width)).toBe(390);
-    expect(Math.round(box.height)).toBe(844);
-    await expect(widget(page).locator(".afm-launcher")).toBeHidden();
+    const view = page.viewportSize();
+    expect(box.width).toBeLessThanOrEqual(view.width - 20);
+    expect(box.height).toBeLessThanOrEqual(view.height * 0.75);
+    expect(box.y).toBeGreaterThanOrEqual(64);
+    await expect(widget(page).locator(".afm-launcher")).toBeVisible();
   }
   await widget(page).locator(".afm-close").click();
   await expect(card).toBeHidden();
@@ -41,14 +45,14 @@ test("floating icon opens the chat card and closes it", async ({ page, isMobile 
   await expect.poll(async () => (await widget(page).locator(".afm-launcher").boundingBox()).y).toBeGreaterThan(icon.y);
 });
 
-test("the floating button is the AI sign, not a person: a slim pill on desktop, a round icon on phones, slightly see-through", async ({ page, isMobile }) => {
+test("the floating button is the AI sign, not a person: a slim pill on desktop, a round icon on phones, see-through", async ({ page, isMobile }) => {
   const button = widget(page).locator(".afm-launcher");
   await expect(button.locator("svg.afm-ai-icon")).toBeVisible();
   expect(await widget(page).locator(".afm-mascot").count()).toBe(0);
   const box = await button.boundingBox();
   const opacity = Number(await button.evaluate((el) => getComputedStyle(el).opacity));
-  expect(opacity).toBeGreaterThanOrEqual(0.85);
-  expect(opacity).toBeLessThan(1);
+  expect(opacity).toBeGreaterThanOrEqual(0.7); /* 75%: more see-through than the first 90%, as the client asked */
+  expect(opacity).toBeLessThanOrEqual(0.8);
   if (isMobile) {
     await expect(button.locator(".afm-launcher__text")).toBeHidden();
     expect(Math.round(box.width)).toBe(Math.round(box.height));
@@ -63,26 +67,31 @@ test("the floating button is the AI sign, not a person: a slim pill on desktop, 
 
 test("the chat shows the AI sign, the new texts and no \"Online\" line", async ({ page }) => {
   await widget(page).locator(".afm-launcher").click();
-  await expect(widget(page).locator(".afm-portrait svg.afm-ai-icon")).toBeVisible();
-  await expect(widget(page).locator(".afm-cover__title")).toHaveText("Hi, I'm your AI assistant");
   expect(await widget(page).locator(".afm-live").count()).toBe(0);
-  await widget(page).locator(".afm-primary").click();
   await expect(widget(page).locator(".afm-face svg.afm-ai-icon")).toBeVisible();
   await expect(widget(page).locator(".afm-head__name")).toHaveText("AI assistant");
   await expect(widget(page).locator(".afm-msg--bot").first()).toContainText("Hi, I'm your AI assistant from Australia Freelance Market! How can I help you today?");
+  /* The popular questions are buttons right under the greeting. */
+  await expect(widget(page).locator(".afm-chip")).toHaveText(["Find an IT programmer in Sydney", "What does it cost?", "How does an introduction work?"]);
   expect(await widget(page).locator(".afm-head__status").count()).toBe(0);
   await expect(widget(page).locator(".afm-legal")).toHaveText("Your questions are used to improve our agent. AI answers can be wrong. Check the linked pages.");
   expect(await widget(page).locator(".afm-mascot").count()).toBe(0);
 });
 
-test("a click outside the chat card closes it; clicks inside do not", async ({ page, isMobile }) => {
-  test.skip(isMobile, "on phones the card fills the whole screen, so there is no outside");
+test("a click or tap outside the chat card closes it, on computers and phones; clicks inside do not", async ({ page }) => {
   await widget(page).locator(".afm-launcher").click();
   const card = widget(page).locator(".afm-panel");
-  await expect(card.locator(".afm-cover__title")).toBeVisible();
-  await card.locator(".afm-cover__title").click();
+  await expect(card.locator(".afm-head__name")).toBeVisible();
+  await card.locator(".afm-head__name").click();
+  await card.locator(".afm-compose input").click();
   await expect(card).toBeVisible();
-  await page.locator("h1").first().click(); /* the page heading, outside the card */
+  /* The page beside the card (computers) or above it (phones, where it leaves room for this). */
+  const box = await card.boundingBox();
+  if (box.x >= 40) await page.mouse.click(box.x / 2, box.y + 40);
+  else {
+    expect(box.y).toBeGreaterThanOrEqual(40);
+    await page.mouse.click(box.x + 10, box.y / 2);
+  }
   await expect(card).toBeHidden();
   await widget(page).locator(".afm-launcher").click();
   await expect(card).toBeVisible();
@@ -97,7 +106,7 @@ test("the site's own CSS does not reach the widget", async ({ page }) => {
 
 test("popular question works and shows freelancer cards with the right profile URL", async ({ page, context }) => {
   await widget(page).locator(".afm-launcher").click();
-  await widget(page).locator(".afm-q", { hasText: "Find an IT programmer in Sydney" }).click();
+  await widget(page).locator(".afm-chip", { hasText: "Find an IT programmer in Sydney" }).click();
   await waitForAnswer(page);
   const cards = lastBot(page).locator(".afm-fl li");
   await expect(cards.first()).toBeVisible();
@@ -110,10 +119,7 @@ test("popular question works and shows freelancer cards with the right profile U
 });
 
 test("typed question gets an answer with a source link, and ratings are saved", async ({ page }) => {
-  await widget(page).locator(".afm-launcher").click();
-  await widget(page).locator(".afm-primary").click();
-  const input = widget(page).locator(".afm-compose input");
-  await expect(input).toBeVisible();
+  const input = await openChat(page);
   await input.fill("How does an introduction work?");
   await input.press("Enter");
   await waitForAnswer(page);
@@ -158,10 +164,9 @@ test("script tags in a question are shown as text, never run", async ({ page }) 
   expect(alerted).toBe(false);
 });
 
-/* Opens the chat with the "Start chatting" button and returns the input. */
+/* Opens the chat with the floating button (straight into the chat) and returns the input. */
 async function openChat(page) {
   await widget(page).locator(".afm-launcher").click();
-  await widget(page).locator(".afm-primary").click();
   const input = widget(page).locator(".afm-compose input");
   await expect(input).toBeVisible();
   return input;
@@ -215,7 +220,7 @@ test("a page reload keeps the conversation, and New chat starts a fresh one", as
   /* …and it stays fresh after another reload. */
   await page.reload();
   await widget(page).locator(".afm-launcher").click();
-  await expect(widget(page).locator(".afm-cover__title")).toBeVisible();
+  await expect(widget(page).locator(".afm-chip").first()).toBeVisible();
   await expect(widget(page).locator(".afm-msg--user")).toHaveCount(0);
 });
 

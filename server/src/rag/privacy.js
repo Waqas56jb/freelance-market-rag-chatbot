@@ -28,10 +28,15 @@ export function scrubPrivate(text, { allowEmails = [], allowPhones = [] } = {}) 
     .replace(BIRTH, "");
 }
 
+/* A Markdown link whose text may hold one level of square brackets, e.g. a category "Consultant-[Other]". */
+export const LINK = /\[((?:[^[\]\n]|\[[^[\]\n]*\])+)\]\(([^)\s]+)\)/g;
+/* Link text without square brackets ("Consultant-[Other]" -> "Consultant-(Other)"), so every renderer reads it as one link. */
+export const linkLabel = (text) => String(text).replace(/\[/g, "(").replace(/\]/g, ")");
+
 /* Keeps only links to known URLs (retrieved pages, profiles, support e-mail); other links become plain text. */
 export function keepKnownLinks(markdown, allowedUrls) {
   const allowed = new Set(allowedUrls);
   return String(markdown)
     .replace(/<[^>]*>/g, "")
-    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, label, url) => (allowed.has(url) ? m : label));
+    .replace(LINK, (m, label, url) => (allowed.has(url) ? `[${linkLabel(label)}](${url})` : linkLabel(label)));
 }

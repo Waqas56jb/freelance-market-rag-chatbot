@@ -25,16 +25,9 @@ const config = {
   logo: "",
   brandName: "Australia Freelance Market",
   assistantName: "AI assistant",
-  coverHeading: "Hi, I'm your AI assistant",
-  coverText: "Ask me about freelancers, fees or how introductions work.",
   greeting: "Hi, I'm your AI assistant from Australia Freelance Market! How can I help you today?",
 
-  /* icon: "search", "cost" or "people" (see components/Icon.jsx) */
-  popularQuestions: [
-    { icon: "search", text: "Find an IT programmer in Sydney" },
-    { icon: "cost", text: "What does it cost?" },
-    { icon: "people", text: "How does an introduction work?" },
-  ],
+  /* Suggested questions under the greeting (the admin calls them "Popular questions"). */
   starterQuestions: [
     "Find an IT programmer in Sydney",
     "What does it cost?",
@@ -61,9 +54,6 @@ const config = {
 
   labels: {
     widget: "Australia Freelance Market AI assistant",
-    popularQuestions: "Popular questions",
-    startChatting: "Start chatting",
-    coverFoot: "Free to use. No registration needed.",
     statusTyping: "Typing",
     inputPlaceholder: "Write your question",
     send: "Send",

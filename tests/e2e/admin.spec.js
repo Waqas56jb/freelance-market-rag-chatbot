@@ -235,11 +235,11 @@ test.describe("admin tasks", () => {
     try {
       await signIn(page);
       await go(page, "/widget");
-      await page.getByLabel("Cover heading").fill("Hello from the E2E test");
+      await page.getByLabel("Greeting in the chat").fill("Hello from the E2E test");
       await page.getByLabel("Header color").fill("#ff8800");
       await page.getByLabel("Search field text").fill("Ask the E2E assistant about freelancers and fees");
       await page.getByLabel(/^Short text/).fill("Ask the E2E bot");
-      await expect(page.locator(".preview h3")).toHaveText("Hello from the E2E test");
+      await expect(page.locator(".preview__msg")).toHaveText("Hello from the E2E test");
       await page.getByRole("button", { name: "Save changes" }).click();
       await expect(page.locator(".toast")).toContainText("Widget settings saved");
 
@@ -252,8 +252,8 @@ test.describe("admin tasks", () => {
         const site = await visitor.newPage();
         await site.goto(HOST);
         await site.locator("#afm-widget-host .afm-launcher").click();
-        const title = await site.locator("#afm-widget-host .afm-cover__title").innerText();
-        if (title === "Hello from the E2E test") {
+        const title = await site.locator("#afm-widget-host .afm-msg--bot").first().innerText();
+        if (title.trim() === "Hello from the E2E test") {
           seen = await site.locator("#afm-widget-host .afm-widget").evaluate((el) => getComputedStyle(el).getPropertyValue("--afm-sky").trim().toLowerCase());
           /* The 200 px sidebar field shows the short text; the wide field the full one. */
           const narrow = await searchInput(site).getAttribute("placeholder");
